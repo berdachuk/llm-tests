@@ -1,0 +1,10 @@
+=== Preflight: checking server model list ===
+Preflight OK: model 'qwen3.8-flash-next-iq3_s' is advertised (1 model(s) total).
+
+=== Running category: mcp-tools (per-task timeout 120s) ===
+--- mcp-tools: 8/8 passed (19.8s wall) ---
+
+=== TOTAL: 8/8 passed (19.8s wall) ===
+Report written to:
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-strata-iq3s-stock-mcp-smoke-20261202-20261202-193959.json
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-strata-iq3s-stock-mcp-smoke-20261202-20261202-193959.md

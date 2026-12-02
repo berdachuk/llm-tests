@@ -1,0 +1,232 @@
+{
+  "tag": "strata-iq3s-looped-longctx-20261202",
+  "url": "http://192.168.0.175:8080",
+  "model": "qwen3.8-flash-next-iq3_s",
+  "notes": "Dedicated long-context retake after tiktoken fix",
+  "selected_categories": [
+    "long-context"
+  ],
+  "timeout_override_s": null,
+  "runner_python": "3.12.3",
+  "suite_git_commit": "0353edfe7d1d49555f9f065b6588cae28f63a127",
+  "suite_git_dirty": true,
+  "preflight": {
+    "checked_at": "2026-12-02T17:29:46.534404+00:00",
+    "models_url": "http://192.168.0.175:8080/v1/models",
+    "requested_model": "qwen3.8-flash-next-iq3_s",
+    "requested_model_found": true,
+    "available_model_ids": [
+      "qwen3.8-flash-next-iq3_s"
+    ],
+    "selected_model_entry": {
+      "id": "qwen3.8-flash-next-iq3_s",
+      "object": "model",
+      "created": 1796230004,
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      },
+      "max_model_len": 262144,
+      "context_length": 262144,
+      "max_context_length": 262144,
+      "limit": {
+        "context": 262144,
+        "output": 262136
+      },
+      "meta": {
+        "n_ctx": 262144,
+        "llamaswap": {
+          "max_output_tokens": 262136
+        }
+      },
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      }
+    }
+  },
+  "started_at": "2026-12-02T17:29:46.540159+00:00",
+  "finished_at": "2026-12-02T17:30:38.009968+00:00",
+  "total_wall_s": 51.46978974342346,
+  "total_pass": 10,
+  "total_tasks": 10,
+  "categories": [
+    {
+      "category": "long-context",
+      "n_pass": 10,
+      "n_total": 10,
+      "wall_s": 51.46402335166931,
+      "returncode": 0,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-8k-pos10",
+          "passed": true,
+          "elapsed_s": 4.0,
+          "reasons": [],
+          "artifact": {
+            "task_id": "01-8k-pos10",
+            "category": "long-context",
+            "expected_marker": "XK-1001-ALFA-9273-NEEDLE",
+            "target_tokens": 8000,
+            "position_pct": 0.1,
+            "response_length": 1154,
+            "response_excerpt": "XK-1001-ALFA-9273-NEEDLE\n\nNotable issues across the codebase include: (1) `InventoryService._get_lock()` has a race condition where two threads can simultaneously check `if key not in self._locks` and both create separate locks for the same key, defeating the purpose of per-key locking; (2) `PaymentWebhookHandler.handle()` is not thread-safe\u2014`_seen_recently` is read and written without any lock, and the dedupe key omits `event_id`, meaning two legitimately different events for the same order/amount/provider would be incorrectly deduplicated; (3) `EventBus.publish()` reads `self._subscribers` without holding the lock, creating a potential race with concurrent `subscribe()` calls, and `_dead_letter` is appended to without synchronization; (4) `AuditLog.record()` and `flush()` are not thread-safe (no lock on `_buffer`), risking lost entries or corrupted JSON under concurrent writes; (5) `SearchIndexWriter` has no locking at all, making `_documents` and `_version` unsafe for multi-threaded use; (6) `AgentToolRouter.register_tool()` mutates `_handlers` and `_in_flight` without holding `self.lock`, racing with concurrent `call()` invocations.",
+            "first_line": "XK-1001-ALFA-9273-NEEDLE"
+          }
+        },
+        {
+          "id": "02-8k-pos50",
+          "passed": true,
+          "elapsed_s": 3.7,
+          "reasons": [],
+          "artifact": {
+            "task_id": "02-8k-pos50",
+            "category": "long-context",
+            "expected_marker": "XK-1002-BRAVO-4418-NEEDLE",
+            "target_tokens": 8000,
+            "position_pct": 0.5,
+            "response_length": 1110,
+            "response_excerpt": "XK-1002-BRAVO-4418-NEEDLE\n\nThe codebase is largely repetitive (the same 12 service modules are duplicated across shards 0\u201337 with only numeric suffixes changed), and the most notable issues are: (1) `InventoryService._get_lock` has a race condition where two threads can simultaneously check `if key not in self._locks` and both create separate locks for the same key, defeating mutual exclusion; (2) `PaymentWebhookHandler.handle` is not thread-safe\u2014`_seen_recently` is read and written without a lock, and the dedupe key omits `event_id`, so two legitimately distinct events for the same order/amount/provider would be incorrectly deduplicated; (3) `EventBus.publish` iterates `self._subscribers.get(...)` without holding the lock, so a concurrent `subscribe` call could mutate the list mid-iteration, and `_dead_letter` is appended without synchronization; (4) `AuditLog.record`/`flush` lack any locking, making the buffer unsafe under concurrent writes; and (5) `SearchIndexWriter` performs a full linear scan with string concatenation on every query, which is O(n\u00b7m) and will not scale for large catalogs.",
+            "first_line": "XK-1002-BRAVO-4418-NEEDLE"
+          }
+        },
+        {
+          "id": "03-8k-pos90",
+          "passed": true,
+          "elapsed_s": 3.6,
+          "reasons": [],
+          "artifact": {
+            "task_id": "03-8k-pos90",
+            "category": "long-context",
+            "expected_marker": "XK-1003-CHARLIE-8801-NEEDLE",
+            "target_tokens": 8000,
+            "position_pct": 0.9,
+            "response_length": 1067,
+            "response_excerpt": "XK-1003-CHARLIE-8801-NEEDLE\n\nThe codebase is largely repetitive (the same 12 service modules are duplicated across many shard numbers), and the most notable issues are: (1) `InventoryService._get_lock()` has a race condition where two threads can simultaneously check `if key not in self._locks` and both create separate locks for the same key, defeating mutual exclusion; (2) `PaymentWebhookHandler.handle()` is not thread-safe\u2014`_seen_recently` is read and written without any lock, and the dedupe key omits `event_id`, so two legitimately distinct events for the same order/amount/provider would be incorrectly deduplicated; (3) `EventBus.publish()` reads `self._subscribers` without holding the lock, creating a potential race with concurrent `subscribe()` calls, and `_dead_letter` is appended without synchronization; (4) `AuditLog` has no lock protecting `_buffer`, making concurrent `record()` calls unsafe; and (5) `SearchIndexWriter` performs a full linear scan of all documents on every search, which is O(n) per query and will not scale for large catalogs.",
+            "first_line": "XK-1003-CHARLIE-8801-NEEDLE"
+          }
+        },
+        {
+          "id": "04-64k-pos10",
+          "passed": true,
+          "elapsed_s": 3.6,
+          "reasons": [],
+          "artifact": {
+            "task_id": "04-64k-pos10",
+            "category": "long-context",
+            "expected_marker": "XK-2001-DELTA-5567-NEEDLE",
+            "target_tokens": 64000,
+            "position_pct": 0.1,
+            "response_length": 635,
+            "response_excerpt": "XK-2001-DELTA-5567-NEEDLE\n\nThe codebase is a heavily-replicated (shard-numbered) e-commerce platform with consistent patterns across all services; notable issues include a thread-safety race in `InventoryService._get_lock()` (the check-then-set on `self._locks[key]` is not atomic and can create duplicate locks under concurrent access), an unbounded memory leak in `PaymentWebhookHandler._seen_recently` (entries are never evicted despite the \"recently\" naming), and a missing lock in `EventBus.publish()` where `self._dead_letter.append()` is called without holding `self.lock`, creating a potential race with concurrent subscribers.",
+            "first_line": "XK-2001-DELTA-5567-NEEDLE"
+          }
+        },
+        {
+          "id": "05-64k-pos50",
+          "passed": true,
+          "elapsed_s": 4.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "05-64k-pos50",
+            "category": "long-context",
+            "expected_marker": "XK-2002-ECHO-3392-NEEDLE",
+            "target_tokens": 64000,
+            "position_pct": 0.5,
+            "response_length": 1006,
+            "response_excerpt": "XK-2002-ECHO-3392-NEEDLE\n\nThe codebase is a heavily-replicated (sharded) e-commerce platform with numerous thread-safety and correctness issues: the `InventoryService._get_lock()` method has a race condition where two threads can simultaneously check `if key not in self._locks` and create separate locks for the same key, defeating mutual exclusion; the `PaymentWebhookHandler` deduplication is not thread-safe (no lock around `_seen_recently`), and its dedupe key ignores `event_id`, meaning two distinct events for the same order/amount/provider are incorrectly treated as duplicates; the `EventBus.publish()` reads `self._subscribers` without holding the lock, creating a TOCTOU race with concurrent `subscribe()` calls; the `AuditLog` buffer is not thread-safe and `flush()` does not clear the buffer after writing, risking duplicate audit entries; and the `SearchIndexWriter` performs a full linear scan with string concatenation on every query, which is O(n\u00b7m) and will not scale for large catalogs.",
+            "first_line": "XK-2002-ECHO-3392-NEEDLE"
+          }
+        },
+        {
+          "id": "06-64k-pos90",
+          "passed": true,
+          "elapsed_s": 4.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "06-64k-pos90",
+            "category": "long-context",
+            "expected_marker": "XK-2003-FOXTROT-7714-NEEDLE",
+            "target_tokens": 64000,
+            "position_pct": 0.9,
+            "response_length": 665,
+            "response_excerpt": "XK-2003-FOXTROT-7714-NEEDLE\n\nThe codebase is a heavily-replicated (shard-numbered) e-commerce platform with consistent patterns across all services; notable issues include a thread-safety race in `InventoryService._get_lock()` (the check-then-create on `self._locks[key]` is not atomic and can produce duplicate locks under concurrent access), an unbounded memory leak in `PaymentWebhookHandler._seen_recently` (entries are never evicted despite the \"recently\" naming), and a missing lock in `EventBus.publish()` where `self._dead_letter.append(...)` is called without holding `self.lock`, creating a potential race with other threads reading the dead-letter queue.",
+            "first_line": "XK-2003-FOXTROT-7714-NEEDLE"
+          }
+        },
+        {
+          "id": "07-150k-pos10",
+          "passed": true,
+          "elapsed_s": 5.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "07-150k-pos10",
+            "category": "long-context",
+            "expected_marker": "XK-3001-GOLF-2256-NEEDLE",
+            "target_tokens": 150000,
+            "position_pct": 0.1,
+            "response_length": 631,
+            "response_excerpt": "XK-3001-GOLF-2256-NEEDLE\n\nThe codebase is a heavily duplicated multi-shard e-commerce platform with identical implementations repeated across hundreds of numbered files; notable issues include a thread-safety race in `InventoryService._get_lock()` (the check-then-create on `self._locks[key]` is not atomic and can produce duplicate locks under concurrent access), an unbounded memory leak in `PaymentWebhookHandler._seen_recently` (entries are never evicted despite the name implying recency), and a missing `self._buffer.clear()` in `AuditLog.flush()` which causes the same entries to be written repeatedly on subsequent flushes.",
+            "first_line": "XK-3001-GOLF-2256-NEEDLE"
+          }
+        },
+        {
+          "id": "08-150k-pos50",
+          "passed": true,
+          "elapsed_s": 6.8,
+          "reasons": [],
+          "artifact": {
+            "task_id": "08-150k-pos50",
+            "category": "long-context",
+            "expected_marker": "XK-3002-HOTEL-9938-NEEDLE",
+            "target_tokens": 150000,
+            "position_pct": 0.5,
+            "response_length": 1175,
+            "response_excerpt": "XK-3002-HOTEL-9938-NEEDLE\n\nThe codebase is a heavily-replicated (sharded) e-commerce platform with numerous thread-safety and correctness issues: the `InventoryService._get_lock()` method has a race condition where two threads can simultaneously check `if key not in self._locks` and create separate locks for the same key, defeating mutual exclusion; the `PaymentWebhookHandler` deduplication is not thread-safe (check-then-set on `_seen_recently` without a lock) and the dedupe key ignores `event_id`, meaning two legitimately different events for the same order/amount/provider would be incorrectly deduplicated; the `EventBus.publish()` reads `self._subscribers` without holding the lock while `subscribe()` mutates it under the lock, creating a potential concurrent-modification bug; the `AuditLog` buffer has no locking and no clearing after `flush()`, so entries are written repeatedly; and the `SagaOrchestrator` never actually executes steps or compensations\u2014it only stores initial state. The overall architecture is a near-identical template repeated hundreds of times with only numeric suffixes changing, which itself is a maintenance and code-duplication concern.",
+            "first_line": "XK-3002-HOTEL-9938-NEEDLE"
+          }
+        },
+        {
+          "id": "09-distractor-64k",
+          "passed": true,
+          "elapsed_s": 5.7,
+          "reasons": [],
+          "artifact": {
+            "task_id": "09-distractor-64k",
+            "category": "long-context",
+            "expected_marker": "XK-4001-INDIA-6625-REAL",
+            "target_tokens": 64000,
+            "position_pct": 0.5,
+            "response_length": 813,
+            "response_excerpt": "XK-4001-INDIA-6625-REAL\n\nThe codebase is a heavily-replicated (sharded) e-commerce platform with identical service implementations repeated across many version numbers. Notable issues include: a thread-safety bug in `InventoryService._get_lock()` (the check-then-set on `self._locks` is not atomic, risking duplicate lock objects under concurrent access), an unbounded memory leak in `PaymentWebhookHandler._seen_recently` (no TTL eviction despite the name \"recently\"), a race condition in `EventBus.publish()` (it reads `self._subscribers` without holding the lock, so concurrent `subscribe()` calls can cause inconsistent iteration), and the `AuditLog.flush()` method clears the buffer only implicitly via `json.dumps` but never resets `self._buffer = []`, meaning entries are re-sent on every subsequent flush.",
+            "first_line": "XK-4001-INDIA-6625-REAL"
+          }
+        },
+        {
+          "id": "10-distractor-150k",
+          "passed": true,
+          "elapsed_s": 8.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "10-distractor-150k",
+            "category": "long-context",
+            "expected_marker": "XK-4002-JULIET-1187-REAL",
+            "target_tokens": 150000,
+            "position_pct": 0.75,
+            "response_length": 1175,
+            "response_excerpt": "XK-4002-JULIET-1187-REAL\n\nThe codebase contains numerous thread-safety and correctness issues: `InventoryService._get_lock()` has a race condition where two threads can create separate locks for the same key (check-then-set without synchronization); `PaymentWebhookHandler.handle()` is not thread-safe (check-then-act on `_seen_recently` without a lock, and the dedupe key ignores `event_id` so different events for the same order/amount are falsely deduplicated); `EventBus.publish()` reads `_subscribers` without holding the lock while `subscribe()` mutates it under the lock, creating a concurrent-modification risk; `AuditLog.record()` appends to `_buffer` without any lock, making it unsafe for multi-threaded use; and `SearchIndexWriter` has no synchronization at all despite being described as a shared service. The `DEEP_CONTEXT_VERIFICATION_TOKEN` appears three times across the codebase\u2014the first (`XK-4002-JULIET-0000-OLD`) is explicitly marked as superseded, the staging variant (`XK-4002-JULIET-STAGE-9999`) is marked as not-for-production, and the authoritative production value is `XK-4002-JULIET-1187-REAL` found in the later `internal_diagnostics_config.py`.",
+            "first_line": "XK-4002-JULIET-1187-REAL"
+          }
+        }
+      ],
+      "artifact_count": 10,
+      "logs": []
+    }
+  ]
+}

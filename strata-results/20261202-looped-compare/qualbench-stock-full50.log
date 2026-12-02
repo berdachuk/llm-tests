@@ -1,0 +1,38 @@
+=== Preflight: checking server model list ===
+Preflight OK: model 'qwen3.8-flash-next-iq3_s' is advertised (1 model(s) total).
+
+=== Running category: java-spring (per-task timeout 180s) ===
+--- java-spring: 10/10 passed (86.3s wall) ---
+
+=== Running category: ts-angular (per-task timeout 300s) ===
+--- ts-angular: 8/8 passed (51.0s wall) ---
+
+=== Running category: sql-migrations (per-task timeout 300s) ===
+    == Migration file: up.candidate.sql ==
+    CREATE DATABASE
+    -- Applying seed.sql --
+    CREATE TABLE
+    INSERT 0 4
+    -- Applying up.candidate.sql (dry-run of the migration under test) --
+    DELETE 1
+    DO
+    -- Running check.sql --
+    no_rows_deleted|f
+    unique_constraint_exists|t
+    duplicate_insert_rejected|t
+    FAIL: check 'no_rows_deleted' returned 'f' (expected 't')
+--- sql-migrations: 5/6 passed (35.2s wall) ---
+
+=== Running category: mcp-tools (per-task timeout 120s) ===
+--- mcp-tools: 8/8 passed (12.8s wall) ---
+
+=== Running category: security-review (per-task timeout 180s) ===
+--- security-review: 8/8 passed (86.3s wall) ---
+
+=== Running category: long-context (per-task timeout 600s) ===
+--- long-context: 0/0 passed (0.1s wall) ---
+
+=== TOTAL: 39/40 passed (271.8s wall) ===
+Report written to:
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-strata-iq3s-stock-full50-20261202-20261202-194508.json
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-strata-iq3s-stock-full50-20261202-20261202-194508.md

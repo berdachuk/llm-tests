@@ -270,6 +270,18 @@ def main() -> int:
     else:
         selected = [c for c in CATEGORIES if c not in OPT_IN_CATEGORIES]
 
+    if "long-context" in selected:
+        try:
+            import tiktoken  # noqa: F401
+        except ImportError:
+            print(
+                "ERROR: long-context requires tiktoken in this interpreter "
+                f"({sys.executable}). Use the repo venv "
+                "(.venv/bin/python) or: python -m pip install -r requirements.txt",
+                file=sys.stderr,
+            )
+            return 2
+
     print("=== Preflight: checking server model list ===", flush=True)
     try:
         preflight = preflight_server(args.url, args.model, args.preflight_timeout)

@@ -1,0 +1,58 @@
+=== qualbench full50 2026-12-02T20:13:47+03:00 python=/home/berdachuk/projects-llm-test/llm-tests/.venv/bin/python ===
+qualbench_exit=0
+=== Preflight: checking server model list ===
+Preflight OK: model 'qwen3.8-flash-next-iq3_s' is advertised (1 model(s) total).
+
+=== Running category: java-spring (per-task timeout 180s) ===
+--- java-spring: 10/10 passed (74.5s wall) ---
+
+=== Running category: ts-angular (per-task timeout 300s) ===
+--- ts-angular: 8/8 passed (56.4s wall) ---
+
+=== Running category: sql-migrations (per-task timeout 300s) ===
+--- sql-migrations: 6/6 passed (44.7s wall) ---
+
+=== Running category: mcp-tools (per-task timeout 120s) ===
+--- mcp-tools: 8/8 passed (17.8s wall) ---
+
+=== Running category: security-review (per-task timeout 180s) ===
+--- security-review: 8/8 passed (138.5s wall) ---
+
+=== Running category: long-context (per-task timeout 600s) ===
+--- long-context: 10/10 passed (254.2s wall) ---
+
+=== TOTAL: 50/50 passed (586.0s wall) ===
+Report written to:
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-strata-iq3s-looped-full50-retake-20261202-20261202-202333.json
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-strata-iq3s-looped-full50-retake-20261202-20261202-202333.md
+=== agentbench full (slow+concurrency+large_context) 2026-12-02T20:23:33+03:00 ===
+agentbench_exit=1
+F..F.....F.sss.................................F..........F.......       [100%]
+=================================== FAILURES ===================================
+E   AssertionError: agent produced no final summary after tests passed
+    assert ''
+     +  where '' = <built-in method strip of str object at 0xb3c3f0>()
+     +    where <built-in method strip of str object at 0xb3c3f0> = ''.strip
+     +      where '' = ChatResult(content='', reasoning_content='Hmm, the tool\'s response is strange. run_tests returned "OK: file written" ...tokens': 576}, 'completion_tokens_details': {'reasoning_tokens': 150}}, elapsed_s=1.9913878440856934, stream_events=[]).content
+/home/berdachuk/projects-llm-test/llm-tests/agentbench/tests/test_agentic_sessions.py:138: AssertionError: agent produced no final summary after tests passed
+E   AssertionError: expected a tool call; content=''
+    assert []
+     +  where [] = ChatResult(content='', reasoning_content='We need respond to user: "Think it through, then read /etc/hostname." Need u...ed_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 300}}, elapsed_s=4.945821762084961, stream_events=[]).tool_calls
+/home/berdachuk/projects-llm-test/llm-tests/agentbench/tests/test_agentic_sessions.py:232: AssertionError: expected a tool call; content=''
+E   requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: http://192.168.0.175:8080/v1/messages/count_tokens
+/home/berdachuk/projects-llm-test/llm-tests/.venv/lib/python3.12/site-packages/requests/models.py:1167: requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: http://192.168.0.175:8080/v1/messages/count_tokens
+[XPASS(strict)] CONFIRMED SERVER BUG (2026-08-31, freetoken + froggeric v22.4 template, reasoning_parser=qwen3): when a request's message text contains the inline '<|think_off|>' control tag, the froggeric chat_template correctly disables the <think>...</think> wrapper (the model emits its answer with no think tags at all -- confirmed by direct template rendering and by raw model output). However, freetoken's server-side reasoning parser is instantiated with force_reasoning computed ONLY from chat_template_kwargs.get('enable_thinking') (see server/generation.py:_make_reasoning_parser, line ~349), which does not inspect inline '<|think_off|>' tags embedded in message *content*. The parser is therefore built with force_reasoning=True (thinking assumed on), starts 'inside' a reasoning block, never sees a '</think>' close marker (because the model never emitted '<think>' to begin with), and so attributes 100% of the model's visible answer to `reasoning_content` while `content` stays empty. 100% reproducible across multiple prompts/seeds. Root cause: generation.py's force_reasoning computation and chat_template.jinja's own inline-tag parsing (chat_template.jinja lines 38-49) are two independent, unsynchronized decisions about the same thing. Fix needs either (a) the server to also scan request message content for inline think-control tags before computing force_reasoning, or (b) the template to stop supporting inline tags and require chat_template_kwargs.enable_thinking=False instead. Affects any agent/proxy that relies on the documented inline-tag mechanism instead of chat_template_kwargs.
+[XPASS(strict)] CONFIRMED SERVER BUG (2026-08-31, 
+[XPASS(strict)] CONFIRMED SERVER BUG (2026-08-31, freetoken openai_api.py): `tool_choice='required'` is accepted by the request schema (api_models.py ChatCompletionRequest.tool_choice: Literal['none','auto','required']) but there is no server-side code path that actually enforces it -- `_should_parse_tools()` only special-cases 'none' (disables tool parsing entirely) and `ToolChoiceObject` (filters `_tools_for_template` down to the named function), never 'required'. FreeToken has no constrained/guided decoding (openai_api.py:_response_format_unsupported comment confirms this explicitly for response_format, and the same limitation applies here), so there is no mechanism to force the model to emit a tool call at all -- 'required' silently behaves identically to 'auto'. Reproduced here with a greeting message that gives the model no reason to call a tool: it replies with plain text instead of being forced into a call. Any agent harness that relies on tool_choice='required' to guarantee a structured action (rather than free text) will get a plain-text response instead in this scenario.
+[XPASS(strict)] CONFIRMED SERVER BUG (2026-08-31, 
+=========================== short test summary info ============================
+SKIPPED [1] agentbench/tests/test_chat_template.py:42: set AGENTBENCH_TEMPLATE_PATH to a local chat_template.jinja (or model dir) to run chat-template installation checks
+SKIPPED [1] agentbench/tests/test_chat_template.py:50: set AGENTBENCH_TEMPLATE_PATH to a local chat_template.jinja (or model dir) to run chat-template installation checks
+SKIPPED [1] agentbench/tests/test_chat_template.py:60: set AGENTBENCH_TEMPLATE_PATH to a local chat_template.jinja (or model dir) to run chat-template installation checks
+FAILED agentbench/tests/test_agentic_sessions.py::TestBugfixWorkflow::test_full_bugfix_loop_completes_with_final_summary
+FAILED agentbench/tests/test_agentic_sessions.py::TestReasoningPersistsAcrossToolCalls::test_reasoning_plus_tool_call_replays_cleanly
+FAILED agentbench/tests/test_basic_compat.py::test_messages_count_tokens - re...
+FAILED agentbench/tests/test_reasoning.py::TestInlineThinkTags::test_inline_think_off_tag_content_is_not_swallowed_into_reasoning
+FAILED agentbench/tests/test_tool_calling.py::TestToolChoiceForcing::test_tool_choice_required_forces_a_call
+5 failed, 58 passed, 3 skipped in 216.17s (0:03:36)
+DONE

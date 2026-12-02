@@ -1,0 +1,25 @@
+=== Preflight: checking server model list ===
+Preflight OK: model 'qwen3.8-flash-next-iq3_s' is advertised (1 model(s) total).
+
+=== Running category: java-spring (per-task timeout 180s) ===
+--- java-spring: 10/10 passed (84.0s wall) ---
+
+=== Running category: ts-angular (per-task timeout 300s) ===
+--- ts-angular: 8/8 passed (60.8s wall) ---
+
+=== Running category: sql-migrations (per-task timeout 300s) ===
+--- sql-migrations: 6/6 passed (44.2s wall) ---
+
+=== Running category: mcp-tools (per-task timeout 120s) ===
+--- mcp-tools: 8/8 passed (17.6s wall) ---
+
+=== Running category: security-review (per-task timeout 180s) ===
+--- security-review: 8/8 passed (144.7s wall) ---
+
+=== Running category: long-context (per-task timeout 600s) ===
+--- long-context: 0/0 passed (0.1s wall) ---
+
+=== TOTAL: 40/40 passed (351.4s wall) ===
+Report written to:
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-strata-iq3s-looped-full50-20261202-20261202-195355.json
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-strata-iq3s-looped-full50-20261202-20261202-195355.md

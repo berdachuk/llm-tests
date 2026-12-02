@@ -5,19 +5,20 @@
 **See [`TEST_RESULTS.md`](TEST_RESULTS.md) for the latest qualbench
 FP8-vs-NVFP4 comparative test results (50-task quality/regression eval).**
 
-**Strata IQ3_S on `.175` (production LLM, engine v0.2.7.1):** how-to
+**Strata IQ3_S on `.175` (production LLM):** how-to
 [`LLM_175_USAGE.md`](LLM_175_USAGE.md); runbook
 [`STRATA_88_PRODUCTION.md`](STRATA_88_PRODUCTION.md); stack snapshot
-[`STRATA_88_ACTIVE_STACK.md`](STRATA_88_ACTIVE_STACK.md); Unsloth A/B —
-IQ4 [`STRATA_IQ3S_VS_UD_IQ4_XS_COMPARE.md`](STRATA_IQ3S_VS_UD_IQ4_XS_COMPARE.md),
+[`STRATA_88_ACTIVE_STACK.md`](STRATA_88_ACTIVE_STACK.md).
+✅ **Looped T=2 + DFlash2** default since 2026-12-02 (engine **0.1.70**, id unchanged):
+compare [`STRATA_LOOPED_VS_STOCK_COMPARE_20261202.md`](STRATA_LOOPED_VS_STOCK_COMPARE_20261202.md)
+— cutover qualbench-40 **40/40 @ 351 s** vs stock MTP **39/40 @ 272 s**; retake looped **qualbench-50 50/50 @ 586 s** (long-context 10/10 via `.venv`); agentbench full 58/5.
+Unsloth A/B — IQ4 [`STRATA_IQ3S_VS_UD_IQ4_XS_COMPARE.md`](STRATA_IQ3S_VS_UD_IQ4_XS_COMPARE.md),
 Q4 [`STRATA_IQ3S_VS_UD_Q4_COMPARE.md`](STRATA_IQ3S_VS_UD_Q4_COMPARE.md); vs FreeToken
 [`STRATA_VS_FREETOKEN_4090_COMPARE.md`](STRATA_VS_FREETOKEN_4090_COMPARE.md).
-Served id `qwen3.8-flash-next-iq3_s`; qualbench-50 **50/50 @ 639–644 s**
-(post-Maya recheck [`STRATA_IQ3S_RECHECK_20261030.md`](STRATA_IQ3S_RECHECK_20261030.md);
-earlier [`STRATA_IQ3S_RECHECK_20261018.md`](STRATA_IQ3S_RECHECK_20261018.md)).
-Side runs: Maya GLM-5.3-Flash
+Served id `qwen3.8-flash-next-iq3_s`. Older: upgrade
+[`STRATA_UPGRADE_0211_REPORT.md`](STRATA_UPGRADE_0211_REPORT.md); Maya
 [`MAYA_GLM53_FLASH_175_REPORT.md`](MAYA_GLM53_FLASH_175_REPORT.md);
-gpu-unlock A/B on 4090 (**neutral**, rolled back)
+gpu-unlock (**neutral**)
 [`GPU_UNLOCK_4090_STRATA_REPORT.md`](GPU_UNLOCK_4090_STRATA_REPORT.md).
 
 **Embeddings on `.88`:** usage/deploy guide [`EMBEDDINGS_88.md`](EMBEDDINGS_88.md);

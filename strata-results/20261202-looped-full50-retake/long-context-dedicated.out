@@ -1,0 +1,28 @@
+=== qualbench long-context only 2026-12-02T20:29:46+03:00 ===
+=== Preflight: checking server model list ===
+Preflight OK: model 'qwen3.8-flash-next-iq3_s' is advertised (1 model(s) total).
+
+=== Running category: long-context (per-task timeout 600s) ===
+--- long-context: 10/10 passed (51.5s wall) ---
+
+=== TOTAL: 10/10 passed (51.5s wall) ===
+Report written to:
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-strata-iq3s-looped-longctx-20261202-20261202-203038.json
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-strata-iq3s-looped-longctx-20261202-20261202-203038.md
+qualbench_longctx_exit=0
+=== agentbench test_large_context.py --run-slow 2026-12-02T20:30:38+03:00 ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /home/berdachuk/projects-llm-test/llm-tests/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/berdachuk/projects-llm-test/llm-tests
+configfile: pytest.ini
+collecting ... collected 5 items
+
+agentbench/tests/test_large_context.py::TestLargeContextRetrieval::test_needle_retrieval_at_60k_tokens PASSED [ 20%]
+agentbench/tests/test_large_context.py::TestLargeContextRetrieval::test_needle_retrieval_at_200k_tokens PASSED [ 40%]
+agentbench/tests/test_large_context.py::TestLargeContextRetrieval::test_large_context_via_responses_api PASSED [ 60%]
+agentbench/tests/test_large_context.py::TestLargeContextRetrieval::test_large_context_via_anthropic_messages PASSED [ 80%]
+agentbench/tests/test_large_context.py::TestLargeContextWithToolsPresent::test_large_context_plus_tool_schema_still_completes PASSED [100%]
+
+============================== 5 passed in 33.34s ==============================
+agentbench_largectx_exit=0
