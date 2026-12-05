@@ -1,0 +1,20 @@
+ts=2026-12-04T20:36:42+03:00
+=== .175 ===
+      02:14 Sl
+      03:37 S
+incomplete_GiB=0.01
+12M	/mnt/data/qwen4/gguf/unsloth
+-rw-rw-r-- 1 berda berda 9.4M Dec  4 12:36 /mnt/data/qwen4/engines/strata-control-0.1.74-linux-x86_64.tar.gz.partial
+START_XET 2026-12-04T12:34:29
+=== UD-IQ4_XS/*
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]=== WS ===
+ws_gguf=dead
+24K	/mnt/nvme1n1p1/qwen4-staging/gguf/unsloth
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/usr/lib/python3.12/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-m', 'pip', 'install', '-q', '--user', 'huggingface_hub[hf_xet]']' returned non-zero exit status 1.

