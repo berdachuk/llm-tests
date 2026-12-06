@@ -79,9 +79,10 @@ def test_messages_api_basic(client: AgentBenchClient, agent_basic_max_tokens: in
 
 @pytest.mark.anthropic
 def test_messages_count_tokens(client: AgentBenchClient, agent_url, agent_model, agent_short_timeout):
-    import requests
-
-    r = requests.post(
+    # Use client.session so Authorization / shared headers match the rest of
+    # the suite. A bare requests.post without the API key gets 401 from Strata
+    # (and any serve that sets api_key), which is not a count_tokens bug.
+    r = client.session.post(
         f"{agent_url}/v1/messages/count_tokens",
         json={
             "model": agent_model,
