@@ -1,0 +1,291 @@
+{
+  "tag": "qwen4-q4kxl-mlfix-loop-mm-202612132055-mm-smoke",
+  "url": "http://192.168.0.175:8080",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "notes": "",
+  "selected_categories": [
+    "multimodal"
+  ],
+  "timeout_override_s": null,
+  "runner_python": "3.12.3",
+  "suite_git_commit": "f6f7277d090bf74d108a17f1935c8d5ae182a298",
+  "suite_git_dirty": true,
+  "preflight": {
+    "checked_at": "2026-12-13T17:55:22.271685+00:00",
+    "models_url": "http://192.168.0.175:8080/v1/models",
+    "requested_model": "qwen4-35b-a3b-ud-q4_k_xl",
+    "requested_model_found": true,
+    "available_model_ids": [
+      "qwen4-35b-a3b-ud-q4_k_xl"
+    ],
+    "selected_model_entry": {
+      "id": "qwen4-35b-a3b-ud-q4_k_xl",
+      "object": "model",
+      "created": 1797176251,
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      },
+      "max_model_len": 262144,
+      "context_length": 262144,
+      "max_context_length": 262144,
+      "limit": {
+        "context": 262144,
+        "output": 262136
+      },
+      "meta": {
+        "n_ctx": 262144,
+        "llamaswap": {
+          "max_output_tokens": 262136
+        }
+      },
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      }
+    }
+  },
+  "started_at": "2026-12-13T17:55:22.278446+00:00",
+  "finished_at": "2026-12-13T17:55:39.581236+00:00",
+  "total_wall_s": 17.302776098251343,
+  "total_pass": 4,
+  "total_tasks": 4,
+  "categories": [
+    {
+      "category": "multimodal",
+      "n_pass": 4,
+      "n_total": 4,
+      "wall_s": 17.296953201293945,
+      "returncode": 0,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "charts",
+          "passed": true,
+          "elapsed_s": 9.3,
+          "reasons": [],
+          "artifact": {
+            "task_id": "charts",
+            "category": "multimodal",
+            "suite": "smoke",
+            "n_items": 4,
+            "n_correct": 4,
+            "accuracy": 1.0,
+            "threshold": 0.5,
+            "strict_accuracy": 1.0,
+            "format_slack": 0.0,
+            "match_modes": {
+              "exact": 4
+            },
+            "truncated": 0,
+            "request_errors": 0,
+            "setup_errors": 0,
+            "total_payload_bytes": 33007,
+            "items": [
+              {
+                "id": "chart-01",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              },
+              {
+                "id": "chart-02",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "C"
+              },
+              {
+                "id": "chart-03",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "chart-04",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ocr",
+          "passed": true,
+          "elapsed_s": 1.7,
+          "reasons": [],
+          "artifact": {
+            "task_id": "ocr",
+            "category": "multimodal",
+            "suite": "smoke",
+            "n_items": 4,
+            "n_correct": 4,
+            "accuracy": 1.0,
+            "threshold": 0.75,
+            "strict_accuracy": 1.0,
+            "format_slack": 0.0,
+            "match_modes": {
+              "exact": 4
+            },
+            "truncated": 0,
+            "request_errors": 0,
+            "setup_errors": 0,
+            "total_payload_bytes": 18636,
+            "items": [
+              {
+                "id": "ocr-01",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "Q9K-482-XM",
+                "extracted": "Q9K-482-XM"
+              },
+              {
+                "id": "ocr-02",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "7FZ-103-TL",
+                "extracted": "7FZ-103-TL"
+              },
+              {
+                "id": "ocr-03",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B2H-955-QW",
+                "extracted": "B2H-955-QW"
+              },
+              {
+                "id": "ocr-04",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "K4M-317-RC",
+                "extracted": "K4M-317-RC"
+              }
+            ]
+          }
+        },
+        {
+          "id": "counting",
+          "passed": true,
+          "elapsed_s": 4.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "counting",
+            "category": "multimodal",
+            "suite": "smoke",
+            "n_items": 4,
+            "n_correct": 4,
+            "accuracy": 1.0,
+            "threshold": 0.6,
+            "strict_accuracy": 1.0,
+            "format_slack": 0.0,
+            "match_modes": {
+              "exact": 4
+            },
+            "truncated": 0,
+            "request_errors": 0,
+            "setup_errors": 0,
+            "total_payload_bytes": 13859,
+            "items": [
+              {
+                "id": "counting-01",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "2",
+                "extracted": "2"
+              },
+              {
+                "id": "counting-02",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "6",
+                "extracted": "6"
+              },
+              {
+                "id": "counting-03",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "5",
+                "extracted": "5"
+              },
+              {
+                "id": "counting-04",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "5",
+                "extracted": "5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "spatial",
+          "passed": true,
+          "elapsed_s": 1.8,
+          "reasons": [],
+          "artifact": {
+            "task_id": "spatial",
+            "category": "multimodal",
+            "suite": "smoke",
+            "n_items": 4,
+            "n_correct": 4,
+            "accuracy": 1.0,
+            "threshold": 0.6,
+            "strict_accuracy": 1.0,
+            "format_slack": 0.0,
+            "match_modes": {
+              "exact": 4
+            },
+            "truncated": 0,
+            "request_errors": 0,
+            "setup_errors": 0,
+            "total_payload_bytes": 6340,
+            "items": [
+              {
+                "id": "spatial-01",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "spatial-02",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "spatial-03",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "spatial-04",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              }
+            ]
+          }
+        }
+      ],
+      "artifact_count": 4,
+      "logs": [
+        "  suite=smoke items=16 accuracy=100.0% strict=100.0% domain-range=0.0%",
+        "  per-item records: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/multimodal/results/mm-smoke-20261213-205522.jsonl"
+      ]
+    }
+  ]
+}

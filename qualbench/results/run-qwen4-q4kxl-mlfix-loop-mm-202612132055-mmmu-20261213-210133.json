@@ -1,0 +1,602 @@
+{
+  "tag": "qwen4-q4kxl-mlfix-loop-mm-202612132055-mmmu",
+  "url": "http://192.168.0.175:8080",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "notes": "",
+  "selected_categories": [
+    "multimodal"
+  ],
+  "timeout_override_s": null,
+  "runner_python": "3.12.3",
+  "suite_git_commit": "f6f7277d090bf74d108a17f1935c8d5ae182a298",
+  "suite_git_dirty": true,
+  "preflight": {
+    "checked_at": "2026-12-13T17:55:39.666948+00:00",
+    "models_url": "http://192.168.0.175:8080/v1/models",
+    "requested_model": "qwen4-35b-a3b-ud-q4_k_xl",
+    "requested_model_found": true,
+    "available_model_ids": [
+      "qwen4-35b-a3b-ud-q4_k_xl"
+    ],
+    "selected_model_entry": {
+      "id": "qwen4-35b-a3b-ud-q4_k_xl",
+      "object": "model",
+      "created": 1797176251,
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      },
+      "max_model_len": 262144,
+      "context_length": 262144,
+      "max_context_length": 262144,
+      "limit": {
+        "context": 262144,
+        "output": 262136
+      },
+      "meta": {
+        "n_ctx": 262144,
+        "llamaswap": {
+          "max_output_tokens": 262136
+        }
+      },
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      }
+    }
+  },
+  "started_at": "2026-12-13T17:55:39.673696+00:00",
+  "finished_at": "2026-12-13T18:01:33.227377+00:00",
+  "total_wall_s": 353.55365467071533,
+  "total_pass": 4,
+  "total_tasks": 4,
+  "categories": [
+    {
+      "category": "multimodal",
+      "n_pass": 4,
+      "n_total": 4,
+      "wall_s": 353.5471029281616,
+      "returncode": 0,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "charts",
+          "passed": true,
+          "elapsed_s": 40.1,
+          "reasons": [],
+          "artifact": {
+            "task_id": "charts",
+            "category": "multimodal",
+            "suite": "mmmu-subset",
+            "n_items": 16,
+            "n_correct": 15,
+            "accuracy": 0.9375,
+            "threshold": 0.5,
+            "strict_accuracy": 0.9375,
+            "format_slack": 0.0,
+            "match_modes": {
+              "exact": 15,
+              "none": 1
+            },
+            "truncated": 0,
+            "request_errors": 0,
+            "setup_errors": 0,
+            "total_payload_bytes": 2296715,
+            "items": [
+              {
+                "id": "charts-01-accounting",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "charts-02-architecture_and_engineering",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              },
+              {
+                "id": "charts-03-biology",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "charts-04-chemistry",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "charts-05-clinical_medicine",
+                "correct": false,
+                "match_mode": "none",
+                "expected": "C",
+                "extracted": "A"
+              },
+              {
+                "id": "charts-06-computer_science",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "charts-07-economics",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "charts-08-history",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "charts-09-manage",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "charts-10-marketing",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              },
+              {
+                "id": "charts-11-materials",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "charts-12-pharmacy",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "charts-13-physics",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "charts-14-psychology",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "charts-15-public_health",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "charts-16-sociology",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              }
+            ]
+          }
+        },
+        {
+          "id": "photos",
+          "passed": true,
+          "elapsed_s": 127.1,
+          "reasons": [],
+          "artifact": {
+            "task_id": "photos",
+            "category": "multimodal",
+            "suite": "mmmu-subset",
+            "n_items": 16,
+            "n_correct": 13,
+            "accuracy": 0.8125,
+            "threshold": 0.6,
+            "strict_accuracy": 0.8125,
+            "format_slack": 0.0,
+            "match_modes": {
+              "none": 3,
+              "exact": 13
+            },
+            "truncated": 0,
+            "request_errors": 0,
+            "setup_errors": 0,
+            "total_payload_bytes": 10342042,
+            "items": [
+              {
+                "id": "photos-01-agriculture",
+                "correct": false,
+                "match_mode": "none",
+                "expected": "B",
+                "extracted": "A"
+              },
+              {
+                "id": "photos-02-art",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "D",
+                "extracted": "D"
+              },
+              {
+                "id": "photos-03-art_theory",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "photos-04-basic_medical_science",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "photos-05-biology",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "D",
+                "extracted": "D"
+              },
+              {
+                "id": "photos-06-clinical_medicine",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "photos-07-design",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "photos-08-diagnostics_and_laboratory_medicine",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "D",
+                "extracted": "D"
+              },
+              {
+                "id": "photos-09-geography",
+                "correct": false,
+                "match_mode": "none",
+                "expected": "D",
+                "extracted": "A"
+              },
+              {
+                "id": "photos-10-history",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              },
+              {
+                "id": "photos-11-literature",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              },
+              {
+                "id": "photos-12-manage",
+                "correct": false,
+                "match_mode": "none",
+                "expected": "C",
+                "extracted": "A"
+              },
+              {
+                "id": "photos-13-mechanical_engineering",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "photos-14-pharmacy",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              },
+              {
+                "id": "photos-15-psychology",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              },
+              {
+                "id": "photos-16-sociology",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              }
+            ]
+          }
+        },
+        {
+          "id": "screen-captures",
+          "passed": true,
+          "elapsed_s": 66.0,
+          "reasons": [],
+          "artifact": {
+            "task_id": "screen-captures",
+            "category": "multimodal",
+            "suite": "mmmu-subset",
+            "n_items": 12,
+            "n_correct": 12,
+            "accuracy": 1.0,
+            "threshold": 0.5,
+            "strict_accuracy": 1.0,
+            "format_slack": 0.0,
+            "match_modes": {
+              "exact": 12
+            },
+            "truncated": 0,
+            "request_errors": 0,
+            "setup_errors": 0,
+            "total_payload_bytes": 3085969,
+            "items": [
+              {
+                "id": "screen-captures-01-accounting",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              },
+              {
+                "id": "screen-captures-02-architecture_and_engineering",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              },
+              {
+                "id": "screen-captures-03-design",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              },
+              {
+                "id": "screen-captures-04-history",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "D",
+                "extracted": "D"
+              },
+              {
+                "id": "screen-captures-05-history",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "screen-captures-06-literature",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "D",
+                "extracted": "D"
+              },
+              {
+                "id": "screen-captures-07-literature",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              },
+              {
+                "id": "screen-captures-08-manage",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "screen-captures-09-manage",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "screen-captures-10-psychology",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "screen-captures-11-sociology",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "D",
+                "extracted": "D"
+              },
+              {
+                "id": "screen-captures-12-sociology",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "D",
+                "extracted": "D"
+              }
+            ]
+          }
+        },
+        {
+          "id": "diagrams",
+          "passed": true,
+          "elapsed_s": 120.3,
+          "reasons": [],
+          "artifact": {
+            "task_id": "diagrams",
+            "category": "multimodal",
+            "suite": "mmmu-subset",
+            "n_items": 16,
+            "n_correct": 11,
+            "accuracy": 0.6875,
+            "threshold": 0.4,
+            "strict_accuracy": 0.6875,
+            "format_slack": 0.0,
+            "match_modes": {
+              "exact": 11,
+              "none": 5
+            },
+            "truncated": 0,
+            "request_errors": 0,
+            "setup_errors": 0,
+            "total_payload_bytes": 3408940,
+            "items": [
+              {
+                "id": "diagrams-01-accounting",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "diagrams-02-art",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "diagrams-03-art_theory",
+                "correct": false,
+                "match_mode": "none",
+                "expected": "A",
+                "extracted": "B"
+              },
+              {
+                "id": "diagrams-04-biology",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "diagrams-05-computer_science",
+                "correct": false,
+                "match_mode": "none",
+                "expected": "D",
+                "extracted": "B"
+              },
+              {
+                "id": "diagrams-06-design",
+                "correct": false,
+                "match_mode": "none",
+                "expected": "C",
+                "extracted": "D"
+              },
+              {
+                "id": "diagrams-07-electronics",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "diagrams-08-energy_and_power",
+                "correct": false,
+                "match_mode": "none",
+                "expected": "A",
+                "extracted": "C"
+              },
+              {
+                "id": "diagrams-09-history",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "C",
+                "extracted": "C"
+              },
+              {
+                "id": "diagrams-10-literature",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "diagrams-11-manage",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "diagrams-12-math",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "A",
+                "extracted": "A"
+              },
+              {
+                "id": "diagrams-13-music",
+                "correct": false,
+                "match_mode": "none",
+                "expected": "B",
+                "extracted": "D"
+              },
+              {
+                "id": "diagrams-14-pharmacy",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              },
+              {
+                "id": "diagrams-15-psychology",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "D",
+                "extracted": "D"
+              },
+              {
+                "id": "diagrams-16-sociology",
+                "correct": true,
+                "match_mode": "exact",
+                "expected": "B",
+                "extracted": "B"
+              }
+            ]
+          }
+        }
+      ],
+      "artifact_count": 4,
+      "logs": [
+        "  suite=mmmu-subset items=60 accuracy=85.0% strict=85.0% domain-range=31.2%",
+        "  per-item records: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/multimodal/results/mm-mmmu-subset-20261213-205539.jsonl"
+      ]
+    }
+  ]
+}

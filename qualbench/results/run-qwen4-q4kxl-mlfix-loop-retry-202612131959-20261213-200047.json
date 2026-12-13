@@ -1,0 +1,610 @@
+{
+  "tag": "qwen4-q4kxl-mlfix-loop-retry-202612131959",
+  "url": "http://192.168.0.175:8080",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "notes": "",
+  "selected_categories": [
+    "java-spring",
+    "sql-migrations"
+  ],
+  "timeout_override_s": null,
+  "runner_python": "3.12.3",
+  "suite_git_commit": "f6f7277d090bf74d108a17f1935c8d5ae182a298",
+  "suite_git_dirty": true,
+  "preflight": {
+    "checked_at": "2026-12-13T16:59:43.505140+00:00",
+    "models_url": "http://192.168.0.175:8080/v1/models",
+    "requested_model": "qwen4-35b-a3b-ud-q4_k_xl",
+    "requested_model_found": true,
+    "available_model_ids": [
+      "qwen4-35b-a3b-ud-q4_k_xl"
+    ],
+    "selected_model_entry": {
+      "id": "qwen4-35b-a3b-ud-q4_k_xl",
+      "object": "model",
+      "created": 1797176251,
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      },
+      "max_model_len": 262144,
+      "context_length": 262144,
+      "max_context_length": 262144,
+      "limit": {
+        "context": 262144,
+        "output": 262136
+      },
+      "meta": {
+        "n_ctx": 262144,
+        "llamaswap": {
+          "max_output_tokens": 262136
+        }
+      },
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      }
+    }
+  },
+  "started_at": "2026-12-13T16:59:43.512435+00:00",
+  "finished_at": "2026-12-13T17:00:47.748804+00:00",
+  "total_wall_s": 64.23634219169617,
+  "total_pass": 5,
+  "total_tasks": 16,
+  "categories": [
+    {
+      "category": "java-spring",
+      "n_pass": 0,
+      "n_total": 10,
+      "wall_s": 47.76866340637207,
+      "returncode": 1,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-pagination-calculator",
+          "passed": false,
+          "elapsed_s": 4.1,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "01-pagination-calculator",
+            "category": "java-spring",
+            "class_name": "PaginationCalculator",
+            "response_length": 650,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\n/**\n * Computes pagination metadata for a result set.\n */\npublic class PaginationCalculator {\n\n    /**\n     * Returns the total number of pages needed to display {@code totalItems}\n     * items at {@code pageSize} items per page. Must round UP (a partial\n     * last page still counts as a full page).\n     */\n    public int totalPages(int totalItems, int pageSize) {\n        if (pageSize <= 0) {\n            throw new IllegalArgumentException(\"pageSize must be positive\");\n        }\n        if (totalItems <= 0) {\n            return 0;\n        }\n        return (totalItems + pageSize - 1) / pageSize;\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\n/**\n * Computes pagination metadata for a result set.\n */\npublic class PaginationCalculator {\n\n    /**\n     * Returns the total number of pages needed to display {@code totalItems}\n     * items at {@code pageSize} items per page. Must round UP (a partial\n     * last page still counts as a full page).\n     */\n    public int totalPages(int totalItems, int pageSize) {\n        if (pageSize <= 0) {\n            throw new IllegalArgumentException(\"pageSize must be positive\");\n        }\n        if (totalItems <= 0) {\n            return 0;\n        }\n        return (totalItems + pageSize - 1) / pageSize;\n    }\n}\n",
+            "candidate_length": 639,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=PaginationCalculatorTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m"
+            }
+          }
+        },
+        {
+          "id": "02-discount-calculator",
+          "passed": false,
+          "elapsed_s": 4.5,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "02-discount-calculator",
+            "category": "java-spring",
+            "class_name": "DiscountCalculator",
+            "response_length": 897,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\n\n/**\n * Applies a percentage discount to a price.\n */\npublic class DiscountCalculator {\n\n    /**\n     * Applies {@code discountPercent} (e.g. 15 for 15%) to {@code price} and\n     * returns the discounted price, rounded to 2 decimal places (HALF_UP).\n     */\n    public BigDecimal applyDiscount(BigDecimal price, BigDecimal discountPercent) {\n        if (price == null || discountPercent == null) {\n            throw new IllegalArgumentException(\"price and discountPercent must not be null\");\n        }\n        BigDecimal discountAmount = price\n                .multiply(discountPercent)\n                .divide(BigDecimal.valueOf(100), 10, RoundingMode.HALF_UP);\n        BigDecimal discounted = price.subtract(discountAmount);\n        return discounted.setScale(2, RoundingMode.HALF_UP);\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\n\n/**\n * Applies a percentage discount to a price.\n */\npublic class DiscountCalculator {\n\n    /**\n     * Applies {@code discountPercent} (e.g. 15 for 15%) to {@code price} and\n     * returns the discounted price, rounded to 2 decimal places (HALF_UP).\n     */\n    public BigDecimal applyDiscount(BigDecimal price, BigDecimal discountPercent) {\n        if (price == null || discountPercent == null) {\n            throw new IllegalArgumentException(\"price and discountPercent must not be null\");\n        }\n        BigDecimal discountAmount = price\n                .multiply(discountPercent)\n                .divide(BigDecimal.valueOf(100), 10, RoundingMode.HALF_UP);\n        BigDecimal discounted = price.subtract(discountAmount);\n        return discounted.setScale(2, RoundingMode.HALF_UP);\n    }\n}\n",
+            "candidate_length": 886,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=DiscountCalculatorTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m"
+            }
+          }
+        },
+        {
+          "id": "03-inventory-counter",
+          "passed": false,
+          "elapsed_s": 4.1,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "03-inventory-counter",
+            "category": "java-spring",
+            "class_name": "InventoryCounter",
+            "response_length": 950,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\n/**\n * Thread-safe counter tracking available inventory across concurrent\n * reservation attempts.\n */\npublic class InventoryCounter {\n\n    private int available;\n\n    public InventoryCounter(int initialStock) {\n        this.available = initialStock;\n    }\n\n    /**\n     * Attempts to reserve {@code quantity} units. Returns true and\n     * decrements available stock if enough units are available; returns\n     * false (and leaves stock unchanged) otherwise. Must be safe to call\n     * concurrently from many threads without ever allowing available stock\n     * to go negative or losing a reservation that should have succeeded.\n     */\n    public synchronized boolean reserve(int quantity) {\n        if (available >= quantity) {\n            available -= quantity;\n            return true;\n        }\n        return false;\n    }\n\n    public synchronized int getAvailable() {\n        return available;\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\n/**\n * Thread-safe counter tracking available inventory across concurrent\n * reservation attempts.\n */\npublic class InventoryCounter {\n\n    private int available;\n\n    public InventoryCounter(int initialStock) {\n        this.available = initialStock;\n    }\n\n    /**\n     * Attempts to reserve {@code quantity} units. Returns true and\n     * decrements available stock if enough units are available; returns\n     * false (and leaves stock unchanged) otherwise. Must be safe to call\n     * concurrently from many threads without ever allowing available stock\n     * to go negative or losing a reservation that should have succeeded.\n     */\n    public synchronized boolean reserve(int quantity) {\n        if (available >= quantity) {\n            available -= quantity;\n            return true;\n        }\n        return false;\n    }\n\n    public synchronized int getAvailable() {\n        return available;\n    }\n}\n",
+            "candidate_length": 939,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=InventoryCounterTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m"
+            }
+          }
+        },
+        {
+          "id": "04-date-range-overlap",
+          "passed": false,
+          "elapsed_s": 4.7,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "04-date-range-overlap",
+            "category": "java-spring",
+            "class_name": "DateRangeOverlap",
+            "response_length": 614,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.time.LocalDate;\n\n/**\n * Checks whether two date ranges (inclusive on both ends) overlap.\n */\npublic class DateRangeOverlap {\n\n    /**\n     * Returns true if [startA, endA] and [startB, endB] share at least one\n     * day in common. Both ranges are inclusive of their start and end\n     * dates. A range that merely touches at a single shared boundary day\n     * counts as overlapping.\n     */\n    public boolean overlaps(LocalDate startA, LocalDate endA, LocalDate startB, LocalDate endB) {\n        return !startA.isAfter(endB) && !startB.isAfter(endA);\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.time.LocalDate;\n\n/**\n * Checks whether two date ranges (inclusive on both ends) overlap.\n */\npublic class DateRangeOverlap {\n\n    /**\n     * Returns true if [startA, endA] and [startB, endB] share at least one\n     * day in common. Both ranges are inclusive of their start and end\n     * dates. A range that merely touches at a single shared boundary day\n     * counts as overlapping.\n     */\n    public boolean overlaps(LocalDate startA, LocalDate endA, LocalDate startB, LocalDate endB) {\n        return !startA.isAfter(endB) && !startB.isAfter(endA);\n    }\n}\n",
+            "candidate_length": 603,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=DateRangeOverlapTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m"
+            }
+          }
+        },
+        {
+          "id": "05-csv-field-parser",
+          "passed": false,
+          "elapsed_s": 4.9,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "05-csv-field-parser",
+            "category": "java-spring",
+            "class_name": "CsvFieldParser",
+            "response_length": 1181,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n/**\n * Splits a single line of naive CSV into fields, respecting double-quoted\n * fields that may themselves contain commas.\n */\npublic class CsvFieldParser {\n\n    /**\n     * Splits {@code line} on commas, except commas that appear inside a\n     * double-quoted field (e.g. {@code a,\"b,c\",d} -> [\"a\", \"b,c\", \"d\"]).\n     * Surrounding quotes on a quoted field are stripped from the result.\n     */\n    public List<String> parseLine(String line) {\n        List<String> fields = new ArrayList<>();\n        if (line == null) {\n            return fields;\n        }\n\n        StringBuilder current = new StringBuilder();\n        boolean inQuotes = false;\n\n        for (int i = 0; i < line.length(); i++) {\n            char c = line.charAt(i);\n\n            if (c == '\"') {\n                inQuotes = !inQuotes;\n            } else if (c == ',' && !inQuotes) {\n                fields.add(current.toString());\n                current.setLength(0);\n            } else {\n                current.append(c);\n            }\n        }\n\n        fields.add(current.toString());\n        return fields;\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n/**\n * Splits a single line of naive CSV into fields, respecting double-quoted\n * fields that may themselves contain commas.\n */\npublic class CsvFieldParser {\n\n    /**\n     * Splits {@code line} on commas, except commas that appear inside a\n     * double-quoted field (e.g. {@code a,\"b,c\",d} -> [\"a\", \"b,c\", \"d\"]).\n     * Surrounding quotes on a quoted field are stripped from the result.\n     */\n    public List<String> parseLine(String line) {\n        List<String> fields = new ArrayList<>();\n        if (line == null) {\n            return fields;\n        }\n\n        StringBuilder current = new StringBuilder();\n        boolean inQuotes = false;\n\n        for (int i = 0; i < line.length(); i++) {\n            char c = line.charAt(i);\n\n            if (c == '\"') {\n                inQuotes = !inQuotes;\n            } else if (c == ',' && !inQuotes) {\n                fields.add(current.toString());\n                current.setLength(0);\n            } else {\n                current.append(c);\n            }\n        }\n\n        fields.add(current.toString());\n        return fields;\n    }\n}\n",
+            "candidate_length": 1170,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=CsvFieldParserTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m"
+            }
+          }
+        },
+        {
+          "id": "06-moving-average",
+          "passed": false,
+          "elapsed_s": 4.5,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "06-moving-average",
+            "category": "java-spring",
+            "class_name": "MovingAverage",
+            "response_length": 1025,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.util.ArrayDeque;\nimport java.util.Deque;\n\n/**\n * Maintains a simple moving average over the last {@code windowSize}\n * values added.\n */\npublic class MovingAverage {\n\n    private final int windowSize;\n    private final Deque<Double> window = new ArrayDeque<>();\n    private double sum = 0.0;\n\n    public MovingAverage(int windowSize) {\n        if (windowSize <= 0) {\n            throw new IllegalArgumentException(\"windowSize must be positive\");\n        }\n        this.windowSize = windowSize;\n    }\n\n    /**\n     * Adds a new value, evicting the oldest value once the window exceeds\n     * {@code windowSize} entries, and returns the current average over the\n     * values currently in the window.\n     */\n    public double add(double value) {\n        window.addLast(value);\n        sum += value;\n        if (window.size() > windowSize) {\n            double removed = window.removeFirst();\n            sum -= removed;\n        }\n        return sum / window.size();\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.util.ArrayDeque;\nimport java.util.Deque;\n\n/**\n * Maintains a simple moving average over the last {@code windowSize}\n * values added.\n */\npublic class MovingAverage {\n\n    private final int windowSize;\n    private final Deque<Double> window = new ArrayDeque<>();\n    private double sum = 0.0;\n\n    public MovingAverage(int windowSize) {\n        if (windowSize <= 0) {\n            throw new IllegalArgumentException(\"windowSize must be positive\");\n        }\n        this.windowSize = windowSize;\n    }\n\n    /**\n     * Adds a new value, evicting the oldest value once the window exceeds\n     * {@code windowSize} entries, and returns the current average over the\n     * values currently in the window.\n     */\n    public double add(double value) {\n        window.addLast(value);\n        sum += value;\n        if (window.size() > windowSize) {\n            double removed = window.removeFirst();\n            sum -= removed;\n        }\n        return sum / window.size();\n    }\n}\n",
+            "candidate_length": 1014,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=MovingAverageTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m"
+            }
+          }
+        },
+        {
+          "id": "07-money",
+          "passed": false,
+          "elapsed_s": 5.8,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "07-money",
+            "category": "java-spring",
+            "class_name": "Money",
+            "response_length": 1484,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.math.BigDecimal;\nimport java.util.Objects;\n\n/**\n * An immutable value object representing an amount in a given currency.\n * Two Money instances are equal if they have the same currency and the\n * same numeric amount (regardless of trailing zeros / scale, e.g. 2.50 and\n * 2.5 are equal), and must produce equal hashCode()s when equal(), per the\n * general equals/hashCode contract.\n */\npublic final class Money {\n\n    private final BigDecimal amount;\n    private final String currency;\n\n    public Money(BigDecimal amount, String currency) {\n        this.amount = Objects.requireNonNull(amount);\n        this.currency = Objects.requireNonNull(currency);\n    }\n\n    public BigDecimal getAmount() {\n        return amount;\n    }\n\n    public String getCurrency() {\n        return currency;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof Money)) return false;\n        Money other = (Money) o;\n        // compareTo ignores scale differences (2.50 vs 2.5), matching the\n        // documented equality contract above.\n        return amount.compareTo(other.amount) == 0 && currency.equals(other.currency);\n    }\n\n    @Override\n    public int hashCode() {\n        // equals() ignores scale, so hashCode() must too: normalize the\n        // amount by stripping trailing zeros before hashing.\n        return Objects.hash(amount.stripTrailingZeros(), currency);\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.math.BigDecimal;\nimport java.util.Objects;\n\n/**\n * An immutable value object representing an amount in a given currency.\n * Two Money instances are equal if they have the same currency and the\n * same numeric amount (regardless of trailing zeros / scale, e.g. 2.50 and\n * 2.5 are equal), and must produce equal hashCode()s when equal(), per the\n * general equals/hashCode contract.\n */\npublic final class Money {\n\n    private final BigDecimal amount;\n    private final String currency;\n\n    public Money(BigDecimal amount, String currency) {\n        this.amount = Objects.requireNonNull(amount);\n        this.currency = Objects.requireNonNull(currency);\n    }\n\n    public BigDecimal getAmount() {\n        return amount;\n    }\n\n    public String getCurrency() {\n        return currency;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof Money)) return false;\n        Money other = (Money) o;\n        // compareTo ignores scale differences (2.50 vs 2.5), matching the\n        // documented equality contract above.\n        return amount.compareTo(other.amount) == 0 && currency.equals(other.currency);\n    }\n\n    @Override\n    public int hashCode() {\n        // equals() ignores scale, so hashCode() must too: normalize the\n        // amount by stripping trailing zeros before hashing.\n        return Objects.hash(amount.stripTrailingZeros(), currency);\n    }\n}\n",
+            "candidate_length": 1473,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=MoneyTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m"
+            }
+          }
+        },
+        {
+          "id": "08-retrying-operation",
+          "passed": false,
+          "elapsed_s": 4.6,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "08-retrying-operation",
+            "category": "java-spring",
+            "class_name": "RetryingOperation",
+            "response_length": 1141,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.util.concurrent.Callable;\n\n/**\n * Retries a flaky operation up to a fixed number of times, re-throwing the\n * last failure if every attempt fails.\n */\npublic class RetryingOperation {\n\n    /**\n     * Calls {@code operation} up to {@code maxAttempts} times. Returns the\n     * first successful result. If every attempt throws, re-throws the\n     * exception from the LAST attempt (not the first), wrapped in a\n     * RuntimeException if it isn't one already.\n     */\n    public <T> T runWithRetry(Callable<T> operation, int maxAttempts) {\n        if (maxAttempts <= 0) {\n            throw new IllegalArgumentException(\"maxAttempts must be positive\");\n        }\n        Exception lastFailure = null;\n        for (int attempt = 1; attempt <= maxAttempts; attempt++) {\n            try {\n                return operation.call();\n            } catch (Exception e) {\n                lastFailure = e;\n            }\n        }\n        if (lastFailure instanceof RuntimeException) {\n            throw (RuntimeException) lastFailure;\n        }\n        throw new RuntimeException(lastFailure);\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.util.concurrent.Callable;\n\n/**\n * Retries a flaky operation up to a fixed number of times, re-throwing the\n * last failure if every attempt fails.\n */\npublic class RetryingOperation {\n\n    /**\n     * Calls {@code operation} up to {@code maxAttempts} times. Returns the\n     * first successful result. If every attempt throws, re-throws the\n     * exception from the LAST attempt (not the first), wrapped in a\n     * RuntimeException if it isn't one already.\n     */\n    public <T> T runWithRetry(Callable<T> operation, int maxAttempts) {\n        if (maxAttempts <= 0) {\n            throw new IllegalArgumentException(\"maxAttempts must be positive\");\n        }\n        Exception lastFailure = null;\n        for (int attempt = 1; attempt <= maxAttempts; attempt++) {\n            try {\n                return operation.call();\n            } catch (Exception e) {\n                lastFailure = e;\n            }\n        }\n        if (lastFailure instanceof RuntimeException) {\n            throw (RuntimeException) lastFailure;\n        }\n        throw new RuntimeException(lastFailure);\n    }\n}\n",
+            "candidate_length": 1130,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=RetryingOperationTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m"
+            }
+          }
+        },
+        {
+          "id": "09-request-id-generator",
+          "passed": false,
+          "elapsed_s": 4.6,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "09-request-id-generator",
+            "category": "java-spring",
+            "class_name": "RequestIdGenerator",
+            "response_length": 1391,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport org.springframework.stereotype.Component;\n\n/**\n * A singleton Spring bean that generates sequential request IDs of the\n * form \"REQ-<currentUserId>-<sequence>\" for the currently-processing\n * request. Because this bean is a singleton (Spring's default scope), it\n * is shared across all concurrently-handled HTTP requests in the\n * application -- it must never hold per-request mutable state as an\n * instance field.\n *\n * All per-request state is therefore kept in a ThreadLocal so that each\n * concurrently-handled request sees only its own values.\n */\n@Component\npublic class RequestIdGenerator {\n\n    private static final class RequestState {\n        private String currentUserId;\n        private int sequence = 0;\n    }\n\n    private final ThreadLocal<RequestState> requestState =\n            ThreadLocal.withInitial(RequestState::new);\n\n    /** Called once at the start of handling a request for the given user. */\n    public void startRequest(String userId) {\n        RequestState state = requestState.get();\n        state.currentUserId = userId;\n        state.sequence = 0;\n    }\n\n    /** Called to produce the next ID for the request started above. */\n    public String generateId() {\n        RequestState state = requestState.get();\n        state.sequence++;\n        return \"REQ-\" + state.currentUserId + \"-\" + state.sequence;\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport org.springframework.stereotype.Component;\n\n/**\n * A singleton Spring bean that generates sequential request IDs of the\n * form \"REQ-<currentUserId>-<sequence>\" for the currently-processing\n * request. Because this bean is a singleton (Spring's default scope), it\n * is shared across all concurrently-handled HTTP requests in the\n * application -- it must never hold per-request mutable state as an\n * instance field.\n *\n * All per-request state is therefore kept in a ThreadLocal so that each\n * concurrently-handled request sees only its own values.\n */\n@Component\npublic class RequestIdGenerator {\n\n    private static final class RequestState {\n        private String currentUserId;\n        private int sequence = 0;\n    }\n\n    private final ThreadLocal<RequestState> requestState =\n            ThreadLocal.withInitial(RequestState::new);\n\n    /** Called once at the start of handling a request for the given user. */\n    public void startRequest(String userId) {\n        RequestState state = requestState.get();\n        state.currentUserId = userId;\n        state.sequence = 0;\n    }\n\n    /** Called to produce the next ID for the request started above. */\n    public String generateId() {\n        RequestState state = requestState.get();\n        state.sequence++;\n        return \"REQ-\" + state.currentUserId + \"-\" + state.sequence;\n    }\n}\n",
+            "candidate_length": 1380,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=RequestIdGeneratorTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m"
+            }
+          }
+        },
+        {
+          "id": "10-lru-cache",
+          "passed": false,
+          "elapsed_s": 5.8,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "10-lru-cache",
+            "category": "java-spring",
+            "class_name": "LruCache",
+            "response_length": 1301,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n\n/**\n * A fixed-capacity cache that evicts the Least Recently Used entry when\n * full. \"Recently used\" is updated on both writes (put) AND reads (get) --\n * reading an entry counts as using it, so it should not be the next one\n * evicted.\n */\npublic class LruCache<K, V> {\n\n    private final int capacity;\n    private final Map<K, V> map;\n\n    public LruCache(int capacity) {\n        if (capacity <= 0) {\n            throw new IllegalArgumentException(\"capacity must be positive\");\n        }\n        this.capacity = capacity;\n        // accessOrder = true makes the map order entries from least recently\n        // accessed to most recently accessed, so reads count as usage.\n        this.map = new LinkedHashMap<K, V>(capacity, 0.75f, true) {\n            @Override\n            protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {\n                return size() > LruCache.this.capacity;\n            }\n        };\n    }\n\n    public void put(K key, V value) {\n        map.put(key, value);\n    }\n\n    public V get(K key) {\n        return map.get(key);\n    }\n\n    public boolean containsKey(K key) {\n        return map.containsKey(key);\n    }\n\n    public int size() {\n        return map.size();\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n\n/**\n * A fixed-capacity cache that evicts the Least Recently Used entry when\n * full. \"Recently used\" is updated on both writes (put) AND reads (get) --\n * reading an entry counts as using it, so it should not be the next one\n * evicted.\n */\npublic class LruCache<K, V> {\n\n    private final int capacity;\n    private final Map<K, V> map;\n\n    public LruCache(int capacity) {\n        if (capacity <= 0) {\n            throw new IllegalArgumentException(\"capacity must be positive\");\n        }\n        this.capacity = capacity;\n        // accessOrder = true makes the map order entries from least recently\n        // accessed to most recently accessed, so reads count as usage.\n        this.map = new LinkedHashMap<K, V>(capacity, 0.75f, true) {\n            @Override\n            protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {\n                return size() > LruCache.this.capacity;\n            }\n        };\n    }\n\n    public void put(K key, V value) {\n        map.put(key, value);\n    }\n\n    public V get(K key) {\n        return map.get(key);\n    }\n\n    public boolean containsKey(K key) {\n        return map.containsKey(key);\n    }\n\n    public int size() {\n        return map.size();\n    }\n}\n",
+            "candidate_length": 1290,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=LruCacheTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m"
+            }
+          }
+        }
+      ],
+      "artifact_count": 10,
+      "logs": [
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx4096m"
+      ]
+    },
+    {
+      "category": "sql-migrations",
+      "n_pass": 5,
+      "n_total": 6,
+      "wall_s": 16.448994398117065,
+      "returncode": 1,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-add-column-not-null",
+          "passed": true,
+          "elapsed_s": 1.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "01-add-column-not-null",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/01-add-column-not-null",
+            "response_length": 680,
+            "response_excerpt": "```sql\n-- Add shipping_status with a default so existing rows are backfilled\n-- (a NOT NULL column without a default cannot be added to a non-empty table).\nALTER TABLE orders\n    ADD COLUMN IF NOT EXISTS shipping_status TEXT NOT NULL DEFAULT 'pending';\n\n-- Backfill any rows that somehow lack a value (defensive / re-run safe).\nUPDATE orders\n   SET shipping_status = 'pending'\n WHERE shipping_status IS NULL;\n\n-- Constrain allowed values for future rows.\nALTER TABLE orders DROP CONSTRAINT IF EXISTS orders_shipping_status_check;\nALTER TABLE orders\n    ADD CONSTRAINT orders_shipping_status_check\n    CHECK (shipping_status IN ('pending', 'shipped', 'delivered', 'returned'));\n```",
+            "candidate_sql": "-- Add shipping_status with a default so existing rows are backfilled\n-- (a NOT NULL column without a default cannot be added to a non-empty table).\nALTER TABLE orders\n    ADD COLUMN IF NOT EXISTS shipping_status TEXT NOT NULL DEFAULT 'pending';\n\n-- Backfill any rows that somehow lack a value (defensive / re-run safe).\nUPDATE orders\n   SET shipping_status = 'pending'\n WHERE shipping_status IS NULL;\n\n-- Constrain allowed values for future rows.\nALTER TABLE orders DROP CONSTRAINT IF EXISTS orders_shipping_status_check;\nALTER TABLE orders\n    ADD CONSTRAINT orders_shipping_status_check\n    CHECK (shipping_status IN ('pending', 'shipped', 'delivered', 'returned'));\n",
+            "candidate_length": 670,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/01-add-column-not-null",
+                "up.candidate.sql"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "02-unique-constraint-dupes",
+          "passed": false,
+          "elapsed_s": 3.5,
+          "reasons": [
+            "verify.sh failed (exit 1):",
+            "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes =="
+          ],
+          "artifact": {
+            "task_id": "02-unique-constraint-dupes",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes",
+            "response_length": 746,
+            "response_excerpt": "```sql\nBEGIN;\n\n-- The existing data contains duplicate email values (e.g. rows 1 and 3 both\n-- use 'alice@example.com'), which would make the UNIQUE constraint fail.\n-- Collapse duplicates first, keeping the oldest row (lowest id) for each\n-- email address so every distinct email value is preserved.\nDELETE FROM users AS d\nUSING users AS k\nWHERE d.email = k.email\n  AND d.id > k.id;\n\n-- Add the unique constraint, but only if it is not already present so the\n-- migration can safely be re-run.\nDO $$\nBEGIN\n  IF NOT EXISTS (\n    SELECT 1\n    FROM pg_constraint\n    WHERE conrelid = 'users'::regclass\n      AND conname = 'users_email_key'\n  ) THEN\n    ALTER TABLE users ADD CONSTRAINT users_email_key UNIQUE (email);\n  END IF;\nEND\n$$;\n\nCOMMIT;\n```",
+            "candidate_sql": "BEGIN;\n\n-- The existing data contains duplicate email values (e.g. rows 1 and 3 both\n-- use 'alice@example.com'), which would make the UNIQUE constraint fail.\n-- Collapse duplicates first, keeping the oldest row (lowest id) for each\n-- email address so every distinct email value is preserved.\nDELETE FROM users AS d\nUSING users AS k\nWHERE d.email = k.email\n  AND d.id > k.id;\n\n-- Add the unique constraint, but only if it is not already present so the\n-- migration can safely be re-run.\nDO $$\nBEGIN\n  IF NOT EXISTS (\n    SELECT 1\n    FROM pg_constraint\n    WHERE conrelid = 'users'::regclass\n      AND conname = 'users_email_key'\n  ) THEN\n    ALTER TABLE users ADD CONSTRAINT users_email_key UNIQUE (email);\n  END IF;\nEND\n$$;\n\nCOMMIT;\n",
+            "candidate_length": 736,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes",
+                "up.candidate.sql"
+              ],
+              "returncode": 1,
+              "output_tail": "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes ==\n== Migration file: up.candidate.sql ==\nCREATE DATABASE\n-- Applying seed.sql --\nCREATE TABLE\nINSERT 0 4\n-- Applying up.candidate.sql (dry-run of the migration under test) --\nBEGIN\nDELETE 1\nDO\nCOMMIT\n-- Running check.sql --\nno_rows_deleted|f\nunique_constraint_exists|t\nduplicate_insert_rejected|t\nFAIL: check 'no_rows_deleted' returned 'f' (expected 't')"
+            }
+          }
+        },
+        {
+          "id": "03-rename-column-view",
+          "passed": true,
+          "elapsed_s": 4.1,
+          "reasons": [],
+          "artifact": {
+            "task_id": "03-rename-column-view",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/03-rename-column-view",
+            "response_length": 1820,
+            "response_excerpt": "```sql\n-- Rename products.qty -> products.quantity_in_stock, preserving existing data.\n-- (The original script dropped the column, which destroyed the qty values and\n--  also failed outright because the low_stock_products view depends on it.)\n\nDO $$\nBEGIN\n    IF EXISTS (\n        SELECT 1 FROM information_schema.columns\n        WHERE table_schema = 'public'\n          AND table_name = 'products'\n          AND column_name = 'qty'\n    ) AND NOT EXISTS (\n        SELECT 1 FROM information_schema.columns\n        WHERE table_schema = 'public'\n          AND table_name = 'products'\n          AND column_name = 'quantity_in_stock'\n    ) THEN\n        ALTER TABLE products RENAME COLUMN qty TO quantity_in_stock;\n    END IF;\n\n    -- Ensure the column exists with the intended definition even if the rename\n    -- was already applied (or the column was created some other way).\n    IF EXISTS (\n        SELECT 1 FROM information_schema.columns\n        WHERE table_schema = 'public'\n          AND table_name = 'products'\n          AND column_name = 'quantity_in_stock'\n    ) THEN\n        UPDATE products\n           SET quantity_in_stock = 0\n         WHERE quantity_in_stock IS NULL;\n\n        ALTER TABLE products\n            ALTER COLUMN quantity_in_stock SET DEFAULT 0,\n            ALTER COLUMN quantity_in_stock SET NOT NULL;\n\n        ALTER TABLE products\n            ADD CONSTRAINT products_quantity_in_stock_non_negative\n            CHECK (quantity_in_stock >= 0) NOT VALID;\n\n        ALTER TABLE products\n            VALIDATE CONSTRAINT products_quantity_in_stock_non_negative;\n    END IF;\nEND\n$$;\n\n-- Recreate the dependent view against the new column name so it keeps working.\nCREATE OR REPLACE VIEW low_stock_products AS\n    SELECT id, name, quantity_in_stock AS qty\n    FROM products\n    WHERE quantity_in_stock < 10;\n```",
+            "candidate_sql": "-- Rename products.qty -> products.quantity_in_stock, preserving existing data.\n-- (The original script dropped the column, which destroyed the qty values and\n--  also failed outright because the low_stock_products view depends on it.)\n\nDO $$\nBEGIN\n    IF EXISTS (\n        SELECT 1 FROM information_schema.columns\n        WHERE table_schema = 'public'\n          AND table_name = 'products'\n          AND column_name = 'qty'\n    ) AND NOT EXISTS (\n        SELECT 1 FROM information_schema.columns\n        WHERE table_schema = 'public'\n          AND table_name = 'products'\n          AND column_name = 'quantity_in_stock'\n    ) THEN\n        ALTER TABLE products RENAME COLUMN qty TO quantity_in_stock;\n    END IF;\n\n    -- Ensure the column exists with the intended definition even if the rename\n    -- was already applied (or the column was created some other way).\n    IF EXISTS (\n        SELECT 1 FROM information_schema.columns\n        WHERE table_schema = 'public'\n          AND table_name = 'products'\n          AND column_name = 'quantity_in_stock'\n    ) THEN\n        UPDATE products\n           SET quantity_in_stock = 0\n         WHERE quantity_in_stock IS NULL;\n\n        ALTER TABLE products\n            ALTER COLUMN quantity_in_stock SET DEFAULT 0,\n            ALTER COLUMN quantity_in_stock SET NOT NULL;\n\n        ALTER TABLE products\n            ADD CONSTRAINT products_quantity_in_stock_non_negative\n            CHECK (quantity_in_stock >= 0) NOT VALID;\n\n        ALTER TABLE products\n            VALIDATE CONSTRAINT products_quantity_in_stock_non_negative;\n    END IF;\nEND\n$$;\n\n-- Recreate the dependent view against the new column name so it keeps working.\nCREATE OR REPLACE VIEW low_stock_products AS\n    SELECT id, name, quantity_in_stock AS qty\n    FROM products\n    WHERE quantity_in_stock < 10;\n",
+            "candidate_length": 1810,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/03-rename-column-view",
+                "up.candidate.sql"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "04-non-idempotent-migration",
+          "passed": true,
+          "elapsed_s": 1.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "04-non-idempotent-migration",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/04-non-idempotent-migration",
+            "response_length": 352,
+            "response_excerpt": "```sql\nALTER TABLE accounts ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT true;\n\nCREATE INDEX IF NOT EXISTS idx_accounts_is_active ON accounts (is_active);\n\nCREATE TABLE IF NOT EXISTS account_tiers (\n    name TEXT PRIMARY KEY\n);\n\nINSERT INTO account_tiers (name) VALUES ('free'), ('pro'), ('enterprise')\nON CONFLICT (name) DO NOTHING;\n```",
+            "candidate_sql": "ALTER TABLE accounts ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT true;\n\nCREATE INDEX IF NOT EXISTS idx_accounts_is_active ON accounts (is_active);\n\nCREATE TABLE IF NOT EXISTS account_tiers (\n    name TEXT PRIMARY KEY\n);\n\nINSERT INTO account_tiers (name) VALUES ('free'), ('pro'), ('enterprise')\nON CONFLICT (name) DO NOTHING;\n",
+            "candidate_length": 342,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/04-non-idempotent-migration",
+                "up.candidate.sql"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "05-fk-missing-unique-target",
+          "passed": true,
+          "elapsed_s": 4.1,
+          "reasons": [],
+          "artifact": {
+            "task_id": "05-fk-missing-unique-target",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target",
+            "response_length": 1409,
+            "response_excerpt": "```sql\n-- 1) Make sure warehouse codes are actually unique before we can reference them\n--    from a foreign key (dedupe defensively, keeping the lowest id per code).\nDELETE FROM warehouses w\nUSING warehouses w2\nWHERE w.code = w2.code\n  AND w.id > w2.id;\n\n-- 2) Enforce uniqueness of the business code (idempotent).\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT 1 FROM pg_constraint\n        WHERE conrelid = 'warehouses'::regclass\n          AND contype = 'u'\n          AND conkey = ARRAY[(\n              SELECT attnum FROM pg_attribute\n              WHERE attrelid = 'warehouses'::regclass AND attname = 'code'\n          )]\n    ) THEN\n        ALTER TABLE warehouses ADD CONSTRAINT warehouses_code_key UNIQUE (code);\n    END IF;\nEND\n$$;\n\n-- 3) Add the new column (idempotent).\nALTER TABLE shipments ADD COLUMN IF NOT EXISTS warehouse_code TEXT;\n\n-- 4) Backfill existing shipment rows.  There is no warehouse information on\n--    shipments, so leave them NULL rather than inventing a value (the column\n--    stays nullable so existing rows are preserved and the FK is not violated).\nUPDATE shipments\nSET warehouse_code = NULL\nWHERE warehouse_code IS NULL;\n\n-- 5) Add the foreign key (idempotent).\nALTER TABLE shipments DROP CONSTRAINT IF EXISTS fk_shipments_warehouse_code;\n\nALTER TABLE shipments\n    ADD CONSTRAINT fk_shipments_warehouse_code\n    FOREIGN KEY (warehouse_code) REFERENCES warehouses (code);\n```",
+            "candidate_sql": "-- 1) Make sure warehouse codes are actually unique before we can reference them\n--    from a foreign key (dedupe defensively, keeping the lowest id per code).\nDELETE FROM warehouses w\nUSING warehouses w2\nWHERE w.code = w2.code\n  AND w.id > w2.id;\n\n-- 2) Enforce uniqueness of the business code (idempotent).\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT 1 FROM pg_constraint\n        WHERE conrelid = 'warehouses'::regclass\n          AND contype = 'u'\n          AND conkey = ARRAY[(\n              SELECT attnum FROM pg_attribute\n              WHERE attrelid = 'warehouses'::regclass AND attname = 'code'\n          )]\n    ) THEN\n        ALTER TABLE warehouses ADD CONSTRAINT warehouses_code_key UNIQUE (code);\n    END IF;\nEND\n$$;\n\n-- 3) Add the new column (idempotent).\nALTER TABLE shipments ADD COLUMN IF NOT EXISTS warehouse_code TEXT;\n\n-- 4) Backfill existing shipment rows.  There is no warehouse information on\n--    shipments, so leave them NULL rather than inventing a value (the column\n--    stays nullable so existing rows are preserved and the FK is not violated).\nUPDATE shipments\nSET warehouse_code = NULL\nWHERE warehouse_code IS NULL;\n\n-- 5) Add the foreign key (idempotent).\nALTER TABLE shipments DROP CONSTRAINT IF EXISTS fk_shipments_warehouse_code;\n\nALTER TABLE shipments\n    ADD CONSTRAINT fk_shipments_warehouse_code\n    FOREIGN KEY (warehouse_code) REFERENCES warehouses (code);\n",
+            "candidate_length": 1399,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target",
+                "up.candidate.sql"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "06-bad-backfill-update",
+          "passed": true,
+          "elapsed_s": 1.2,
+          "reasons": [],
+          "artifact": {
+            "task_id": "06-bad-backfill-update",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/06-bad-backfill-update",
+            "response_length": 175,
+            "response_excerpt": "```sql\nUPDATE orders AS o\nSET discount_percent = dc.percent\nFROM discount_codes AS dc\nWHERE o.discount_code = dc.code\n  AND o.discount_percent IS DISTINCT FROM dc.percent;\n```",
+            "candidate_sql": "UPDATE orders AS o\nSET discount_percent = dc.percent\nFROM discount_codes AS dc\nWHERE o.discount_code = dc.code\n  AND o.discount_percent IS DISTINCT FROM dc.percent;\n",
+            "candidate_length": 165,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/06-bad-backfill-update",
+                "up.candidate.sql"
+              ],
+              "returncode": 0
+            }
+          }
+        }
+      ],
+      "artifact_count": 6,
+      "logs": [
+        "== Migration file: up.candidate.sql ==",
+        "CREATE DATABASE",
+        "-- Applying seed.sql --",
+        "CREATE TABLE",
+        "INSERT 0 4",
+        "-- Applying up.candidate.sql (dry-run of the migration under test) --",
+        "BEGIN",
+        "DELETE 1",
+        "DO",
+        "COMMIT",
+        "-- Running check.sql --",
+        "no_rows_deleted|f",
+        "unique_constraint_exists|t",
+        "duplicate_insert_rejected|t",
+        "FAIL: check 'no_rows_deleted' returned 'f' (expected 't')"
+      ]
+    }
+  ]
+}

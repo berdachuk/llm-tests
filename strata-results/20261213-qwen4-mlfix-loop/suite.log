@@ -1,0 +1,32 @@
+=== smoke ===
+smoke_ok ct=67 wall=0.46 tok_s=144.2
+=== qualbench-50 ===
+qualbench_exit=1
+=== agentbench default ===
+agentbench_default_exit=1
+=== agentbench full (slow+concurrency) ===
+agentbench_full_exit=1
+=== HumanEval full ===
+humaneval_exit=1
+=== HE eval retry ===
+=== HE eval-only (existing samples) ===
+humaneval_eval_exit=0
+=== retry java-spring + sql-migrations (JDK21) ===
+java_sql_retry_exit=1
+=== LiveCodeBench release_v5 ===
+lcb_copied_to=/home/berdachuk/src/LiveCodeBench/output/Qwen4-Q4KXL-mlfix-20261213
+lcb_exit=0
+=== multimodal suite=smoke ===
+mm-smoke_exit=127
+=== multimodal suite=mmmu-subset ===
+mmmu_exit=127
+=== multimodal suite=video ===
+mm-video_exit=127
+RESUME_DONE 2026-12-13T20:52:41+03:00 suite_rc=127
+=== multimodal suite=smoke ===
+mm-smoke_exit=0
+=== multimodal suite=mmmu-subset ===
+mmmu_exit=0
+=== multimodal suite=video ===
+mm-video_exit=0
+MM_DONE 2026-12-13T21:02:55+03:00 rc=0
