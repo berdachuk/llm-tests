@@ -1,0 +1,12 @@
+
+=== close target_prompt≈1048256 chars=2715860 best=1046101 ===
+{"ok":true,"status":200,"dt":200.637,"chars":2715860,"prompt_tokens":1048257,"completion_tokens":2,"content":"OK","error":null}
+
+=== close target_prompt≈1048512 chars=2716521 best=1048257 ===
+{"ok":true,"status":200,"dt":197.968,"chars":2716521,"prompt_tokens":1048516,"completion_tokens":2,"content":"OK","error":null}
+
+=== close target_prompt≈1050624 chars=2721983 best=1048516 ===
+{"ok":false,"status":400,"dt":0.028,"chars":2721983,"prompt_tokens":null,"completion_tokens":null,"content":null,"error":"request exceeds the context window: prompt (1050627 tokens) leaves no room to answer in the context (1048576); requests are never truncated"}
+HARD_FAIL chars=2721983 status=400 error=request exceeds the context window: prompt (1050627 tokens) leaves no room to answer in the context (1048576); requests are never truncated
+BEST_PROMPT 1048516 CEILING 1048576
+WROTE /home/berdachuk/projects-llm-test/llm-tests/basalt-results/20261219-swift-ctx-ceiling-73/ctx-probe-close.json

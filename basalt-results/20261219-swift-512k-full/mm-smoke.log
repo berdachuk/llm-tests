@@ -1,0 +1,12 @@
+=== Preflight: checking server model list ===
+Preflight OK: model 'qwen4-35b-a3b-swift-nvfp4' is advertised (1 model(s) total).
+
+=== Running category: multimodal (per-task timeout 900s) ===
+      suite=smoke items=16 accuracy=100.0% strict=100.0% domain-range=0.0%
+      per-item records: /home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/multimodal/results/mm-smoke-20261219-144412.jsonl
+--- multimodal: 4/4 passed (17.1s wall) ---
+
+=== TOTAL: 4/4 passed (17.1s wall) ===
+Report written to:
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-basalt-swift-nvfp4-512k-mm-20261219-1444-smoke-20261219-144429.json
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-basalt-swift-nvfp4-512k-mm-20261219-1444-smoke-20261219-144429.md

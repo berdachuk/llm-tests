@@ -1,0 +1,41 @@
+CEILING 1048576 status_ctx {"native":1048576,"max_positions":1048576,"elastic_kv_ceiling":1048576}
+CAL {"ok":true,"status":200,"dt":2.447,"chars":40000,"aim":0,"prompt_tokens":15468,"completion_tokens":2,"content":"OK","error":null}
+chars_per_token=2.586
+
+=== aim_prompt_tokens≈262144 chars=677900 ===
+{"ok":true,"status":200,"dt":30.13,"chars":677900,"aim":262144,"prompt_tokens":261683,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim_prompt_tokens≈524288 chars=1355800 ===
+{"ok":true,"status":200,"dt":71.18,"chars":1355800,"aim":524288,"prompt_tokens":523328,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim_prompt_tokens≈786432 chars=2033700 ===
+{"ok":true,"status":200,"dt":122.352,"chars":2033700,"aim":786432,"prompt_tokens":784973,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim_prompt_tokens≈943718 chars=2440439 ===
+{"ok":true,"status":200,"dt":153.02,"chars":2440439,"aim":943718,"prompt_tokens":941954,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim_prompt_tokens≈996147 chars=2576020 ===
+{"ok":true,"status":200,"dt":167.393,"chars":2576020,"aim":996147,"prompt_tokens":994287,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim_prompt_tokens≈1027604 chars=2657367 ===
+{"ok":true,"status":200,"dt":182.523,"chars":2657367,"aim":1027604,"prompt_tokens":1025683,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim_prompt_tokens≈1046528 chars=2706304 ===
+{"ok":true,"status":200,"dt":192.67,"chars":2706304,"aim":1046528,"prompt_tokens":1044576,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim_prompt_tokens≈1048064 chars=2710276 ===
+{"ok":true,"status":200,"dt":192.101,"chars":2710276,"aim":1048064,"prompt_tokens":1046101,"completion_tokens":2,"content":"OK","error":null}
+
+=== bisect aim=1047210 chars=2708068 lo=1046101 hi=1048320 ===
+{"ok":true,"status":200,"dt":189.816,"chars":2708068,"aim":1047210,"prompt_tokens":1045256,"completion_tokens":2,"content":"OK","error":null}
+
+=== bisect aim=1046788 chars=2706976 lo=1045256 hi=1048320 ===
+{"ok":true,"status":200,"dt":194.772,"chars":2706976,"aim":1046788,"prompt_tokens":1044829,"completion_tokens":2,"content":"OK","error":null}
+
+=== bisect aim=1046574 chars=2706423 lo=1044829 hi=1048320 ===
+{"ok":true,"status":200,"dt":195.31,"chars":2706423,"aim":1046574,"prompt_tokens":1044621,"completion_tokens":2,"content":"OK","error":null}
+
+=== bisect aim=1046470 chars=2706154 lo=1044621 hi=1048320 ===
+{"ok":true,"status":200,"dt":206.351,"chars":2706154,"aim":1046470,"prompt_tokens":1044514,"completion_tokens":2,"content":"OK","error":null}
+
+=== bisect aim=1046417 chars=2706017 lo=1044514 hi=1048320 ===

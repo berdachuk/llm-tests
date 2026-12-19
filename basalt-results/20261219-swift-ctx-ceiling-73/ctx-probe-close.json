@@ -1,0 +1,37 @@
+{
+  "ceiling": 1048576,
+  "best_prompt_tokens_ok": 1048516,
+  "chars_per_token_at_top": 2.590835875312231,
+  "results": [
+    {
+      "ok": true,
+      "status": 200,
+      "dt": 200.637,
+      "chars": 2715860,
+      "prompt_tokens": 1048257,
+      "completion_tokens": 2,
+      "content": "OK",
+      "error": null
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "dt": 197.968,
+      "chars": 2716521,
+      "prompt_tokens": 1048516,
+      "completion_tokens": 2,
+      "content": "OK",
+      "error": null
+    },
+    {
+      "ok": false,
+      "status": 400,
+      "dt": 0.028,
+      "chars": 2721983,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "content": null,
+      "error": "request exceeds the context window: prompt (1050627 tokens) leaves no room to answer in the context (1048576); requests are never truncated"
+    }
+  ]
+}

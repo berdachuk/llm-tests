@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "/mnt/nvme1n1p1/models/basalt/Swift-Qwen4-35B-A3B-NVFP4.basalt",
+      "alias": "qwen4-35b-a3b-swift-nvfp4",
+      "gpu": "0",
+      "kv": "nvfp4",
+      "max-context": 1048576,
+      "max-running": 1,
+      "vision": "dynamic",
+      "fit-max-tokens": true
+    }
+  ],
+  "engine": {
+    "expert-cache": 6500,
+    "spec": 8,
+    "vram-reserve-mib": 700,
+    "ple-io": "direct"
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18098
+  }
+}

@@ -50,7 +50,9 @@ agentbench/
                       lives here -- see .env.sample for the full list.
   conftest.py         Pytest fixtures/options built on top of settings.py.
   tests/
-    test_basic_compat.py            Protocol-alive sanity checks.
+    test_basic_compat.py            Protocol-alive sanity checks, including
+                                    the output cap when
+                                    AGENTBENCH_MIN_OUTPUT_TOKENS is set.
     test_reasoning.py               Reasoning/thinking extraction.
     test_tool_calling.py            Tool-call wire-format correctness.
     test_agentic_sessions.py        Multi-turn, multi-tool session replay.

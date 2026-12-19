@@ -1,0 +1,238 @@
+=== Preflight: checking server model list ===
+Preflight OK: model 'qwen4-35b-a3b-swift-nvfp4' is advertised (1 model(s) total).
+
+=== Running category: java-spring (per-task timeout 180s) ===
+    [FATAL] Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11
+     @ 
+    [ERROR] The build could not read 1 project -> [Help 1]
+    [ERROR]   
+    [ERROR]   The project com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT (/home/berdachuk/tmp/qualbench-java-01-pagination-calculator-922nkls6/pom.xml) has 1 error
+    [ERROR]     Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11 -> [Help 2]
+    [ERROR] 
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] 
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+    [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+    Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m
+    Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m
+    WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+    WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+    WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+    WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+    [FATAL] Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11
+     @ 
+    [ERROR] The build could not read 1 project -> [Help 1]
+    [ERROR]   
+    [ERROR]   The project com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT (/home/berdachuk/tmp/qualbench-java-02-discount-calculator-yewuvwim/pom.xml) has 1 error
+    [ERROR]     Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11 -> [Help 2]
+    [ERROR] 
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] 
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+    [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+    Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m
+    Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m
+    WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+    WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+    WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+    WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+    [FATAL] Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11
+     @ 
+    [ERROR] The build could not read 1 project -> [Help 1]
+    [ERROR]   
+    [ERROR]   The project com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT (/home/berdachuk/tmp/qualbench-java-03-inventory-counter-nu6ewqpt/pom.xml) has 1 error
+    [ERROR]     Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11 -> [Help 2]
+    [ERROR] 
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] 
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+    [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+    Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m
+    Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m
+    WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+    WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+    WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+    WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+    [FATAL] Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11
+     @ 
+    [ERROR] The build could not read 1 project -> [Help 1]
+    [ERROR]   
+    [ERROR]   The project com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT (/home/berdachuk/tmp/qualbench-java-04-date-range-overlap-19b2rs8k/pom.xml) has 1 error
+    [ERROR]     Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11 -> [Help 2]
+    [ERROR] 
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] 
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+    [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+    Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m
+    Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m
+    WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+    WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+    WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+    WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+    [FATAL] Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11
+     @ 
+    [ERROR] The build could not read 1 project -> [Help 1]
+    [ERROR]   
+    [ERROR]   The project com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT (/home/berdachuk/tmp/qualbench-java-05-csv-field-parser-8kuxbov0/pom.xml) has 1 error
+    [ERROR]     Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11 -> [Help 2]
+    [ERROR] 
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] 
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+    [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+    Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m
+    Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m
+    WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+    WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+    WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+    WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+    [FATAL] Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11
+     @ 
+    [ERROR] The build could not read 1 project -> [Help 1]
+    [ERROR]   
+    [ERROR]   The project com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT (/home/berdachuk/tmp/qualbench-java-06-moving-average-orzijo35/pom.xml) has 1 error
+    [ERROR]     Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11 -> [Help 2]
+    [ERROR] 
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] 
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+    [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+    Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m
+    Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m
+    WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+    WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+    WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+    WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+    [FATAL] Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11
+     @ 
+    [ERROR] The build could not read 1 project -> [Help 1]
+    [ERROR]   
+    [ERROR]   The project com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT (/home/berdachuk/tmp/qualbench-java-07-money-36ao5utv/pom.xml) has 1 error
+    [ERROR]     Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11 -> [Help 2]
+    [ERROR] 
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] 
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+    [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+    Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m
+    Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m
+    WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+    WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+    WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+    WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+    [FATAL] Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11
+     @ 
+    [ERROR] The build could not read 1 project -> [Help 1]
+    [ERROR]   
+    [ERROR]   The project com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT (/home/berdachuk/tmp/qualbench-java-08-retrying-operation-bq34hffo/pom.xml) has 1 error
+    [ERROR]     Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11 -> [Help 2]
+    [ERROR] 
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] 
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+    [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+    Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m
+    Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m
+    WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+    WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+    WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+    WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+    [FATAL] Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11
+     @ 
+    [ERROR] The build could not read 1 project -> [Help 1]
+    [ERROR]   
+    [ERROR]   The project com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT (/home/berdachuk/tmp/qualbench-java-09-request-id-generator-7ufp4xmo/pom.xml) has 1 error
+    [ERROR]     Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11 -> [Help 2]
+    [ERROR] 
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] 
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+    [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+    Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m
+    Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m
+    WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+    WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+    WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+    WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+    [FATAL] Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11
+     @ 
+    [ERROR] The build could not read 1 project -> [Help 1]
+    [ERROR]   
+    [ERROR]   The project com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT (/home/berdachuk/tmp/qualbench-java-10-lru-cache-fc6z1qaj/pom.xml) has 1 error
+    [ERROR]     Non-resolvable parent POM for com.qualbench:java-spring-fixture:0.0.1-SNAPSHOT: The following artifacts could not be resolved: org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 (absent): Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.springframework.boot:spring-boot-starter-parent:pom:3.4.2 has not been downloaded from it before. and 'parent.relativePath' points at no local POM @ line 7, column 11 -> [Help 2]
+    [ERROR] 
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] 
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+    [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/UnresolvableModelException
+    Picked up JAVA_TOOL_OPTIONS: -Xms1024m -Xmx8192m
+    Picked up _JAVA_OPTIONS: -Xms1024m -Xmx8192m
+    WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+    WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/home/berdachuk/soft/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+    WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+    WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+--- java-spring: 0/10 passed (22.9s wall) ---
+
+=== Running category: ts-angular (per-task timeout 300s) ===
+    Error: Could not find the '@angular/build:unit-test' builder's node package.
+    Error: Could not find the '@angular/build:unit-test' builder's node package.
+    Error: Could not find the '@angular/build:unit-test' builder's node package.
+    Error: Could not find the '@angular/build:unit-test' builder's node package.
+    Error: Could not find the '@angular/build:unit-test' builder's node package.
+    Error: Could not find the '@angular/build:unit-test' builder's node package.
+    Error: Could not find the '@angular/build:unit-test' builder's node package.
+    Error: Could not find the '@angular/build:unit-test' builder's node package.
+--- ts-angular: 0/8 passed (11.6s wall) ---
+
+=== Running category: sql-migrations (per-task timeout 300s) ===
+    == Migration file: up.candidate.sql ==
+    CREATE DATABASE
+    -- Applying seed.sql --
+    CREATE TABLE
+    INSERT 0 4
+    -- Applying up.candidate.sql (dry-run of the migration under test) --
+    DELETE 1
+    ALTER TABLE
+    ALTER TABLE
+    -- Running check.sql --
+    no_rows_deleted|f
+    unique_constraint_exists|t
+    duplicate_insert_rejected|t
+    FAIL: check 'no_rows_deleted' returned 'f' (expected 't')
+    psql:/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/02-unique-constraint-dupes/up.candidate.sql:8: NOTICE:  constraint "users_email_key" of relation "users" does not exist, skipping
+--- sql-migrations: 5/6 passed (14.2s wall) ---
+
+=== Running category: mcp-tools (per-task timeout 120s) ===
+--- mcp-tools: 8/8 passed (4.5s wall) ---
+
+=== Running category: security-review (per-task timeout 180s) ===
+--- security-review: 6/8 passed (134.7s wall) ---
+
+=== Running category: long-context (per-task timeout 600s) ===
+--- long-context: 10/10 passed (117.7s wall) ---
+
+=== TOTAL: 29/50 passed (305.7s wall) ===
+Report written to:
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-basalt-swift-nvfp4-512k-20261219-1436-20261219-144205.json
+  /home/berdachuk/projects-llm-test/llm-tests/qualbench/results/run-basalt-swift-nvfp4-512k-20261219-1436-20261219-144205.md

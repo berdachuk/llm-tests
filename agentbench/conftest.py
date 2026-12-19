@@ -120,6 +120,11 @@ def agent_context_window() -> int:
 
 
 @pytest.fixture(scope="session")
+def agent_min_output_tokens() -> int:
+    return settings.MIN_OUTPUT_TOKENS
+
+
+@pytest.fixture(scope="session")
 def agent_max_running_requests() -> int:
     return settings.MAX_RUNNING_REQUESTS
 

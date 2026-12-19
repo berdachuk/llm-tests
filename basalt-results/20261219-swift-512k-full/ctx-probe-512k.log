@@ -1,0 +1,31 @@
+CEILING 524288
+CAL {"ok":true,"status":200,"dt":1.836,"chars":40000,"prompt_tokens":15468,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim≈131072 chars=338950 ===
+{"ok":true,"status":200,"dt":16.044,"chars":338950,"prompt_tokens":130855,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim≈262144 chars=679024 ===
+{"ok":true,"status":200,"dt":33.989,"chars":679024,"prompt_tokens":262109,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim≈393216 chars=1018672 ===
+{"ok":true,"status":200,"dt":53.406,"chars":1018672,"prompt_tokens":393204,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim≈471859 chars=1222443 ===
+{"ok":true,"status":200,"dt":66.301,"chars":1222443,"prompt_tokens":471854,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim≈498073 chars=1290369 ===
+{"ok":true,"status":200,"dt":70.562,"chars":1290369,"prompt_tokens":498074,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim≈519045 chars=1344698 ===
+{"ok":true,"status":200,"dt":74.158,"chars":1344698,"prompt_tokens":519042,"completion_tokens":2,"content":"OK","error":null}
+
+=== aim≈522240 chars=1352983 ===
+{"ok":true,"status":200,"dt":74.77,"chars":1352983,"prompt_tokens":522235,"completion_tokens":2,"content":"OK","error":null}
+
+=== close target≈523968 chars=1357473 best=522235 ===
+{"ok":true,"status":200,"dt":74.973,"chars":1357473,"prompt_tokens":523971,"completion_tokens":2,"content":"OK","error":null}
+
+=== overshoot chars=1368085 ===
+{"ok":false,"status":400,"dt":0.017,"chars":1368085,"prompt_tokens":null,"completion_tokens":null,"content":null,"error":"request exceeds the context window: prompt (528065 tokens) leaves no room to answer in the context (524288); requests are never truncated"}
+BEST_PROMPT 523971 CEILING 524288 OVERSHOOT_OK false
+WROTE /home/berdachuk/projects-llm-test/llm-tests/basalt-results/20261219-swift-512k-full/ctx-probe-512k.json

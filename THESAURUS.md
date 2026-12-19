@@ -18,6 +18,7 @@ Shared vocabulary for hosts, engines, model ids, ports, and test suites used on 
 | Term | Code / id | Meaning |
 | --- | --- | --- |
 | **llm-server** | `llm-server`, `berda@192.168.0.175` | Physical host with RTX 4090 (GPU0) + RTX 5060 Ti (GPU1). SSH alias `llm-server`. |
+| **berdachuk-pc** | `192.168.0.73` | Local desktop: RTX 5060 Ti 16 GB, ~62 GB RAM. Basalt lives here. **Not** `.175`. |
 | **`.175`** | `192.168.0.175` | Primary **ethernet** LAN IP. Nginx and Docker publishes bind here. **Prefer** this for all clients. |
 | **`.88`** | `192.168.0.88` | Legacy Wi‑Fi IP / shorthand in older doc names (`STRATA_88_*`, `EMBEDDINGS_88`). Same machine as `.175`; **avoid** pointing services at it. |
 | **`.51`** | nginx edge | Public reverse proxy host for `llm-88.berdachuk.com` / paths into Bifrost and LAN backends. |
@@ -43,6 +44,15 @@ Shared vocabulary for hosts, engines, model ids, ports, and test suites used on 
 | **GLM-5.3-Flash** | `glm-5.3-flash` | Served id under Maya; hard **32K** context. Report [`MAYA_GLM53_FLASH_175_REPORT.md`](MAYA_GLM53_FLASH_175_REPORT.md). |
 | **gpu-unlock** | `gpu_unlock.targets=PCI` | Kernel module raising GeForce tensor rate (Ada experimental). On this IQ3_S path: **≈0%** gain; leave cmdline **without** targets. Report [`GPU_UNLOCK_4090_STRATA_REPORT.md`](GPU_UNLOCK_4090_STRATA_REPORT.md). |
 | **layer_split** | Strata multi-GPU | Split model layers across 4090+5060 Ti. Works but **slows** long prefill here; prod uses GPU0 only. |
+
+## Basalt on berdachuk-pc (not production Strata)
+
+| Term | Code / id | Meaning |
+| --- | --- | --- |
+| **Basalt** | `jesdga95/basalt` | Blackwell-only engine (sm_120). `current` stays **0.5.0**; the Swift stand on this host runs **0.9.0**. Not a systemd unit. |
+| **Basalt listen** | `http://127.0.0.1:18098` | Swift Qwen4 coding stand. Also on LAN `:18098` with the local API key. **Avoid** `:8080` here: Open WebUI already binds it. |
+| **Basalt served id** | `qwen4-35b-a3b-swift-nvfp4` | Id from `/v1/models`. Bifrost: `basalt-73/qwen4-35b-a3b-swift-nvfp4`. |
+| **Basalt n_ctx** | `524288` | Coding default (`kv=int8`, `expert-cache=6500`). Live probe: prompt **523971** accepted, **528065** rejected. Model/engine max remains 1048576; int8 on this card does not start at 1M. Full suite: [`basalt-results/20261219-swift-512k-full/SUMMARY.md`](basalt-results/20261219-swift-512k-full/SUMMARY.md). |
 
 ## GPU1 services (ASR / embeddings / decisions)
 
@@ -85,7 +95,7 @@ Shared vocabulary for hosts, engines, model ids, ports, and test suites used on 
 | Prefer | Avoid |
 | --- | --- |
 | `.175` / `llm-server` | `.88` as service bind or nginx upstream |
-| `qwen3.8-flash-next-iq3_s` | Retired compat alias `qwen3.6-35b-a3b` |
+| `qwen3.8-flash-next-iq3_s` on `.175` | Retired compat alias `qwen3.6-35b-a3b` |
 | Strata Bearer on LAN `:8080` | Using VK or LLM_88 key against raw `:8080` |
 | VK (`sk-bf-…`) on Bifrost `/v1` | Strata production key on Bifrost |
 | `POST /pooling` for FRIDA | Treating FRIDA as chat completions |

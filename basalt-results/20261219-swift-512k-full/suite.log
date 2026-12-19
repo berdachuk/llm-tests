@@ -1,0 +1,33 @@
+=== FULL START 2026-12-19T14:28:47+03:00 model=qwen4-35b-a3b-swift-nvfp4 ctx=524288 ===
+=== SMOKE LOCAL 2026-12-19T14:28:47+03:00 ===
+smoke_local_exit=0
+=== SMOKE BIFROST 2026-12-19T14:29:12+03:00 ===
+smoke_bifrost_exit=0
+=== CTX LADDER 2026-12-19T14:29:13+03:00 ===
+ctx_exit=0
+=== QUALBENCH 2026-12-19T14:36:59+03:00 ===
+qualbench_exit=1
+=== AGENTBENCH DEFAULT LOCAL 2026-12-19T14:42:05+03:00 ===
+agentbench_default_exit=1
+=== AGENTBENCH FULL LOCAL 2026-12-19T14:42:41+03:00 ===
+agentbench_full_exit=1
+=== HUMANEVAL 2026-12-19T14:44:12+03:00 ===
+humaneval_exit=2
+=== MM smoke 2026-12-19T14:44:12+03:00 ===
+mm_smoke_exit=0
+=== MM mmmu-subset 2026-12-19T14:44:29+03:00 ===
+mm_mmmu_exit=0
+=== MM video 2026-12-19T14:48:00+03:00 ===
+mm_video_exit=0
+=== LCB CLEAN 2026-12-19T14:48:52+03:00 save=Basalt-Swift-Qwen4-NVFP4-512k ===
+lcb_exit=0
+=== AGENTBENCH DEFAULT BIFROST 2026-12-19T16:06:21+03:00 ===
+agentbench_bifrost_default_exit=1
+=== AGENTBENCH FULL BIFROST 2026-12-19T16:07:01+03:00 ===
+agentbench_bifrost_full_exit=1
+FULL_DONE 2026-12-19T16:08:39+03:00
+smoke_local=0 smoke_bifrost=0 ctx=0 qualbench=1 agent_default=1 agent_full=1 humaneval=2 lcb=0 bifrost_default=1 bifrost_full=1
+=== QUALBENCH JAVA+TS RERUN 2026-12-19T16:09:37+03:00 ===
+qualbench_java_ts_exit=0
+=== HUMANEVAL RERUN 2026-12-19T16:10:49+03:00 ===
+humaneval_rerun_exit=0

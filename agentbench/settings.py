@@ -106,6 +106,12 @@ MIN_CONTEXT_TOKENS = _env_int("AGENTBENCH_MIN_CONTEXT_TOKENS", 32_000)
 #: end (used by the large-context needle-retrieval tests as their target).
 ADVERTISED_CONTEXT_WINDOW = _env_int("AGENTBENCH_CONTEXT_WINDOW", 262_144)
 
+#: Minimum output cap the server must honor on a short prompt. 0 leaves the
+#: check off, so a suite aimed at a server with a smaller output budget does
+#: not fail it. The .73 Swift stand sets 65536: that is the OpenCode output
+#: limit, and it only fits while the prompt stays at or under 458744.
+MIN_OUTPUT_TOKENS = _env_int("AGENTBENCH_MIN_OUTPUT_TOKENS", 0)
+
 #: Must match the server's actual `--max-running-requests` (or equivalent
 #: admission-control limit) for the over-capacity concurrency test to be
 #: testing the right boundary.

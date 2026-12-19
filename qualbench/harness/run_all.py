@@ -13,11 +13,16 @@ own tasks are graded. This script is purely an aggregator/reporter.
 Usage:
     python3 harness/run_all.py --url http://127.0.0.1:8000 --model qwen3.6-35b-a3b --tag fp8
     python3 harness/run_all.py --tag nvfp4 --categories java-spring,ts-angular
+
+QUALBENCH_OUTPUT_TOKENS, when set, asks the server for that many output
+tokens before the categories run and records the cap the slot accepted.
+The probe reads GET /slots and cancels the stream. A short cap fails the run.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -116,6 +121,83 @@ def preflight_server(url: str, model: str, timeout_s: float) -> dict:
         "available_model_ids": available_model_ids,
         "selected_model_entry": selected_model_entry,
     }
+
+
+def probe_output_cap(url: str, model: str, asked: int, timeout_s: float) -> dict:
+    """Ask for `asked` output tokens and read the cap the slot accepted.
+
+    Basalt does not publish the output budget on `/v1/models`. The live cap
+    is on `GET /slots` while a stream is open. The stream is cancelled as
+    soon as the cap is visible, so the probe does not generate the reply.
+    """
+    root = url.rstrip("/")
+    headers = {"Content-Type": "application/json", **auth_headers()}
+    payload = {
+        "model": model,
+        "stream": True,
+        "temperature": 0,
+        "reasoning_effort": "off",
+        "max_tokens": asked,
+        "messages": [{
+            "role": "user",
+            "content": "Output the integers from 1 upward, one per line. Do not stop.",
+        }],
+    }
+    response = requests.post(
+        f"{root}/v1/chat/completions",
+        headers=headers,
+        json=payload,
+        timeout=timeout_s,
+        stream=True,
+    )
+    try:
+        if response.status_code != 200:
+            raise RuntimeError(
+                f"output-cap probe returned HTTP {response.status_code}: {response.text[:400]}"
+            )
+        deadline = time.time() + min(timeout_s, 60)
+        seen = None
+        while time.time() < deadline:
+            slots = requests.get(f"{root}/slots", headers=auth_headers(), timeout=5)
+            if slots.status_code != 200:
+                raise RuntimeError(
+                    f"GET {root}/slots returned HTTP {slots.status_code}; "
+                    "QUALBENCH_OUTPUT_TOKENS needs the slot cap"
+                )
+            rows = slots.json()
+            if not isinstance(rows, list):
+                raise RuntimeError(("unexpected /slots payload: " + repr(rows))[:400])
+            row = next((item for item in rows if item.get("is_processing")), None)
+            if row and row.get("prompt_tokens") and row.get("max_tokens"):
+                seen = row
+                break
+            time.sleep(0.2)
+        if seen is None:
+            raise RuntimeError("slot never reported a running output cap")
+        settled = int(seen["max_tokens"])
+        if settled < asked:
+            raise RuntimeError(
+                f"asked max_tokens={asked}, slot accepted {settled} "
+                f"at prompt_tokens={seen.get('prompt_tokens')}"
+            )
+        return {
+            "asked": asked,
+            "settled": settled,
+            "prompt_tokens": int(seen["prompt_tokens"]),
+        }
+    finally:
+        response.close()
+        idle_deadline = time.time() + 20
+        while time.time() < idle_deadline:
+            try:
+                rows = requests.get(f"{root}/slots", headers=auth_headers(), timeout=5).json()
+            except requests.RequestException as exc:
+                raise RuntimeError(f"output-cap probe could not re-read /slots: {exc}") from exc
+            if isinstance(rows, list) and not any(item.get("is_processing") for item in rows):
+                break
+            time.sleep(0.2)
+        else:
+            raise RuntimeError("slot stayed busy after the output-cap probe was cancelled")
 
 
 def read_git_metadata(repo_dir: Path) -> dict:
@@ -293,6 +375,29 @@ def main() -> int:
         f"({len(preflight['available_model_ids'])} model(s) total)."
     )
 
+    output_probe = None
+    output_asked = os.environ.get("QUALBENCH_OUTPUT_TOKENS", "").strip()
+    if output_asked:
+        try:
+            asked = int(output_asked)
+        except ValueError:
+            print(f"ERROR: QUALBENCH_OUTPUT_TOKENS must be an integer, got {output_asked!r}", file=sys.stderr)
+            return 2
+        if asked <= 0:
+            print("ERROR: QUALBENCH_OUTPUT_TOKENS must be > 0", file=sys.stderr)
+            return 2
+        print(f"=== Output cap: asking max_tokens={asked} ===", flush=True)
+        try:
+            output_probe = probe_output_cap(args.url, args.model, asked, args.preflight_timeout)
+        except RuntimeError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
+        print(
+            f"Output cap OK: asked {output_probe['asked']}, "
+            f"slot accepted {output_probe['settled']} "
+            f"at prompt_tokens={output_probe['prompt_tokens']}."
+        )
+
     RESULTS.mkdir(parents=True, exist_ok=True)
 
     run_started_at = datetime.now(timezone.utc).isoformat()
@@ -319,6 +424,7 @@ def main() -> int:
         "suite_git_commit": git_meta["commit"],
         "suite_git_dirty": git_meta["dirty"],
         "preflight": preflight,
+        "output_cap": output_probe,
         "started_at": run_started_at,
         "finished_at": datetime.now(timezone.utc).isoformat(),
         "total_wall_s": total_wall,
@@ -372,6 +478,18 @@ def render_markdown(report: dict) -> str:
         lines.insert(7, "- Preflight: requested model present in `/v1/models`")
     if advertised_ctx is not None:
         lines.insert(8, f"- Advertised context length: `{advertised_ctx}`")
+    output_cap = report.get("output_cap")
+    if output_cap:
+        table_at = lines.index("| Category | Pass | Total | Wall (s) |")
+        lines.insert(
+            table_at,
+            "- Output cap: asked `{asked}`, slot accepted `{settled}` "
+            "at prompt `{prompt}`".format(
+                asked=output_cap["asked"],
+                settled=output_cap["settled"],
+                prompt=output_cap["prompt_tokens"],
+            ),
+        )
 
     for r in report["categories"]:
         flag = "" if r["returncode"] in (0, 1) and not r["timed_out"] else " ⚠️"
