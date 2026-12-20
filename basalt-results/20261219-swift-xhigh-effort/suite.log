@@ -1,0 +1,16 @@
+=== EFFORT START 2026-12-19T16:56:37+03:00 model=qwen4-35b-a3b-swift-nvfp4 cap=32768 ===
+=== SMOKE XHIGH 2026-12-19T16:56:37+03:00 ===
+=== HUMANEVAL low cap=32768 2026-12-19T16:56:37+03:00 ===
+humaneval_low_exit=0
+=== HUMANEVAL high cap=32768 2026-12-19T17:00:30+03:00 ===
+humaneval_high_exit=0
+=== HUMANEVAL xhigh cap=32768 2026-12-19T17:05:25+03:00 ===
+humaneval_xhigh_exit=0
+=== LCB low cap=32768 save=Basalt-Swift-Qwen4-NVFP4-512k-low-32k 2026-12-19T17:11:22+03:00 ===
+lcb_low_exit=0 score=0.6590909090909091
+RESUME after copy-to-self failure 2026-12-19T20:57:43+03:00
+=== LCB high cap=32768 save=Basalt-Swift-Qwen4-NVFP4-512k-high-32k 2026-12-19T20:57:43+03:00 ===
+lcb_high_exit=0
+=== LCB xhigh cap=32768 save=Basalt-Swift-Qwen4-NVFP4-512k-xhigh-32k 2026-12-20T01:46:04+03:00 ===
+lcb_xhigh_exit=0
+EFFORT_DONE 2026-12-20T06:17:21+03:00

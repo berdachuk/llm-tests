@@ -90,6 +90,8 @@ LCB на 512k ниже гейта spike (−2 pp от 0.650): **−3.3 pp** к R
 
 Просадка на medium и hard. Easy на месте.
 
+Поздний прогон с тем же стендом и cap **32768**: [`../20261219-swift-xhigh-effort/SUMMARY.md`](../20261219-swift-xhigh-effort/SUMMARY.md). Цифры 0.927 и 0.617 выше остаются результатом low на коротком cap. На cap 32768 HumanEval high дал 0.976, LCB xhigh дал 0.741. Эти числа не подменяют таблицу этого suite.
+
 ## Multimodal
 
 | Suite | Swift 512k | RadixArk |
@@ -136,4 +138,4 @@ mostly the suite.
 
 ## Keep
 
-Стенд `.73` остаётся Swift, окно **524288** достижимо. Качество codegen на этом потолке ниже прогона 262k: LCB 0.617, qualbench 47/50. Для сравнения с spike смотреть оба отчёта, не подменять 262k цифры.
+Стенд `.73` остаётся Swift, окно **524288** достижимо. Качество codegen в этом suite ниже прогона 262k: LCB 0.617, qualbench 47/50. Для сравнения с spike смотреть оба отчёта, не подменять 262k цифры. Отдельная проверка effort на cap 32768 лежит в [`../20261219-swift-xhigh-effort/SUMMARY.md`](../20261219-swift-xhigh-effort/SUMMARY.md): HumanEval high 0.976, LCB xhigh 0.741. OpenCode и serve этим прогоном не менялись.
