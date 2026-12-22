@@ -69,5 +69,15 @@ a `think=off` pong. A failed preflight means the run did not happen.
 HumanEval: `publicbench/humaneval_openai.py`.
 LiveCodeBench: `publicbench/run_lcb.sh`.
 
+`run_lcb.sh` passes `OPENAI_MODEL` to `--model`. LiveCodeBench accepts that
+flag only when the id is a `LanguageModelStore` key. If the served id is
+not in the store, keep the store alias in `--model` and set the served id
+in `OPENAI_MODEL`. The local runner may copy empty `content` from
+`reasoning_content`; a compare score must not grade that fallback, and
+`finish_reason=length` stays `truncated`.
+
+8192 is the compare starting budget. If the compare gate still ends in
+`length` with no code or needle, do not publish the score.
+
 Known model fails stay model fails: ts `03-shopping-cart` and sql
 `02-unique-constraint-dupes`.

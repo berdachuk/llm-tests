@@ -1,0 +1,7 @@
+LCB_PROBE_START 2026-12-22T15:19:12+03:00
+Loaded 880 problems
+probe engine=llama.cpp max_tokens=8192 effort=none
+{"question_id": "1883_B", "title": "B. Chemistry", "difficulty": "medium", "status": "truncated", "finish_reason": "length", "content_len": 0, "reasoning_len": 29197, "completion_tokens": 8192, "content_has_fence": false, "wall_s": 39.8, "error": "truncated: finish_reason=length (content_len=0 reasoning_len=29197 content='')", "content_head": ""}
+{"question_id": "1883_C", "title": "C. Raspberries", "difficulty": "medium", "status": "truncated", "finish_reason": "length", "content_len": 0, "reasoning_len": 30182, "completion_tokens": 8192, "content_has_fence": false, "wall_s": 39.4, "error": "truncated: finish_reason=length (content_len=0 reasoning_len=30182 content='')", "content_head": ""}
+{"question_id": "2730", "title": "maximum-or", "difficulty": "medium", "status": "truncated", "finish_reason": "length", "content_len": 0, "reasoning_len": 23662, "completion_tokens": 8192, "content_has_fence": false, "wall_s": 40.0, "error": "truncated: finish_reason=length (content_len=0 reasoning_len=23662 content='')", "content_head": ""}
+LCB_PROBE_EXIT 0 2026-12-22T15:22:50+03:00

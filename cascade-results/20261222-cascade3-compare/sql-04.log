@@ -1,0 +1,3 @@
+[FAIL] 04-non-idempotent-migration (39.6s)
+    truncated: finish_reason=length (content_len=0 reasoning_len=29720 content='')
+[ARTIFACT] 04-non-idempotent-migration {"task_id": "04-non-idempotent-migration", "category": "sql-migrations", "task_dir": "/home/berdachuk/projects-llm-test/llm-tests/qualbench/fixtures/sql-migrations/04-non-idempotent-migration", "error": "truncated: finish_reason=length (content_len=0 reasoning_len=29720 content='')", "truncated": true}

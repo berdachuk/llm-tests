@@ -11,4 +11,9 @@
 Reply budget and truncation rules: [`PROTOCOL.md`](../PROTOCOL.md).
 `LLM_TEST_PROFILE=legacy` keeps HumanEval 2048 and LCB 2000/90s.
 
+`run_lcb.sh` sets `--model` from `OPENAI_MODEL`. That value must exist in
+LiveCodeBench `LanguageModelStore`. For a served id that is not in the
+store, call the runner with a store alias and pass the served id in
+`OPENAI_MODEL`. A compare run grades `content` only.
+
 Ключи и media — только вне git.

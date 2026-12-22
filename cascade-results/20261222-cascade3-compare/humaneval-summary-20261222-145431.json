@@ -1,0 +1,17 @@
+{
+  "model": "nemotron-cascade-3",
+  "base_url": "http://192.168.0.175:18080/v1",
+  "n_problems": 164,
+  "limit": 0,
+  "profile": "compare",
+  "engine": "llama.cpp",
+  "think": "default",
+  "max_tokens": 8192,
+  "truncated": 8,
+  "empty": 0,
+  "samples_path": "cascade-results/20261222-cascade3-compare/humaneval-samples-20261222-145431.jsonl",
+  "pass_at": {
+    "pass@1": 0.9146341463414634
+  },
+  "wall_s": 1446.1126470565796
+}

@@ -2,6 +2,9 @@
 
 **Glossary:** [`THESAURUS.md`](THESAURUS.md) — hosts, engines, model ids, ports, suites.
 
+**Reply protocol:** [`PROTOCOL.md`](PROTOCOL.md). Cascade-3 compare retest
+(2026-12-22, still open): [`cascade-results/20261222-cascade3-compare/RESULTS.md`](cascade-results/20261222-cascade3-compare/RESULTS.md).
+
 **See [`TEST_RESULTS.md`](TEST_RESULTS.md) for the latest qualbench
 FP8-vs-NVFP4 comparative test results (50-task quality/regression eval).**
 
