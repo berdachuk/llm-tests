@@ -22,14 +22,17 @@ def test_models_endpoint_lists_target_model(client: AgentBenchClient, agent_mode
     assert agent_model in ids, f"expected {agent_model!r} in {ids!r}"
 
 
+@pytest.mark.server
 def test_models_endpoint_reports_full_context(
     client: AgentBenchClient, agent_model: str, agent_min_context_tokens: int
 ):
     data = client.list_models()
     entry = next(m for m in data["data"] if m["id"] == agent_model)
-    # Regression guard: catches a misconfigured --max-seq-len-override / kv
-    # budget silently truncating the advertised context window.
-    assert entry.get("max_model_len", 0) >= agent_min_context_tokens
+    # Regression guard: catches a misconfigured context override.
+    # llama.cpp advertises meta.n_ctx; Strata advertises max_model_len.
+    from protocol import advertised_context
+
+    assert advertised_context(entry) >= agent_min_context_tokens
 
 
 def test_server_honors_min_output_tokens(

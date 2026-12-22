@@ -191,6 +191,7 @@ class TestInlineThinkTags:
         ),
         strict=True,
     )
+    @pytest.mark.server
     def test_inline_think_off_tag_content_is_not_swallowed_into_reasoning(
         self, client: AgentBenchClient
     ):

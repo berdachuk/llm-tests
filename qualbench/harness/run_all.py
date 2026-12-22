@@ -32,9 +32,12 @@ from pathlib import Path
 
 import requests
 
-from http_auth import auth_headers
-
 HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1]))
+from http_auth import auth_headers  # noqa: E402
+from protocol import ProtocolError, advertised_context, detect_engine, profile_name  # noqa: E402
+
 QUALBENCH_ROOT = HERE.parent
 FIXTURES = QUALBENCH_ROOT / "fixtures"
 RESULTS = QUALBENCH_ROOT / "results"
@@ -44,7 +47,7 @@ CATEGORIES = {
     "java-spring": {"dir": "java-spring", "timeout": 180},
     "ts-angular": {"dir": "ts-angular", "timeout": 300},
     "sql-migrations": {"dir": "sql-migrations", "timeout": 300},
-    "mcp-tools": {"dir": "mcp-tools", "timeout": 120},
+    "mcp-tools": {"dir": "mcp-tools", "timeout": 300},
     "security-review": {"dir": "security-review", "timeout": 180},
     "long-context": {"dir": "long-context", "timeout": 600},
     # One "task" here is a visual-domain bucket of many images, so the
@@ -112,6 +115,12 @@ def preflight_server(url: str, model: str, timeout_s: float) -> dict:
             f"requested model '{model}' not advertised by server at {endpoint}. "
             f"Available model ids: {preview or '(none)'}"
         )
+
+    try:
+        advertised_context(selected_model_entry)
+        detect_engine(selected_model_entry)
+    except ProtocolError as exc:
+        raise RuntimeError(str(exc)) from exc
 
     return {
         "checked_at": checked_at,
@@ -301,13 +310,23 @@ def run_category(cat_id: str, cfg: dict, url: str, model: str, extra_timeout: in
 
     n_pass = sum(1 for t in tasks if t["passed"])
     n_total = len(tasks)
+    n_truncated = 0
 
     for task in tasks:
         artifact = artifact_by_task.get(task["id"])
         if artifact is not None:
             task["artifact"] = artifact
+        truncated = bool((artifact or {}).get("truncated")) or any(
+            str(reason).startswith("truncated:") for reason in task.get("reasons") or []
+        )
+        task["truncated"] = truncated
+        if truncated:
+            n_truncated += 1
 
-    print(f"--- {cat_id}: {n_pass}/{n_total} passed ({elapsed:.1f}s wall) ---")
+    print(
+        f"--- {cat_id}: {n_pass}/{n_total} passed, {n_truncated} truncated "
+        f"({elapsed:.1f}s wall) ---"
+    )
     if returncode not in (0, 1) or category_timed_out:
         print(f"    WARNING: harness exited abnormally (code={returncode}, timed_out={category_timed_out})")
         if stderr.strip():
@@ -319,6 +338,7 @@ def run_category(cat_id: str, cfg: dict, url: str, model: str, extra_timeout: in
         "category": cat_id,
         "n_pass": n_pass,
         "n_total": n_total,
+        "n_truncated": n_truncated,
         "wall_s": elapsed,
         "returncode": returncode,
         "timed_out": category_timed_out,
@@ -412,6 +432,7 @@ def main() -> int:
     total_wall = time.time() - t0
     total_pass = sum(r["n_pass"] for r in category_results)
     total_tasks = sum(r["n_total"] for r in category_results)
+    total_truncated = sum(r.get("n_truncated", 0) for r in category_results)
 
     report = {
         "tag": args.tag,
@@ -424,12 +445,15 @@ def main() -> int:
         "suite_git_commit": git_meta["commit"],
         "suite_git_dirty": git_meta["dirty"],
         "preflight": preflight,
+        "profile": profile_name(),
+        "engine": detect_engine(preflight["selected_model_entry"]),
         "output_cap": output_probe,
         "started_at": run_started_at,
         "finished_at": datetime.now(timezone.utc).isoformat(),
         "total_wall_s": total_wall,
         "total_pass": total_pass,
         "total_tasks": total_tasks,
+        "total_truncated": total_truncated,
         "categories": category_results,
     }
 
@@ -440,7 +464,10 @@ def main() -> int:
     md_path = RESULTS / f"run-{args.tag}-{timestamp}.md"
     md_path.write_text(render_markdown(report))
 
-    print(f"\n=== TOTAL: {total_pass}/{total_tasks} passed ({total_wall:.1f}s wall) ===")
+    print(
+        f"\n=== TOTAL: {total_pass}/{total_tasks} passed, "
+        f"{total_truncated} truncated ({total_wall:.1f}s wall) ==="
+    )
     print(f"Report written to:\n  {json_path}\n  {md_path}")
 
     return 0 if total_pass == total_tasks else 1
@@ -449,9 +476,10 @@ def main() -> int:
 def render_markdown(report: dict) -> str:
     preflight = report.get("preflight") or {}
     selected_entry = preflight.get("selected_model_entry") or {}
-    advertised_ctx = selected_entry.get("max_model_len")
-    if advertised_ctx is None:
-        advertised_ctx = selected_entry.get("context_length")
+    try:
+        advertised_ctx = advertised_context(selected_entry) if selected_entry else None
+    except ProtocolError:
+        advertised_ctx = None
 
     lines = [
         f"# qualbench run: {report['tag']}",
@@ -463,6 +491,7 @@ def render_markdown(report: dict) -> str:
         f"- Finished: {report['finished_at']}",
         f"- Total wall time: {report['total_wall_s']:.1f}s",
         f"- **Total: {report['total_pass']}/{report['total_tasks']} passed**",
+        f"- Truncated: `{report.get('total_truncated', 0)}`",
         "",
         "| Category | Pass | Total | Wall (s) |",
         "|---|---|---|---|",
@@ -478,6 +507,10 @@ def render_markdown(report: dict) -> str:
         lines.insert(7, "- Preflight: requested model present in `/v1/models`")
     if advertised_ctx is not None:
         lines.insert(8, f"- Advertised context length: `{advertised_ctx}`")
+    if report.get("profile"):
+        lines.insert(9, f"- Profile: `{report['profile']}`")
+    if report.get("engine"):
+        lines.insert(10, f"- Engine: `{report['engine']}`")
     output_cap = report.get("output_cap")
     if output_cap:
         table_at = lines.index("| Category | Pass | Total | Wall (s) |")

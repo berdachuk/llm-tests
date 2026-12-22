@@ -60,6 +60,31 @@ def test_run_category_parses_reasons_and_artifacts(monkeypatch: pytest.MonkeyPat
     assert result["logs"] == ["diagnostic line"]
 
 
+def test_preflight_server_accepts_llama_cpp_context(monkeypatch: pytest.MonkeyPatch) -> None:
+    class FakeResponse:
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict:
+            return {
+                "data": [
+                    {
+                        "id": "nemotron-cascade-3",
+                        "owned_by": "llamacpp",
+                        "meta": {"n_ctx": 262144},
+                    }
+                ]
+            }
+
+    monkeypatch.setattr(
+        run_all.requests,
+        "get",
+        lambda *args, **kwargs: FakeResponse(),
+    )
+    result = run_all.preflight_server("http://127.0.0.1:18080", "nemotron-cascade-3", 5.0)
+    assert result["requested_model_found"] is True
+
+
 def test_preflight_server_requires_requested_model(monkeypatch: pytest.MonkeyPatch) -> None:
     class FakeResponse:
         def raise_for_status(self) -> None:
@@ -72,7 +97,7 @@ def test_preflight_server_requires_requested_model(monkeypatch: pytest.MonkeyPat
                 ]
             }
 
-    monkeypatch.setattr(run_all.requests, "get", lambda url, timeout: FakeResponse())
+    monkeypatch.setattr(run_all.requests, "get", lambda *args, **kwargs: FakeResponse())
 
     with pytest.raises(RuntimeError, match="requested model"):
         run_all.preflight_server("http://127.0.0.1:8000", "qwen3.6-35b-a3b", 5.0)

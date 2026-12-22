@@ -11,17 +11,11 @@ import sys
 import time
 from pathlib import Path
 
-import requests
-
 import gen_prompt
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parents[1] / "harness"))
-from http_auth import auth_headers  # noqa: E402
-
-
-class TruncatedResponseError(RuntimeError):
-    pass
+from model_call import EmptyAnswerError, FinalAnswer, TruncatedResponseError, artifact_fields, complete_text  # noqa: E402
 
 
 def artifact_snippet(text: str, limit: int = 2000) -> str:
@@ -44,33 +38,14 @@ def build_prompt(task: dict) -> str:
     return text
 
 
-def call_model(base_url: str, model: str, prompt: str, timeout: int) -> str:
-    resp = requests.post(
-        f"{base_url.rstrip('/')}/v1/chat/completions",
-        headers=auth_headers(),
-        json={
-            "model": model,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0,
-            "max_tokens": 3000,
-            "reasoning_effort": "low",
-        },
-        timeout=timeout,
+def call_model(base_url: str, model: str, prompt: str, timeout: int) -> FinalAnswer:
+    return complete_text(
+        base_url,
+        model,
+        [{"role": "user", "content": prompt}],
+        timeout,
+        kind="long_context",
     )
-    resp.raise_for_status()
-    data = resp.json()
-    choice = data["choices"][0]
-    message = choice["message"]
-    if choice.get("finish_reason") == "length":
-        content = message.get("content") or ""
-        if not content.strip():
-            content = message.get("reasoning_content") or ""
-        snippet = content.strip()[:200]
-        raise TruncatedResponseError(f"truncated: finish_reason=length (content: {snippet!r})")
-    content = message.get("content") or ""
-    if not content.strip():
-        content = message.get("reasoning_content") or ""
-    return content
 
 
 def normalize(line: str) -> str:
@@ -90,8 +65,14 @@ def run_check(task_dir: Path, base_url: str, model: str, timeout: int) -> tuple[
 
     t0 = time.time()
     try:
-        response_text = call_model(base_url, model, prompt, timeout)
+        answer = call_model(base_url, model, prompt, timeout)
+        response_text = answer.text
+        artifact.update(artifact_fields(answer))
     except TruncatedResponseError as e:
+        artifact["error"] = str(e)
+        artifact["truncated"] = True
+        return False, [str(e)], time.time() - t0, artifact
+    except EmptyAnswerError as e:
         artifact["error"] = str(e)
         return False, [str(e)], time.time() - t0, artifact
     except Exception as e:  # noqa: BLE001

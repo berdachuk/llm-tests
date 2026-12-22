@@ -8,20 +8,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
 from pathlib import Path
 
-import requests
-
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parents[1] / "harness"))
-from http_auth import auth_headers  # noqa: E402
-
-
-class TruncatedResponseError(RuntimeError):
-    pass
+from model_call import EmptyAnswerError, TruncatedResponseError, complete_text  # noqa: E402
 
 
 def artifact_snippet(text: str, limit: int = 2000) -> str:
@@ -39,40 +34,20 @@ def load_task(task_dir: Path) -> tuple[str, str, dict]:
 
 def call_model(base_url: str, model: str, code: str, prompt: str, timeout: int) -> str:
     user_content = f"{prompt}\n\n```\n{code}\n```"
-    resp = requests.post(
-        f"{base_url.rstrip('/')}/v1/chat/completions",
-        headers=auth_headers(),
-        json={
-            "model": model,
-            "messages": [
-                {"role": "system", "content": "You are an experienced application security reviewer."},
-                {"role": "user", "content": user_content},
-            ],
-            "temperature": 0,
-            "max_tokens": 4000,
-            "reasoning_effort": "low",
-        },
-        timeout=timeout,
+    override = os.environ.get("QUALBENCH_SECURITY_MAX_TOKENS")
+    answer = complete_text(
+        base_url,
+        model,
+        [
+            {"role": "system", "content": "You are an experienced application security reviewer."},
+            {"role": "user", "content": user_content},
+        ],
+        timeout,
+        kind="security",
+        max_tokens_override=int(override) if override else None,
+        allow_reasoning_fallback=True,
     )
-    resp.raise_for_status()
-    data = resp.json()
-    choice = data["choices"][0]
-    message = choice["message"]
-    if choice.get("finish_reason") == "length":
-        content = message.get("content") or ""
-        if not content.strip():
-            content = message.get("reasoning_content") or ""
-        snippet = content.strip()[:200]
-        raise TruncatedResponseError(f"truncated: finish_reason=length (content: {snippet!r})")
-    # Some reasoning models return the whole answer via reasoning_content
-    # and leave content empty if the token budget was exhausted mid-
-    # thought. Fall back to reasoning_content so grading still sees the
-    # model's actual analysis rather than failing on an artifact of
-    # token-budget plumbing.
-    content = message.get("content") or ""
-    if not content.strip():
-        content = message.get("reasoning_content") or ""
-    return content
+    return answer.text
 
 
 def run_check(task_dir: Path, base_url: str, model: str, timeout: int) -> tuple[bool, list[str], str]:
@@ -81,6 +56,8 @@ def run_check(task_dir: Path, base_url: str, model: str, timeout: int) -> tuple[
     try:
         response_text = call_model(base_url, model, code, prompt, timeout)
     except TruncatedResponseError as e:
+        return False, [str(e)], ""
+    except EmptyAnswerError as e:
         return False, [str(e)], ""
     except Exception as e:  # noqa: BLE001
         return False, [f"request failed: {e}"], ""
@@ -140,6 +117,8 @@ def main() -> int:
             artifact["reason_count"] = len(reasons)
             if reasons[0].startswith("request failed:") or reasons[0].startswith("truncated:"):
                 artifact["error"] = reasons[0]
+            if reasons[0].startswith("truncated:"):
+                artifact["truncated"] = True
         status = "PASS" if passed else "FAIL"
         print(f"[{status}] {task_dir.name} ({elapsed:.1f}s)")
         for r in reasons:

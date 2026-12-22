@@ -58,6 +58,7 @@ def pytest_configure(config):
     config.addinivalue_line("markers", "anthropic: Anthropic /v1/messages protocol tests")
     config.addinivalue_line("markers", "responses: OpenAI /v1/responses protocol tests")
     config.addinivalue_line("markers", "openai: OpenAI /v1/chat/completions protocol tests")
+    config.addinivalue_line("markers", "server: engine/protocol contract, excluded from model-quality score")
 
 
 def pytest_collection_modifyitems(config, items):
@@ -70,6 +71,27 @@ def pytest_collection_modifyitems(config, items):
             item.add_marker(skip_slow)
         if "concurrency" in item.keywords and not run_conc:
             item.add_marker(skip_conc)
+
+
+def pytest_terminal_summary(terminalreporter, exitstatus, config):
+    """Split engine-contract results from model-quality results."""
+    del exitstatus, config
+    buckets = {"model": {"passed": 0, "failed": 0}, "server": {"passed": 0, "failed": 0}}
+    for outcome in ("passed", "failed"):
+        for report in terminalreporter.stats.get(outcome, []):
+            if getattr(report, "when", "call") != "call":
+                continue
+            key = "server" if "server" in report.keywords else "model"
+            buckets[key][outcome] += 1
+    terminalreporter.write_sep(
+        "-",
+        "model {mp} pass / {mf} fail; server-contract {sp} pass / {sf} fail".format(
+            mp=buckets["model"]["passed"],
+            mf=buckets["model"]["failed"],
+            sp=buckets["server"]["passed"],
+            sf=buckets["server"]["failed"],
+        ),
+    )
 
 
 @pytest.fixture(scope="session")
