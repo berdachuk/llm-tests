@@ -79,5 +79,11 @@ in `OPENAI_MODEL`. The local runner may copy empty `content` from
 8192 is the compare starting budget. If the compare gate still ends in
 `length` with no code or needle, do not publish the score.
 
+A paused LCB run resumes from `output/<LCB_SAVE_NAME>/generations.jsonl`
+when the same save name, `max_tokens`, temperature, served model, and
+profile are reused. A truncated empty answer stays finished and is not
+generated again. Changing the reply budget requires a new save name.
+An incomplete journal does not publish pass@1.
+
 Known model fails stay model fails: ts `03-shopping-cart` and sql
 `02-unique-constraint-dupes`.

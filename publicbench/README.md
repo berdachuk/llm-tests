@@ -16,4 +16,7 @@ LiveCodeBench `LanguageModelStore`. For a served id that is not in the
 store, call the runner with a store alias and pass the served id in
 `OPENAI_MODEL`. A compare run grades `content` only.
 
+The same `LCB_SAVE_NAME` resumes from `generations.jsonl`. A new save name
+starts a new run. The final evaluator input is still the Scenario JSON.
+
 Ключи и media — только вне git.

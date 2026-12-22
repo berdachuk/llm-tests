@@ -38,6 +38,7 @@ else
 fi
 
 echo "lcb max_tokens=$MAX_TOKENS timeout=$TIMEOUT engine=$ENGINE effort=${EFFORT:-none}"
+echo "lcb resume journal: output/${SAVE_NAME}/generations.jsonl"
 cd "$LCB_ROOT"
 "$LCB_VENV/bin/python" -m lcb_runner.runner.main \
   --model "$MODEL" \
