@@ -24,7 +24,7 @@ Qwen4 на том же compare-профиле целиком не перегон
 | long-context | **3/10**: PASS `03`, `04`, `06`; остальные 7 `truncated` | нет |
 | HumanEval full | pass@1 **0.915** (150/164), truncated 8, empty 0, wall 1446s | почти: 8 ответов не дошли до кода |
 | LCB medium gate | 3/3 `truncated` на 8192: `1883_B`, `1883_C`, `2730` | нет |
-| LCB v5 full | идёт, save `Cascade3-Q5-compare-20261222` | score не публиковать, пока прогон не закончен и пока доля `truncated` не посчитана |
+| LCB v5 full | остановлен на **324/880**: 188 `stop`, 136 `length` | нет, прогон не закончен, итогового json нет |
 
 HumanEval legacy был 0.732 при лимите 2048. На 8192 pass@1 вырос до 0.915,
 то есть старый HE частично упирался в бюджет. 8 задач всё ещё `finish_reason=length`
@@ -47,12 +47,18 @@ ts `03-shopping-cart` и sql `02-unique-constraint-dupes` в этом окне �
 Локальный `oai_runner.py` при пустом `content` подставляет
 `reasoning_content`. На этот compare-прогон подстановка снята: `length`
 пишется пустым кодом, `finish_reason` пишется в `lcb-finish.jsonl`. После
-прогона локальный runner возвращается как был.
+остановки локальный runner возвращён как был.
+
+Прогон остановлен по запросу 2026-12-22 17:31 MSK, exit 143. LiveCodeBench
+пишет итоговый json только в конце, поэтому pass@1 по этим 324 задачам нет.
+Продолжить с 325-й нельзя: `--use_cache` не включался, каталог
+`output/Cascade3-Q5-compare-20261222` пустой.
 
 ## Ещё не сделано
 
-- дождаться LCB v5 и посчитать pass / truncated;
-- вернуть локальный LCB runner;
+- полный LCB v5, если его снова запускать;
 - остановить llama-server по pidfile и поднять
   `strata-qwen4-ud-q4_k_xl-8080`;
 - проверить health `qwen4-35b-a3b-ud-q4_k_xl` и GPU1.
+
+На момент записи Cascade ещё на `:18080`, Qwen4 `disabled/inactive`.
