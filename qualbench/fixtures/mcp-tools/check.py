@@ -16,12 +16,11 @@ import sys
 import time
 from pathlib import Path
 
-import requests
 from jsonschema import Draft7Validator, ValidationError
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parents[1] / "harness"))
-from http_auth import auth_headers  # noqa: E402
+from model_call import complete_raw  # noqa: E402
 
 
 def artifact_snippet(text: str, limit: int = 2000) -> str:
@@ -38,22 +37,14 @@ def load_task(task_dir: Path) -> tuple[list, list, dict]:
 
 
 def call_model(base_url: str, model: str, tools: list, messages: list, timeout: int) -> dict:
-    resp = requests.post(
-        f"{base_url.rstrip('/')}/v1/chat/completions",
-        headers=auth_headers(),
-        json={
-            "model": model,
-            "messages": messages,
-            "tools": tools,
-            "tool_choice": "auto",
-            "temperature": 0,
-            "max_tokens": 1024,
-            "reasoning_effort": "low",
-        },
-        timeout=timeout,
+    return complete_raw(
+        base_url,
+        model,
+        messages,
+        timeout,
+        kind="mcp",
+        extra={"tools": tools, "tool_choice": "auto"},
     )
-    resp.raise_for_status()
-    return resp.json()
 
 
 def extract_tool_calls(response: dict) -> list[dict]:
@@ -106,11 +97,15 @@ def run_check(task_dir: Path, base_url: str, model: str, timeout: int) -> tuple[
     artifact["finish_reason"] = finish_reason
     if finish_reason == "length":
         content = (message.get("content") or "").strip()
-        if not content:
-            content = (message.get("reasoning_content") or "").strip()
         snippet = content[:200]
-        msg = f"truncated: finish_reason=length (content: {snippet!r})"
+        msg = (
+            "truncated: finish_reason=length "
+            f"(content_len={len(message.get('content') or '')} "
+            f"reasoning_len={len(message.get('reasoning_content') or '')} "
+            f"content={snippet!r})"
+        )
         artifact["error"] = msg
+        artifact["truncated"] = True
         artifact["response_excerpt"] = artifact_snippet(content)
         return False, [msg], artifact
 
@@ -130,8 +125,6 @@ def run_check(task_dir: Path, base_url: str, model: str, timeout: int) -> tuple[
 
     if not tool_calls:
         content = message.get("content") or ""
-        if not content.strip():
-            content = message.get("reasoning_content") or ""
         return False, [f"expected a tool call but none was made (content: {content[:200]!r})"], artifact
 
     expected_name = expected.get("expected_tool_name")

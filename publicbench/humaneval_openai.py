@@ -7,12 +7,16 @@ frontier APIs.
 
 Usage:
   export OPENAI_BASE_URL=http://192.168.0.175:8080/v1
-  export OPENAI_API_KEY="$(tr -d '\\n' < ~/projects-avroflex/avroflex-infra/k8s/secrets/strata-api-key.txt)"
+  export OPENAI_API_KEY=EMPTY
   .venv/bin/python publicbench/humaneval_openai.py --model qwen3.8-flash-next-iq3_s --limit 5
   .venv/bin/python publicbench/humaneval_openai.py --model qwen3.8-flash-next-iq3_s   # full 164
 
-Requires: pip install human-eval openai  (or use repo .venv after installing).
+Requires: human-eval openai in the repo venv.
 Code execution runs locally — use a sandbox for untrusted hosts.
+
+Reply budget comes from LLM_TEST_PROFILE (compare=8192, legacy=2048)
+unless --max-tokens is set. Truncated or reasoning-only replies are not
+graded as code.
 """
 from __future__ import annotations
 
@@ -23,6 +27,20 @@ import re
 import sys
 import time
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from protocol import (  # noqa: E402
+    EmptyAnswerError,
+    TruncatedResponseError,
+    extract_final_answer,
+    max_tokens as profile_max_tokens,
+    profile_name,
+    reasoning_fields,
+    resolve_engine,
+    think_mode,
+)
 
 try:
     from human_eval.data import read_problems, write_jsonl
@@ -52,9 +70,7 @@ def extract_code(text: str) -> str:
     return text
 
 
-def generate_one(
-    client: OpenAI, model: str, prompt: str, max_tokens: int, reasoning_effort: str
-) -> str:
+def generate_one(client: OpenAI, model: str, prompt: str, max_tokens: int, engine: str) -> tuple[str, dict]:
     messages = [
         {
             "role": "user",
@@ -71,14 +87,35 @@ def generate_one(
         "temperature": 0,
         "max_tokens": max_tokens,
     }
-    resp = client.chat.completions.create(
-        **kwargs, extra_body={"reasoning_effort": reasoning_effort}
-    )
-    msg = resp.choices[0].message
-    content = msg.content or ""
-    if not content.strip() and getattr(msg, "reasoning_content", None):
-        content = msg.reasoning_content or ""
-    return extract_code(content)
+    extra = reasoning_fields(engine)
+    if extra:
+        kwargs["extra_body"] = extra
+    resp = client.chat.completions.create(**kwargs)
+    choice = resp.choices[0]
+    msg = choice.message
+    payload = {
+        "finish_reason": choice.finish_reason,
+        "message": {
+            "content": msg.content or "",
+            "reasoning_content": getattr(msg, "reasoning_content", None) or "",
+        },
+    }
+    usage = None
+    if resp.usage is not None:
+        usage = {"completion_tokens": getattr(resp.usage, "completion_tokens", None)}
+    try:
+        answer = extract_final_answer(payload, usage, allow_reasoning_fallback=False)
+    except TruncatedResponseError as exc:
+        return "", {"truncated": True, "error": str(exc), "finish_reason": choice.finish_reason}
+    except EmptyAnswerError as exc:
+        return "", {"truncated": False, "error": str(exc), "finish_reason": choice.finish_reason}
+    return extract_code(answer.text), {
+        "truncated": False,
+        "finish_reason": answer.finish_reason,
+        "content_len": answer.content_len,
+        "reasoning_len": answer.reasoning_len,
+        "completion_tokens": answer.completion_tokens,
+    }
 
 
 def main() -> int:
@@ -87,17 +124,22 @@ def main() -> int:
     ap.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL", "http://127.0.0.1:8080/v1"))
     ap.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY") or os.environ.get("OPENAI_KEY") or "EMPTY")
     ap.add_argument("--limit", type=int, default=0, help="If >0, only first N problems (smoke).")
-    ap.add_argument("--max-tokens", type=int, default=2048)
     ap.add_argument(
-        "--reasoning-effort",
-        default="low",
-        help="Sent as extra_body.reasoning_effort. Default low keeps the previous protocol.",
+        "--max-tokens",
+        type=int,
+        default=0,
+        help="Override profile reply budget. 0 uses LLM_TEST_PROFILE.",
     )
     ap.add_argument("--out-dir", type=Path, default=Path("publicbench/results"))
     ap.add_argument("--n-workers", type=int, default=4)
     args = ap.parse_args()
 
-    client = OpenAI(base_url=args.base_url.rstrip("/"), api_key=args.api_key)
+    budget = args.max_tokens if args.max_tokens > 0 else profile_max_tokens("humaneval")
+    base = args.base_url.rstrip("/")
+    models_root = base[:-3] if base.endswith("/v1") else base
+    engine = resolve_engine(models_root, args.model)
+
+    client = OpenAI(base_url=base, api_key=args.api_key)
     problems = read_problems()
     task_ids = sorted(problems.keys())
     if args.limit and args.limit > 0:
@@ -108,22 +150,27 @@ def main() -> int:
     samples_path = args.out_dir / f"humaneval-samples-{stamp}.jsonl"
 
     samples = []
+    truncated = 0
+    empty = 0
     t0 = time.time()
     for i, tid in enumerate(task_ids, 1):
         prompt = problems[tid]["prompt"]
         print(f"[{i}/{len(task_ids)}] {tid}", flush=True)
         try:
-            completion = generate_one(
-                client, args.model, prompt, args.max_tokens, args.reasoning_effort
-            )
+            completion, meta = generate_one(client, args.model, prompt, budget, engine)
         except Exception as exc:  # noqa: BLE001
             print(f"  ERROR: {exc}", flush=True)
             raise
+        if meta.get("truncated"):
+            truncated += 1
+            print(f"  truncated: {meta.get('error')}", flush=True)
+        elif meta.get("error"):
+            empty += 1
+            print(f"  empty: {meta.get('error')}", flush=True)
         samples.append({"task_id": tid, "completion": completion})
     write_jsonl(str(samples_path), samples)
     print(f"wrote {samples_path} in {time.time() - t0:.1f}s", flush=True)
 
-    # Full HumanEval asserts all 164 tasks; --limit smokes need ignore_incomplete.
     pass_at = evaluate_functional_correctness(
         str(samples_path),
         n_workers=args.n_workers,
@@ -135,8 +182,12 @@ def main() -> int:
         "base_url": args.base_url,
         "n_problems": len(task_ids),
         "limit": args.limit,
-        "max_tokens": args.max_tokens,
-        "reasoning_effort": args.reasoning_effort,
+        "profile": profile_name(),
+        "engine": engine,
+        "think": think_mode(),
+        "max_tokens": budget,
+        "truncated": truncated,
+        "empty": empty,
         "samples_path": str(samples_path),
         "pass_at": pass_at,
         "wall_s": time.time() - t0,

@@ -267,6 +267,7 @@ class TestMalformedRequests:
         assert r.status_code >= 400
         assert r.status_code < 500
 
+    @pytest.mark.server
     def test_anthropic_missing_max_tokens_rejected_cleanly(self, agent_url, agent_model, agent_short_timeout):
         import requests
 

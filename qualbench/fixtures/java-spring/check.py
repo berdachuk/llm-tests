@@ -24,16 +24,10 @@ import tempfile
 import time
 from pathlib import Path
 
-import requests
-
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parents[1] / "harness"))
-from http_auth import auth_headers  # noqa: E402
+from model_call import EmptyAnswerError, FinalAnswer, TruncatedResponseError, artifact_fields, complete_text  # noqa: E402
 BUG_COMMENT_RE = re.compile(r"[ \t]*//\s*BUG:.*(?:\n[ \t]*//.*)*\n?")
-
-
-class TruncatedResponseError(RuntimeError):
-    pass
 
 
 def artifact_snippet(text: str, limit: int = 2000) -> str:
@@ -69,7 +63,7 @@ def extract_java_code(response_text: str, class_name: str) -> str | None:
 
 
 def call_model(base_url: str, model: str, buggy_source: str, test_source: str,
-                class_name: str, timeout: int) -> str:
+                class_name: str, timeout: int) -> FinalAnswer:
     prompt = f"""The following Java class has a bug. Its test file (which you must make pass, without modifying the test file) is also provided.
 
 Class under test (`{class_name}.java`):
@@ -84,32 +78,14 @@ Test file (`{class_name}Test.java`) -- do not modify this, it defines the expect
 
 Fix the bug in `{class_name}.java` so that all tests in `{class_name}Test.java` pass. Respond with ONLY the complete, corrected contents of `{class_name}.java` inside a single ```java code block, and nothing else."""
 
-    resp = requests.post(
-        f"{base_url.rstrip('/')}/v1/chat/completions",
-        headers=auth_headers(),
-        json={
-            "model": model,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0,
-            "max_tokens": 4000,
-            "reasoning_effort": "low",
-        },
-        timeout=timeout,
+    answer = complete_text(
+        base_url,
+        model,
+        [{"role": "user", "content": prompt}],
+        timeout,
+        kind="java",
     )
-    resp.raise_for_status()
-    data = resp.json()
-    choice = data["choices"][0]
-    message = choice["message"]
-    if choice.get("finish_reason") == "length":
-        content = message.get("content") or ""
-        if not content.strip():
-            content = message.get("reasoning_content") or ""
-        snippet = content.strip()[:200]
-        raise TruncatedResponseError(f"truncated: finish_reason=length (content: {snippet!r})")
-    content = message.get("content") or ""
-    if not content.strip():
-        content = message.get("reasoning_content") or ""
-    return content
+    return answer
 
 
 def run_task(task: dict, manifest: dict, base_url: str, model: str, timeout: int,
@@ -130,8 +106,14 @@ def run_task(task: dict, manifest: dict, base_url: str, model: str, timeout: int
 
     t0 = time.time()
     try:
-        response_text = call_model(base_url, model, buggy_source, test_source, class_name, timeout)
+        answer = call_model(base_url, model, buggy_source, test_source, class_name, timeout)
+        response_text = answer.text
+        artifact.update(artifact_fields(answer))
     except TruncatedResponseError as e:
+        artifact["error"] = str(e)
+        artifact["truncated"] = True
+        return False, [str(e)], time.time() - t0, artifact
+    except EmptyAnswerError as e:
         artifact["error"] = str(e)
         return False, [str(e)], time.time() - t0, artifact
     except Exception as e:  # noqa: BLE001

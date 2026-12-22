@@ -17,6 +17,7 @@ below, and README.md for setup instructions.
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 
@@ -137,8 +138,18 @@ OVER_CAPACITY_REQUEST_COUNT = _env_int(
 # request instead of an artificially tiny one. If you point this suite at a
 # less (or more) verbose model/checkpoint, raise or lower these via env var
 # rather than editing test files.
-BASIC_MAX_TOKENS = _env_int("AGENTBENCH_BASIC_MAX_TOKENS", 300)
-GENEROUS_MAX_TOKENS = _env_int("AGENTBENCH_GENEROUS_MAX_TOKENS", 400)
+def _profile_tokens(kind: str, env_name: str) -> int:
+    if env_name in os.environ and os.environ.get(env_name, "").strip():
+        return int(os.environ[env_name])
+    root = str(_REPO_ROOT)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from protocol import max_tokens
+    return max_tokens(kind)
+
+
+BASIC_MAX_TOKENS = _profile_tokens("agent_basic", "AGENTBENCH_BASIC_MAX_TOKENS")
+GENEROUS_MAX_TOKENS = _profile_tokens("agent_generous", "AGENTBENCH_GENEROUS_MAX_TOKENS")
 
 # ---------------------------------------------------------------------------
 # Large-context test sizing

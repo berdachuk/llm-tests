@@ -135,6 +135,7 @@ class TestToolChoiceForcing:
         ),
         strict=True,
     )
+    @pytest.mark.server
     def test_tool_choice_required_forces_a_call(self, client: AgentBenchClient):
         result = client.chat_completions(
             messages=[{"role": "user", "content": "hello"}],
